@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d0b">
+<title>Painel Administrativo | DZ Vitrine</title>
+
+<style>
+:root{
+  --bg:#100d0b;
+  --panel:#1c1713;
+  --red:#c51f19;
+  --yellow:#ffd52a;
+  --white:#fff;
+  --muted:#b9ada4;
+  --green:#168b48;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:white;
+  font-family:Arial,sans-serif;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{
+  background:#0b0908;
+  border-bottom:1px solid #342820;
+  padding:20px 16px;
+}
+header h1{font-size:21px;margin:0}
+header h1 span{color:var(--yellow)}
+header p{font-size:12px;color:var(--muted);margin-bottom:0}
+main{
+  max-width:850px;
+  margin:auto;
+  padding:20px 15px 50px;
+}
+.box{
+  background:var(--panel);
+  border:1px solid #382a20;
+  border-radius:15px;
+  padding:17px;
+  margin-bottom:18px;
+}
+h2{font-size:18px;margin:0 0 16px}
+.field{margin-bottom:13px}
+label{
+  display:block;
+  font-size:13px;
+  margin-bottom:7px;
+  color:#ddd;
+}
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  border-radius:9px;
+  border:1px solid #49372a;
+  background:#261e18;
+  color:white;
+  outline:none;
+}
+textarea{min-height:85px;resize:vertical}
+button{
+  border:0;
+  border-radius:9px;
+  padding:13px;
+  font-weight:bold;
+}
+.primary{
+  background:var(--red);
+  color:white;
+  width:100%;
+}
+.secondary{
+  background:#33271e;
+  color:white;
+}
+.download{
+  background:var(--green);
+  color:white;
+  width:100%;
+  margin-top:10px;
+}
+.product{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  border-bottom:1px solid #382a20;
+  padding:13px 0;
+}
+.product:last-child{border:0}
+.product img{
+  width:75px;
+  height:75px;
+  object-fit:cover;
+  border-radius:10px;
+  background:#30251e;
+}
+.product-info{flex:1;min-width:0}
+.product-info strong{display:block}
+.product-info small{
+  display:block;
+  color:var(--muted);
+  margin-top:5px;
+}
+.actions{
+  display:flex;
+  gap:6px;
+  margin-top:8px;
+}
+.actions button{
+  padding:8px 11px;
+  font-size:12px;
+}
+.edit{background:var(--yellow);color:#17100a}
+.delete{background:#67201b;color:white}
+.status{
+  color:var(--yellow);
+  font-size:12px;
+  margin-top:12px;
+  line-height:1.5;
+}
+.checks{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+.checks label{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin:0;
+}
+.checks input{width:auto}
+.empty{
+  color:var(--muted);
+  font-size:13px;
+}
+.back{
+  display:block;
+  color:#aaa;
+  text-align:center;
+  margin-top:20px;
+  font-size:13px;
+  text-decoration:none;
+}
+@media(max-width:430px){
+  .product img{width:62px;height:62px}
+  .actions button{padding:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🍔 LARICÃO <span>ADMIN</span></h1>
+  <p>Painel de gerenciamento de produtos · DZ Vitrine</p>
+</header>
+
+<main>
+
+  <section class="box">
+    <h2>📂 Carregar cardápio</h2>
+
+    <p style="font-size:13px;color:#b9ada4;line-height:1.5">
+      O painel tenta carregar automaticamente os produtos publicados.
+      Se necessário, você também pode selecionar um arquivo produtos.json do celular.
+    </p>
+
+    <div class="field">
+      <label>Selecionar arquivo JSON</label>
+      <input type="file" id="fileInput" accept=".json,application/json">
+    </div>
+
+    <button class="secondary" onclick="loadOnline()">
+      🔄 Carregar produtos publicados
+    </button>
+
+    <div class="status" id="status">Aguardando carregamento...</div>
+  </section>
+
+  <section class="box" id="formBox">
+    <h2 id="formTitle">➕ Adicionar produto</h2>
+
+    <form id="productForm">
+
+      <div class="field">
+        <label>Nome do produto</label>
+        <input id="name" required placeholder="Ex.: X-Bacon">
+      </div>
+
+      <div class="field">
+        <label>Categoria</label>
+        <select id="category" required>
+          <option value="food">Lanches</option>
+          <option value="pasta">Massas</option>
+          <option value="drink">Bebidas</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Preço em reais</label>
+        <input id="price" type="number" min="0" step="0.01" required placeholder="Ex.: 25.00">
+      </div>
+
+      <div class="field">
+        <label>Descrição</label>
+        <textarea id="description" required placeholder="Descreva os ingredientes do produto"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Link da foto</label>
+        <input id="image" type="url" placeholder="https://exemplo.com/foto.jpg">
+      </div>
+
+      <div class="checks">
+        <label>
+          <input type="checkbox" id="featured">
+          Produto em destaque
+        </label>
+
+        <label>
+          <input type="checkbox" id="available" checked>
+          Produto disponível
+        </label>
+      </div>
+
+      <button class="primary" type="submit" id="saveButton">
+        SALVAR PRODUTO
+      </button>
+
+      <button
+        class="secondary"
+        type="button"
+        onclick="resetForm()"
+        style="width:100%;margin-top:9px"
+      >
+        CANCELAR E LIMPAR
+      </button>
+
+    </form>
+  </section>
+
+  <section class="box">
+    <h2>🍔 Produtos cadastrados</h2>
+    <div id="productList">
+      <p class="empty">Carregue o arquivo de produtos para começar.</p>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>💾 Publicar alterações</h2>
+
+    <p style="font-size:13px;color:#b9ada4;line-height:1.6">
+      Depois de adicionar, editar ou excluir produtos, baixe o novo arquivo
+      produtos.json e substitua o antigo no seu repositório GitHub.
+    </p>
+
+    <button class="download" onclick="downloadJSON()">
+      ⬇ BAIXAR PRODUTOS.JSON
+    </button>
+  </section>
+
+  <a class="back" href="./index.html">← Voltar ao cardápio</a>
+
+</main>
+
+<script>
+let products = [];
+let editingId = null;
+
+const statusBox = document.getElementById("status");
+
+function setStatus(message){
+  statusBox.textContent = message;
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+async function loadOnline(){
+  setStatus("Carregando produtos...");
+
+  try{
+    const response = await fetch("./produtos.json");
+
+    if(!response.ok){
+      throw new Error("Arquivo não encontrado.");
+    }
+
+    const data = await response.json();
+
+    if(!Array.isArray(data.produtos)){
+      throw new Error("Formato de arquivo inválido.");
+    }
+
+    products = data.produtos;
+    renderList();
+
+    setStatus(products.length + " produtos carregados com sucesso.");
+
+  }catch(error){
+    setStatus("Não foi possível carregar automaticamente. Selecione o produtos.json do celular.");
+  }
+}
+
+document.getElementById("fileInput").addEventListener("change",function(event){
+  const file = event.target.files[0];
+
+  if(!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(){
+    try{
+      const data = JSON.parse(reader.result);
+
+      if(!Array.isArray(data.produtos)){
+        throw new Error("Formato inválido");
+      }
+
+      products = data.produtos;
+      renderList();
+
+      setStatus(products.length + " produtos carregados do arquivo.");
+
+    }catch(error){
+      alert("O arquivo JSON não está no formato esperado.");
+    }
+  };
+
+  reader.readAsText(file);
+});
+
+function renderList(){
+  const list = document.getElementById("productList");
+
+  if(!products.length){
+    list.innerHTML = '<p class="empty">Nenhum produto cadastrado.</p>';
+    return;
+  }
+
+  list.innerHTML = products.map(p => `
+    <div class="product">
+
+      <img
+        src="${escapeHTML(p.imagem || "")}"
+        alt=""
+        onerror="this.style.visibility='hidden'"
+      >
+
+      <div class="product-info">
+        <strong>${escapeHTML(p.nome)}</strong>
+        <small>R$ ${Number(p.preco).toFixed(2).replace(".",",")}</small>
+        <small>${p.disponivel === false ? "Indisponível" : "Disponível"}</small>
+
+        <div class="actions">
+          <button class="edit" onclick="editProduct(${Number(p.id)})">EDITAR</button>
+          <button class="delete" onclick="deleteProduct(${Number(p.id)})">EXCLUIR</button>
+        </div>
+      </div>
+
+    </div>
+  `).join("");
+}
+
+document.getElementById("productForm").addEventListener("submit",function(event){
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const price = Number(document.getElementById("price").value);
+
+  if(!name || !Number.isFinite(price) || price < 0){
+    alert("Confira o nome e o preço.");
+    return;
+  }
+
+  const product = {
+    id: editingId !== null
+      ? editingId
+      : Math.max(0,...products.map(p=>Number(p.id)||0))+1,
+
+    nome:name,
+    categoria:document.getElementById("category").value,
+    preco:price,
+    descricao:document.getElementById("description").value.trim(),
+    imagem:document.getElementById("image").value.trim(),
+    destaque:document.getElementById("featured").checked,
+    disponivel:document.getElementById("available").checked
+  };
+
+  if(editingId !== null){
+    products = products.map(p =>
+      Number(p.id) === editingId ? product : p
+    );
+  }else{
+    products.push(product);
+  }
+
+  resetForm();
+  renderList();
+
+  setStatus("Produto atualizado no painel. Baixe o JSON para publicar no GitHub.");
+});
+
+function editProduct(id){
+  const p = products.find(item=>Number(item.id)===id);
+
+  if(!p) return;
+
+  editingId = id;
+
+  document.getElementById("name").value = p.nome || "";
+  document.getElementById("category").value = p.categoria || "food";
+  document.getElementById("price").value = p.preco ?? "";
+  document.getElementById("description").value = p.descricao || "";
+  document.getElementById("image").value = p.imagem || "";
+  document.getElementById("featured").checked = p.destaque === true;
+  document.getElementById("available").checked = p.disponivel !== false;
+
+  document.getElementById("formTitle").textContent = "✏️ Editar produto";
+  document.getElementById("saveButton").textContent = "ATUALIZAR PRODUTO";
+
+  document.getElementById("formBox").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function deleteProduct(id){
+  const p = products.find(item=>Number(item.id)===id);
+
+  if(!p) return;
+
+  if(!confirm("Deseja realmente excluir " + p.nome + "?")){
+    return;
+  }
+
+  products = products.filter(item=>Number(item.id)!==id);
+
+  if(editingId === id){
+    resetForm();
+  }
+
+  renderList();
+  setStatus("Produto excluído do painel. Baixe o JSON para publicar a alteração.");
+}
+
+function resetForm(){
+  document.getElementById("productForm").reset();
+
+  editingId = null;
+
+  document.getElementById("formTitle").textContent = "➕ Adicionar produto";
+  document.getElementById("saveButton").textContent = "SALVAR PRODUTO";
+
+  document.getElementById("available").checked = true;
+}
+
+function downloadJSON(){
+  const content = JSON.stringify({
+    produtos:products
+  },null,2);
+
+  const blob = new Blob([content],{
+    type:"application/json"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "produtos.json";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+
+  setStatus("Arquivo gerado. Agora substitua produtos.json no GitHub.");
+}
+
+// Tenta carregar automaticamente ao abrir o painel
+loadOnline();
+</script>
+
+</body>
+</html>
