@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#120909">
+<title>Laricão Lanches | Cardápio Digital</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100b09;color:#fff;font-family:Arial,sans-serif}
+header{background:#160d0b;padding:17px;text-align:center;border-bottom:2px solid #e52b19}
+.logo{font-size:30px;font-weight:1000;color:#ffd42a;text-shadow:2px 3px #9b160d}
+.logo span{display:block;color:#fff;font-style:italic;font-size:23px}
+.hero{padding:28px 18px;text-align:center;background:linear-gradient(135deg,#40100c,#130b09)}
+.hero h1{font-size:25px;margin:0 0 9px;color:#ffd42a}
+.hero p{color:#ddd;font-size:13px;line-height:1.6}
+.info{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:15px;font-size:13px}
+.info a{color:#fff;text-decoration:none}
+.container{max-width:850px;margin:auto;padding:18px}
+.section-title{font-size:21px;color:#ffd42a;margin:27px 0 15px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.product{background:#211512;border:1px solid #49241d;border-radius:15px;overflow:hidden}
+.product img{width:100%;height:145px;object-fit:cover;display:block}
+.product-info{padding:12px}
+.product h3{font-size:16px;margin:0 0 7px}
+.product p{font-size:12px;color:#c8b9b3;line-height:1.4;min-height:33px;margin:0 0 10px}
+.price{color:#ffd42a;font-size:19px;font-weight:bold}
+.add{width:100%;border:0;border-radius:8px;background:#df2819;color:white;padding:11px;margin-top:10px;font-weight:bold}
+.cart{position:sticky;bottom:0;background:#1d1110;border:1px solid #673126;border-radius:15px;padding:15px;margin:25px 0;box-shadow:0 0 25px #000}
+.cart h2{margin:0 0 12px;color:#ffd42a;font-size:19px}
+.cart-line{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px solid #46302a}
+.qty button{background:#4a2922;color:white;border:0;border-radius:5px;padding:4px 9px}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:bold;margin:15px 0}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;background:#120d0c;color:white;border:1px solid #674138;border-radius:8px;font-size:14px}
+.finish{width:100%;background:#159b52;color:white;border:0;border-radius:10px;padding:15px;font-size:16px;font-weight:bold}
+.note{font-size:11px;color:#c9b7af;line-height:1.5}
+footer{text-align:center;color:#a99b95;padding:25px;font-size:12px}
+@media(max-width:430px){.products{gap:10px}.product img{height:120px}.product-info{padding:9px}.product h3{font-size:14px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LARICÃO <span>lanches</span></div>
+</header>
+
+<section class="hero">
+  <h1>NOITE E MADRUGADA!</h1>
+  <p>Especialista em matar a sua fome!<br>
+  Escolha seus produtos e faça seu pedido.</p>
+  <div class="info">
+    <a href="https://wa.me/5598985669587">📱 (98) 98566-9587</a>
+    <span>📍 Avenida Cafeteira</span>
+  </div>
+  <p>Ao lado do Restaurante Popular</p>
+</section>
+
+<main class="container">
+  <h2 class="section-title">🍔 Nosso cardápio</h2>
+  <div class="products" id="products"></div>
+
+  <section class="cart">
+    <h2>🛒 Seu pedido</h2>
+    <div id="cartItems"><p class="note">Seu carrinho está vazio.</p></div>
+    <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+
+    <h2>📋 Dados para o pedido</h2>
+    <input id="customer" placeholder="Seu nome">
+    <select id="delivery">
+      <option value="Entrega">Entrega</option>
+      <option value="Retirada no local">Retirada no local</option>
+    </select>
+    <input id="address" placeholder="Seu endereço (se for entrega)">
+    <textarea id="observation" rows="2" placeholder="Observações (opcional)"></textarea>
+    <button class="finish" onclick="finishOrder()">FINALIZAR PELO WHATSAPP</button>
+    <p class="note">O pedido será enviado ao WhatsApp do estabelecimento. O pagamento e a confirmação serão combinados diretamente com a lanchonete.</p>
+  </section>
+</main>
+
+<footer>
+  LARICÃO LANCHES<br>
+  Avenida Cafeteira • Ao lado do Restaurante Popular<br>
+  Cardápio digital
+</footer>
+
+<script>
+const phone = "5598985669587";
+
+const products = [
+  {
+    id:1,
+    name:"Hambúrguer",
+    description:"Pão brioche, carne artesanal, calabresa, ovo, queijo, presunto, tomate, alface, pepino e maionese caseira.",
+    price:25,
+    image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
+  },
+  {
+    id:2,
+    name:"Cachorro-quente",
+    description:"Pão, carne moída, salsicha, milho, ervilha, batata palha, uva passa, queijo ralado, cenoura e molho.",
+    price:15,
+    image:"https://images.unsplash.com/photo-1612392062631-94dd858cba88?w=700"
+  },
+  {
+    id:3,
+    name:"Macarronada",
+    description:"Carne moída, salsicha, calabresa, queijo, milho, ervilha, uva passa, batata palha e molho.",
+    price:25,
+    image:"https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=700"
+  },
+  {
+    id:4,
+    name:"Coca-Cola lata",
+    description:"Refrigerante em lata.",
+    price:7,
+    image:"https://images.unsplash.com/photo-1554866585-cd94860890b7?w=700"
+  },
+  {
+    id:5,
+    name:"Guaraná 1 litro",
+    description:"Guaraná Antarctica.",
+    price:12,
+    image:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=700"
+  }
+];
+
+let cart = {};
+
+const money = n => n.toLocaleString("pt-BR",{
+  style:"currency",currency:"BRL"
+});
+
+function renderProducts(){
+  document.getElementById("products").innerHTML=products.map(p=>`
+    <article class="product">
+      <img src="${p.image}" alt="${p.name}" loading="lazy">
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <p>${p.description}</p>
+        <div class="price">${money(p.price)}</div>
+        <button class="add" onclick="add(${p.id})">+ ADICIONAR</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function add(id){
+  cart[id]=(cart[id]||0)+1;
+  renderCart();
+}
+
+function change(id,amount){
+  cart[id]=(cart[id]||0)+amount;
+  if(cart[id]<=0)delete cart[id];
+  renderCart();
+}
+
+function renderCart(){
+  const selected=products.filter(p=>cart[p.id]);
+  const el=document.getElementById("cartItems");
+
+  if(!selected.length){
+    el.innerHTML='<p class="note">Seu carrinho está vazio.</p>';
+  }else{
+    el.innerHTML=selected.map(p=>`
+      <div class="cart-line">
+        <span>${p.name}<br>${money(p.price)} cada</span>
+        <span class="qty">
+          <button onclick="change(${p.id},-1)">−</button>
+          ${cart[p.id]}
+          <button onclick="change(${p.id},1)">+</button>
+        </span>
+        <strong>${money(p.price*cart[p.id])}</strong>
+      </div>
+    `).join("");
+  }
+
+  const total=selected.reduce((s,p)=>s+p.price*cart[p.id],0);
+  document.getElementById("total").textContent=money(total);
+}
+
+function finishOrder(){
+  const selected=products.filter(p=>cart[p.id]);
+  const name=document.getElementById("customer").value.trim();
+  const delivery=document.getElementById("delivery").value;
+  const address=document.getElementById("address").value.trim();
+  const observation=document.getElementById("observation").value.trim();
+
+  if(!selected.length){
+    alert("Adicione pelo menos um produto.");
+    return;
+  }
+  if(!name){
+    alert("Informe seu nome.");
+    return;
+  }
+  if(delivery==="Entrega"&&!address){
+    alert("Informe o endereço para entrega.");
+    return;
+  }
+
+  let total=0;
+  let message="🍔 *NOVO PEDIDO - LARICÃO LANCHES*%0A";
+  message+="%0A👤 *Cliente:* "+encodeURIComponent(name);
+  message+="%0A📦 *Tipo:* "+encodeURIComponent(delivery);
+
+  if(delivery==="Entrega"){
+    message+="%0A📍 *Endereço:* "+encodeURIComponent(address);
+  }
+
+  message+="%0A%0A🛒 *ITENS DO PEDIDO*";
+
+  selected.forEach(p=>{
+    const subtotal=p.price*cart[p.id];
+    total+=subtotal;
+    message+="%0A"+cart[p.id]+"x "+encodeURIComponent(p.name)+
+      " - "+encodeURIComponent(money(subtotal));
+  });
+
+  message+="%0A%0A💰 *TOTAL: "+encodeURIComponent(money(total))+"*";
+
+  if(observation){
+    message+="%0A📝 *Observação:* "+encodeURIComponent(observation);
+  }
+
+  message+="%0A%0A_Aguardo confirmação do pedido!_";
+
+  window.open("https://wa.me/"+phone+"?text="+message,"_blank");
+}
+
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
