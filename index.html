@@ -16,64 +16,393 @@
   --white:#fff;
   --muted:#b9ada4;
 }
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+}
+
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-header{padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #342820}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+
+header{
+  padding:18px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #342820;
+}
+
+.logo{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
 .logo span{color:var(--yellow)}
-.cart-top{background:var(--red);color:white;border:0;border-radius:25px;padding:11px 16px;font-weight:bold}
-main{max-width:1100px;margin:auto;padding:20px 16px 110px}
-.hero{min-height:260px;border-radius:20px;padding:28px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.35)),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200') center/cover;margin-bottom:20px}
+
+.cart-top{
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:25px;
+  padding:11px 16px;
+  font-weight:bold;
+}
+
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:20px 16px 110px;
+}
+
+.hero{
+  min-height:260px;
+  border-radius:20px;
+  padding:28px;
+  display:flex;
+  align-items:center;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.35)),
+  url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200') center/cover;
+  margin-bottom:20px;
+}
+
 .hero-content{max-width:520px}
-.eyebrow{color:var(--yellow);font-weight:bold;letter-spacing:2px;font-size:12px}
-.hero h1{font-size:clamp(30px,7vw,48px);line-height:1.05;margin:12px 0}
-.hero p{color:#eee;line-height:1.5}
+
+.eyebrow{
+  color:var(--yellow);
+  font-weight:bold;
+  letter-spacing:2px;
+  font-size:12px;
+}
+
+.hero h1{
+  font-size:clamp(30px,7vw,48px);
+  line-height:1.05;
+  margin:12px 0;
+}
+
+.hero p{
+  color:#eee;
+  line-height:1.5;
+}
+
 .hero strong{color:var(--yellow)}
-.services{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 25px}
-.service{background:#211a15;border:1px solid #473326;border-radius:30px;padding:11px 15px;font-size:13px;font-weight:bold}
+
+.services{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:18px 0 25px;
+}
+
+.service{
+  background:#211a15;
+  border:1px solid #473326;
+  border-radius:30px;
+  padding:11px 15px;
+  font-size:13px;
+  font-weight:bold;
+}
+
 .service span{color:var(--yellow)}
-.info{background:#211a15;border-radius:14px;padding:14px;margin-bottom:22px;color:#ddd;font-size:13px;line-height:1.7}
-.search{width:100%;padding:15px;border-radius:12px;border:1px solid #49372a;background:#211a15;color:white;outline:none;margin-bottom:18px}
-.categories{display:flex;gap:9px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
-.categories button{white-space:nowrap;background:#241c16;border:1px solid #49372a;color:white;padding:11px 17px;border-radius:25px}
-.categories button.active{background:var(--yellow);color:#17100a;border-color:var(--yellow);font-weight:bold}
-.section-title{font-size:22px;margin:25px 0 14px}
+
+.info{
+  background:#211a15;
+  border-radius:14px;
+  padding:14px;
+  margin-bottom:22px;
+  color:#ddd;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.search{
+  width:100%;
+  padding:15px;
+  border-radius:12px;
+  border:1px solid #49372a;
+  background:#211a15;
+  color:white;
+  outline:none;
+  margin-bottom:18px;
+}
+
+.categories{
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding-bottom:12px;
+  scrollbar-width:none;
+}
+
+.categories button{
+  white-space:nowrap;
+  background:#241c16;
+  border:1px solid #49372a;
+  color:white;
+  padding:11px 17px;
+  border-radius:25px;
+}
+
+.categories button.active{
+  background:var(--yellow);
+  color:#17100a;
+  border-color:var(--yellow);
+  font-weight:bold;
+}
+
+.section-title{
+  font-size:22px;
+  margin:25px 0 14px;
+}
+
 .section-title span{color:var(--yellow)}
-.products{display:flex;gap:14px;overflow-x:auto;padding:3px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin}
-.product{flex:0 0 220px;background:var(--panel);border:1px solid #382a20;border-radius:16px;overflow:hidden;scroll-snap-align:start}
-.product img{width:100%;height:140px;object-fit:cover;background:#30251e}
+
+.products{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  padding:3px 2px 16px;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:thin;
+}
+
+.product{
+  flex:0 0 220px;
+  background:var(--panel);
+  border:1px solid #382a20;
+  border-radius:16px;
+  overflow:hidden;
+  scroll-snap-align:start;
+}
+
+.product img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  background:#30251e;
+}
+
 .product-body{padding:13px}
-.product h3{font-size:17px;margin:0 0 7px}
-.product p{font-size:12px;color:var(--muted);line-height:1.45;min-height:50px;margin:0 0 12px}
-.price{color:var(--yellow);font-size:19px;font-weight:900}
-.add{display:block;width:100%;border:0;border-radius:9px;background:var(--red);color:white;padding:11px;margin-top:12px;font-weight:bold}
-.empty{color:var(--muted);padding:20px}
-.loading{color:var(--yellow);padding:20px}
-.cart-bar{position:fixed;bottom:14px;left:14px;right:14px;max-width:650px;margin:auto;background:var(--yellow);color:#17100a;border:0;border-radius:14px;padding:15px 18px;font-weight:900;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 30px #0009;z-index:5}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:flex-end;justify-content:center}
+
+.product h3{
+  font-size:17px;
+  margin:0 0 7px;
+}
+
+.product p{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.45;
+  min-height:50px;
+  margin:0 0 12px;
+}
+
+.price{
+  color:var(--yellow);
+  font-size:19px;
+  font-weight:900;
+}
+
+.add{
+  display:block;
+  width:100%;
+  border:0;
+  border-radius:9px;
+  background:var(--red);
+  color:white;
+  padding:11px;
+  margin-top:12px;
+  font-weight:bold;
+}
+
+.empty{
+  color:var(--muted);
+  padding:20px;
+}
+
+.loading{
+  color:var(--yellow);
+  padding:20px;
+}
+
+.cart-bar{
+  position:fixed;
+  bottom:14px;
+  left:14px;
+  right:14px;
+  max-width:650px;
+  margin:auto;
+  background:var(--yellow);
+  color:#17100a;
+  border:0;
+  border-radius:14px;
+  padding:15px 18px;
+  font-weight:900;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 8px 30px #0009;
+  z-index:5;
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000c;
+  z-index:10;
+  align-items:flex-end;
+  justify-content:center;
+}
+
 .modal.open{display:flex}
-.modal-content{background:#17120f;border:1px solid #49372a;border-radius:20px 20px 0 0;width:100%;max-width:650px;max-height:90vh;overflow:auto;padding:20px}
-.modal-head{display:flex;justify-content:space-between;align-items:center}
-.close{background:#39271e;border:0;color:white;border-radius:50%;width:35px;height:35px}
-.cart-item{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #382a20;padding:13px 0}
+
+.modal-content{
+  background:#17120f;
+  border:1px solid #49372a;
+  border-radius:20px 20px 0 0;
+  width:100%;
+  max-width:650px;
+  max-height:90vh;
+  overflow:auto;
+  padding:20px;
+}
+
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.close{
+  background:#39271e;
+  border:0;
+  color:white;
+  border-radius:50%;
+  width:35px;
+  height:35px;
+}
+
+.cart-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:1px solid #382a20;
+  padding:13px 0;
+}
+
 .cart-item small{color:var(--muted)}
-.qty{display:flex;align-items:center;gap:10px}
-.qty button{background:var(--red);color:white;border:0;border-radius:7px;width:28px;height:28px}
-.total{display:flex;justify-content:space-between;font-size:20px;font-weight:bold;margin:18px 0;color:var(--yellow)}
+
+.qty{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.qty button{
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:7px;
+  width:28px;
+  height:28px;
+}
+
+.total{
+  display:flex;
+  justify-content:space-between;
+  font-size:20px;
+  font-weight:bold;
+  margin:18px 0;
+  color:var(--yellow);
+}
+
 .field{margin:12px 0}
-.field label{display:block;margin-bottom:7px;font-size:13px;color:#eee}
-.field input,.field select,.field textarea{width:100%;padding:13px;border-radius:9px;background:#261e18;border:1px solid #49372a;color:white}
-.field textarea{min-height:75px;resize:vertical}
-.checkout{width:100%;padding:15px;background:#168b48;color:white;border:0;border-radius:10px;font-weight:bold;margin-top:12px}
-.note{font-size:12px;color:var(--muted);line-height:1.5}
-footer{border-top:1px solid #29211c;text-align:center;padding:22px 12px 28px;background:#0b0908}
-footer p{color:#999;font-size:12px;margin:8px 0 18px}
-.creator-signature{font-size:10px;color:#777;line-height:1.8}
-.creator-signature a{color:#aaa;text-decoration:none}
-.creator-signature a:hover{color:#ddd;text-decoration:underline}
-@media(min-width:700px){.modal{align-items:center}.modal-content{border-radius:20px}}
+
+.field label{
+  display:block;
+  margin-bottom:7px;
+  font-size:13px;
+  color:#eee;
+}
+
+.field input,
+.field select,
+.field textarea{
+  width:100%;
+  padding:13px;
+  border-radius:9px;
+  background:#261e18;
+  border:1px solid #49372a;
+  color:white;
+}
+
+.field textarea{
+  min-height:75px;
+  resize:vertical;
+}
+
+.checkout{
+  width:100%;
+  padding:15px;
+  background:#168b48;
+  color:white;
+  border:0;
+  border-radius:10px;
+  font-weight:bold;
+  margin-top:12px;
+}
+
+.note{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+/* RODAPÉ E ASSINATURA DZ VITRINE */
+footer{
+  border-top:1px solid #29211c;
+  text-align:center;
+  padding:25px 12px 125px;
+  background:#0b0908;
+}
+
+footer p{
+  color:#999;
+  font-size:12px;
+  margin:8px 0 18px;
+}
+
+.creator-signature{
+  margin-top:15px;
+  font-size:11px;
+  color:#777;
+  line-height:2;
+}
+
+.creator-signature a{
+  display:inline-block;
+  color:#aaa;
+  text-decoration:none;
+}
+
+.creator-signature a:hover{
+  color:#ddd;
+  text-decoration:underline;
+}
+
+@media(min-width:700px){
+  .modal{align-items:center}
+  .modal-content{border-radius:20px}
+}
 </style>
 </head>
 
@@ -81,15 +410,25 @@ footer p{color:#999;font-size:12px;margin:8px 0 18px}
 
 <header>
   <div class="logo">LARICÃO <span>LANCHES</span></div>
-  <button class="cart-top" onclick="openCart()">🛒 Meu pedido <span id="topCount">0</span></button>
+
+  <button class="cart-top" onclick="openCart()">
+    🛒 Meu pedido <span id="topCount">0</span>
+  </button>
 </header>
 
 <main>
+
   <section class="hero">
     <div class="hero-content">
       <div class="eyebrow">SABOR QUE DÁ VONTADE!</div>
-      <h1>Seu pedido,<br><span style="color:#ffd52a">do seu jeito.</span></h1>
+
+      <h1>
+        Seu pedido,<br>
+        <span style="color:#ffd52a">do seu jeito.</span>
+      </h1>
+
       <p>Escolha seus favoritos, monte seu pedido e aproveite!</p>
+
       <strong>Peça agora pelo nosso cardápio digital.</strong>
     </div>
   </section>
@@ -105,7 +444,12 @@ footer p{color:#999;font-size:12px;margin:8px 0 18px}
     🌙 Atendimento à noite e madrugada
   </div>
 
-  <input class="search" id="search" placeholder="🔎 Procurar lanche, massa ou bebida..." oninput="renderProducts()">
+  <input
+    class="search"
+    id="search"
+    placeholder="🔎 Procurar lanche, massa ou bebida..."
+    oninput="renderProducts()"
+  >
 
   <nav class="categories">
     <button class="active" onclick="setCategory('all',this)">Todos</button>
@@ -121,15 +465,24 @@ footer p{color:#999;font-size:12px;margin:8px 0 18px}
   <div class="products" id="products">
     <div class="loading">Carregando cardápio...</div>
   </div>
+
 </main>
 
 <footer>
   <strong>LARICÃO LANCHES</strong>
+
   <p>Obrigado por escolher a gente! ❤️</p>
+
   <div class="creator-signature">
-    Criado por DZ Vitrine<br>
-    Quer seu próprio cardápio digital?
-    <a href="https://www.instagram.com/dz19oficial/" target="_blank" rel="noopener">Crie o seu também · @dz19oficial</a>
+    Site criado por DZ Vitrine<br>
+
+    <a
+      href="https://www.instagram.com/dz19oficial/"
+      target="_blank"
+      rel="noopener"
+    >
+      Instagram: @dz19oficial
+    </a>
   </div>
 </footer>
 
@@ -139,7 +492,9 @@ footer p{color:#999;font-size:12px;margin:8px 0 18px}
 </button>
 
 <div class="modal" id="cartModal" onclick="if(event.target===this)closeCart()">
+
   <div class="modal-content">
+
     <div class="modal-head">
       <h2>🛒 Seu pedido</h2>
       <button class="close" onclick="closeCart()">✕</button>
@@ -161,6 +516,7 @@ footer p{color:#999;font-size:12px;margin:8px 0 18px}
 
     <div class="field">
       <label>Como deseja receber?</label>
+
       <select id="orderType" onchange="toggleAddress()">
         <option value="Delivery">Delivery</option>
         <option value="Retirada no local">Retirada no local</option>
@@ -168,14 +524,17 @@ footer p{color:#999;font-size:12px;margin:8px 0 18px}
     </div>
 
     <div id="addressFields">
+
       <div class="field">
         <label>Endereço para entrega</label>
         <input id="address" placeholder="Rua, número e bairro">
       </div>
+
       <div class="field">
         <label>Ponto de referência</label>
         <input id="reference" placeholder="Ex.: perto de uma praça">
       </div>
+
     </div>
 
     <div class="field">
@@ -183,9 +542,14 @@ footer p{color:#999;font-size:12px;margin:8px 0 18px}
       <textarea id="notes" placeholder="Alguma observação?"></textarea>
     </div>
 
-    <p class="note">A taxa de entrega e o prazo serão confirmados diretamente pelo estabelecimento.</p>
+    <p class="note">
+      A taxa de entrega e o prazo serão confirmados diretamente pelo estabelecimento.
+    </p>
 
-    <button class="checkout" onclick="finishOrder()">FINALIZAR PELO WHATSAPP</button>
+    <button class="checkout" onclick="finishOrder()">
+      FINALIZAR PELO WHATSAPP
+    </button>
+
   </div>
 </div>
 
@@ -214,11 +578,12 @@ function escapeHTML(value){
   })[char]);
 }
 
-// Carrega os produtos do arquivo produtos.json
 async function loadProducts(){
+
   const list = document.getElementById("products");
 
   try{
+
     const response = await fetch("./produtos.json");
 
     if(!response.ok){
@@ -231,7 +596,6 @@ async function loadProducts(){
       throw new Error("O arquivo JSON está com formato incorreto");
     }
 
-    // Converte os nomes dos campos do JSON para o formato usado pelo site
     products = data.produtos
       .filter(p => p.disponivel !== false)
       .map(p => ({
@@ -251,34 +615,58 @@ async function loadProducts(){
       );
 
     productsLoaded = true;
+
     renderProducts();
     updateCart();
 
   }catch(error){
+
     console.error(error);
-    list.innerHTML = '<div class="empty">Não foi possível carregar o cardápio. Confira o arquivo produtos.json no GitHub.</div>';
+
+    list.innerHTML =
+      '<div class="empty">Não foi possível carregar o cardápio. Confira o arquivo produtos.json no GitHub.</div>';
+
     document.getElementById("featured").innerHTML = "";
+
   }
 }
 
 function productCard(p){
+
   return `
     <article class="product">
-      <img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy">
+
+      <img
+        src="${escapeHTML(p.image)}"
+        alt="${escapeHTML(p.name)}"
+        loading="lazy"
+      >
+
       <div class="product-body">
+
         <h3>${escapeHTML(p.name)}</h3>
+
         <p>${escapeHTML(p.description)}</p>
+
         <div class="price">${money(p.price)}</div>
-        <button class="add" onclick="addToCart(${p.id})">+ ADICIONAR</button>
+
+        <button class="add" onclick="addToCart(${p.id})">
+          + ADICIONAR
+        </button>
+
       </div>
     </article>
   `;
 }
 
 function renderProducts(){
+
   if(!productsLoaded) return;
 
-  const term = document.getElementById("search").value.toLowerCase().trim();
+  const term = document
+    .getElementById("search")
+    .value.toLowerCase()
+    .trim();
 
   const filtered = products.filter(p =>
     (activeCategory==="all" || p.category===activeCategory) &&
@@ -292,51 +680,77 @@ function renderProducts(){
   const list = document.getElementById("products");
 
   if(activeCategory==="all" && !term){
+
     const highlighted = products.filter(p=>p.featured);
+
     featured.innerHTML = highlighted.length
       ? highlighted.map(productCard).join("")
       : '<div class="empty">Nenhum destaque no momento.</div>';
+
   }else{
+
     featured.innerHTML = "";
+
   }
 
   list.innerHTML = filtered.length
     ? filtered.map(productCard).join("")
     : '<div class="empty">Nenhum produto encontrado.</div>';
+
 }
 
 function setCategory(category,button){
+
   activeCategory = category;
-  document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+
+  document
+    .querySelectorAll(".categories button")
+    .forEach(b=>b.classList.remove("active"));
+
   button.classList.add("active");
+
   renderProducts();
 }
 
 function addToCart(id){
+
   const product = products.find(p=>p.id===id);
+
   if(!product) return;
 
   cart[id] = (cart[id]||0)+1;
+
   updateCart();
 }
 
 function changeQty(id,amount){
+
   cart[id] = (cart[id]||0)+amount;
 
-  if(cart[id]<=0) delete cart[id];
+  if(cart[id]<=0){
+    delete cart[id];
+  }
 
   updateCart();
 }
 
 function getCount(){
+
   return Object.values(cart).reduce((a,b)=>a+b,0);
+
 }
 
 function getTotal(){
-  return products.reduce((sum,p)=>sum+p.price*(cart[p.id]||0),0);
+
+  return products.reduce(
+    (sum,p)=>sum+p.price*(cart[p.id]||0),
+    0
+  );
+
 }
 
 function updateCart(){
+
   const count = getCount();
   const total = getTotal();
 
@@ -348,37 +762,59 @@ function updateCart(){
   const items = products.filter(p=>cart[p.id]);
 
   document.getElementById("cartItems").innerHTML = items.length
+
     ? items.map(p=>`
+
       <div class="cart-item">
+
         <div>
           <strong>${escapeHTML(p.name)}</strong><br>
           <small>${money(p.price)} cada</small>
         </div>
+
         <div class="qty">
+
           <button onclick="changeQty(${p.id},-1)">−</button>
+
           <strong>${cart[p.id]}</strong>
+
           <button onclick="changeQty(${p.id},1)">+</button>
+
         </div>
+
       </div>
+
     `).join("")
+
     : '<p class="empty">Seu carrinho está vazio. Escolha algum produto!</p>';
+
 }
 
 function openCart(){
+
   document.getElementById("cartModal").classList.add("open");
+
   updateCart();
 }
 
 function closeCart(){
+
   document.getElementById("cartModal").classList.remove("open");
+
 }
 
 function toggleAddress(){
-  const delivery = document.getElementById("orderType").value==="Delivery";
-  document.getElementById("addressFields").style.display=delivery?"block":"none";
+
+  const delivery =
+    document.getElementById("orderType").value==="Delivery";
+
+  document.getElementById("addressFields").style.display =
+    delivery ? "block" : "none";
+
 }
 
 function finishOrder(){
+
   const items = products.filter(p=>cart[p.id]);
 
   if(!items.length){
@@ -403,28 +839,41 @@ function finishOrder(){
   }
 
   let message = `🍔 *NOVO PEDIDO - LARICÃO LANCHES*\n\n`;
+
   message += `👤 Cliente: ${name}\n`;
   message += `📦 Recebimento: ${type}\n`;
 
   if(type==="Delivery"){
+
     message += `📍 Endereço: ${address}\n`;
-    if(reference) message += `📌 Referência: ${reference}\n`;
+
+    if(reference){
+      message += `📌 Referência: ${reference}\n`;
+    }
+
   }
 
   message += `\n🛒 *ITENS DO PEDIDO*\n`;
 
   items.forEach(p=>{
+
     message += `${cart[p.id]}x ${p.name} - ${money(p.price*cart[p.id])}\n`;
+
   });
 
   message += `\n💰 *TOTAL: ${money(getTotal())}*\n`;
 
-  if(notes) message += `\n📝 Observações: ${notes}\n`;
+  if(notes){
+    message += `\n📝 Observações: ${notes}\n`;
+  }
 
   message += `\nPedido enviado pelo cardápio digital.`;
 
-  const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+  const url =
+    `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+
   window.open(url,"_blank");
+
 }
 
 loadProducts();
