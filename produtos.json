@@ -50,6 +50,16 @@
       "imagem": "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=600",
       "destaque": false,
       "disponivel": true
+    },
+    {
+      "id": 6,
+      "nome": "DZ VITRINE",
+      "categoria": "food",
+      "preco": 0,
+      "descricao": "Criação de sites profissionais, cardápios digitais, lojas virtuais e sistemas. Faça seu orçamento pelo Instagram @dz19oficial!",
+      "imagem": "https://raw.githubusercontent.com/otakuanimebr7-cpu/Vitrine/main/dz-vitrine-banner.png",
+      "destaque": true,
+      "disponivel": true
     }
   ]
 }
