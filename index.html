@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,42 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 <title>Laricão Lanches | Delivery</title>
-
 <style>
-:root{
- --red:#ed101b;--yellow:#ffca05;--green:#39df35;
- --bg:#080808;--card:#151515;--line:#292929;
-}
+:root{--red:#ed101b;--yellow:#ffca05;--green:#39df35;--bg:#080808;--card:#151515;--line:#292929}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:white;font-family:Arial,Helvetica,sans-serif;padding-bottom:100px}
 button,input,textarea{font:inherit}
 button{cursor:pointer;border:0}
-
-header{
- background:#050505;border-bottom:1px solid #292929;padding:12px 4%;
- display:flex;align-items:center;justify-content:space-between;gap:15px;
- position:sticky;top:0;z-index:20;
-}
+header{background:#050505;border-bottom:1px solid #292929;padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:20}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{width:65px;height:65px;object-fit:contain}
 .brand-name{font-size:29px;font-weight:900;font-style:italic;line-height:.9}
 .brand-name span{display:block;color:var(--red);margin-left:23px}
 .status{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:30px;font-size:11px;font-weight:900;white-space:nowrap}
 .status.open{color:#39df35;background:#123116;border:1px solid #236d2a}
-.status.closed{color:#ff4650;background:#351014;border:1px solid #7d2028}
 .status-dot{width:8px;height:8px;border-radius:50%;background:currentColor}
 .brand-area{display:flex;flex-direction:column;gap:7px}
 nav{display:flex;align-items:center;gap:5px;background:#111;border:1px solid #292929;border-radius:40px;padding:6px}
 nav a{color:white;text-decoration:none;padding:11px 15px;text-align:center;font-size:12px;border-radius:30px}
 nav a:hover{color:var(--red);background:#222}
 .order-top{background:var(--red);color:white;padding:14px 18px;border-radius:30px;font-weight:bold;white-space:nowrap}
-.order-top:disabled{background:#444;color:#aaa;cursor:not-allowed}
-
-.hero{
- min-height:320px;display:flex;align-items:center;padding:35px 6%;
- background:linear-gradient(90deg,#050505 0%,#050505d9 34%,#05050522 100%),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600') center/cover;
- border-bottom:2px solid #681015;
-}
+.hero{min-height:320px;display:flex;align-items:center;padding:35px 6%;background:linear-gradient(90deg,#050505 0%,#050505d9 34%,#05050522 100%),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600') center/cover;border-bottom:2px solid #681015}
 .hero-content{max-width:500px}
 .hero h1{font-size:clamp(42px,6vw,76px);font-weight:1000;font-style:italic;line-height:.95}
 .hero h1 span{display:block;color:var(--red)}
@@ -49,13 +32,11 @@ nav a:hover{color:var(--red);background:#222}
 .hero p strong{color:var(--yellow)}
 .hero small{display:block;margin-top:20px;font-size:15px}
 .hero button{margin-top:20px;padding:13px 23px;background:var(--yellow);color:#111;border-radius:8px;font-weight:900}
-
 .wrap{max-width:1450px;margin:auto;padding:20px 3%}
 .categories{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--red) #222}
 .cat{flex:0 0 auto;background:#171717;color:white;border:1px solid #292929;border-radius:30px;padding:14px 21px;font-weight:bold;white-space:nowrap}
 .cat.active,.cat:hover{background:var(--red);border-color:var(--red)}
 .search{width:100%;padding:14px;background:#151515;color:white;border:1px solid #333;border-radius:10px;outline:none;margin-bottom:22px}
-
 .section{margin-bottom:27px;scroll-margin-top:115px}
 .section-title{font-size:19px;font-weight:900;border-left:4px solid var(--red);padding-left:11px;margin-bottom:14px}
 .section-row{display:flex;gap:13px;overflow-x:auto;overflow-y:hidden;padding:5px 2px 15px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--red) #222}
@@ -69,10 +50,8 @@ nav a:hover{color:var(--red);background:#222}
 .product-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:12px}
 .price{color:var(--yellow);font-size:17px;font-weight:900}
 .add{background:var(--red);color:white;padding:9px 12px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
-.add:hover{background:#bd0010}
 .add:disabled{background:#444;color:#aaa;cursor:not-allowed}
 .no-result{padding:25px;color:#aaa}
-
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:20px}
 .sidebar{background:#101010;border:1px solid #393939;border-radius:14px;height:max-content;position:sticky;top:110px;overflow:hidden}
 .sidebar-head{display:flex;justify-content:space-between;align-items:center;padding:17px;border-bottom:1px solid #333;font-size:18px;font-weight:bold}
@@ -89,7 +68,6 @@ nav a:hover{color:var(--red);background:#222}
 .total strong{color:var(--green);font-size:19px}
 .whatsapp{width:100%;background:var(--green);color:#071007;padding:14px 8px;border-radius:25px;font-weight:900}
 .whatsapp:disabled{background:#444;color:#aaa;cursor:not-allowed}
-
 .benefits{display:flex;justify-content:space-around;flex-wrap:wrap;gap:15px;background:#111;padding:20px 3%;border-top:1px solid #333;border-bottom:1px solid #661018}
 .benefits span{font-size:13px;font-weight:bold}
 .benefits b{color:var(--red);font-size:21px;margin-right:7px}
@@ -97,7 +75,6 @@ footer{background:#050505;padding:30px 4%;display:grid;grid-template-columns:1fr
 footer h3{margin-bottom:12px}
 footer p{font-size:13px;color:#ccc;line-height:1.7}
 footer a{color:white;text-decoration:none}
-
 .overlay{display:none;position:fixed;inset:0;background:#000c;z-index:50;align-items:center;justify-content:center;padding:15px}
 .overlay.show{display:flex}
 .modal{width:100%;max-width:490px;max-height:90vh;overflow:auto;background:#171717;border:1px solid #444;border-radius:16px;padding:22px}
@@ -110,46 +87,43 @@ footer a{color:white;text-decoration:none}
 .choices button{padding:16px;background:#252525;color:white;border:2px solid #444;border-radius:10px;font-weight:bold}
 .choices button.selected{border-color:var(--red);background:#3a1719}
 .send{width:100%;background:var(--green);color:#071007;padding:15px;border-radius:9px;font-weight:900;margin-top:12px}
-
 .mobile-cart{display:none}
 @media(max-width:1000px){
- header{flex-wrap:wrap}
- nav{order:3;width:100%;justify-content:space-around}
- nav a{padding:9px;font-size:11px}
- .layout{grid-template-columns:minmax(0,1fr) 230px}
+header{flex-wrap:wrap}
+nav{order:3;width:100%;justify-content:space-around}
+nav a{padding:9px;font-size:11px}
+.layout{grid-template-columns:minmax(0,1fr) 230px}
 }
 @media(max-width:650px){
- header{position:relative;padding:10px 12px}
- .brand img{width:51px;height:51px}
- .brand-name{font-size:23px}
- .status{font-size:10px;padding:6px 9px}
- .order-top{font-size:11px;padding:12px}
- nav{overflow-x:auto}
- nav a{min-width:60px}
- .hero{min-height:230px;padding:22px;background-position:60% center}
- .hero h1{font-size:45px}
- .hero p{font-size:17px}
- .hero small{font-size:12px}
- .wrap{padding:15px 12px 25px}
- .layout{display:block}
- .product{flex-basis:175px;width:175px}
- .product img{height:120px}
- .product-info{padding:9px}
- .product h3{font-size:13px}
- .product p{font-size:11px}
- .price{font-size:14px}
- .add{padding:8px;font-size:11px}
- .product-badge{font-size:9px;padding:6px 7px}
- .sidebar{position:static;margin-top:22px}
- .benefits{justify-content:flex-start}
- footer{grid-template-columns:1fr}
- .mobile-cart{display:block;position:fixed;bottom:22px;left:0;width:100%;padding:10px 13px;background:#080808;border-top:1px solid #333;z-index:30}
- .mobile-cart button{width:100%;padding:15px;border-radius:10px;background:var(--red);color:white;font-weight:bold;display:flex;justify-content:space-between}
- .mobile-cart button:disabled{background:#444;color:#aaa;cursor:not-allowed}
+header{position:relative;padding:10px 12px}
+.brand img{width:51px;height:51px}
+.brand-name{font-size:23px}
+.status{font-size:10px;padding:6px 9px}
+.order-top{font-size:11px;padding:12px}
+nav{overflow-x:auto}
+nav a{min-width:60px}
+.hero{min-height:230px;padding:22px;background-position:60% center}
+.hero h1{font-size:45px}
+.hero p{font-size:17px}
+.hero small{font-size:12px}
+.wrap{padding:15px 12px 25px}
+.layout{display:block}
+.product{flex-basis:175px;width:175px}
+.product img{height:120px}
+.product-info{padding:9px}
+.product h3{font-size:13px}
+.product p{font-size:11px}
+.price{font-size:14px}
+.add{padding:8px;font-size:11px}
+.product-badge{font-size:9px;padding:6px 7px}
+.sidebar{position:static;margin-top:22px}
+.benefits{justify-content:flex-start}
+footer{grid-template-columns:1fr}
+.mobile-cart{display:block;position:fixed;bottom:22px;left:0;width:100%;padding:10px 13px;background:#080808;border-top:1px solid #333;z-index:30}
+.mobile-cart button{width:100%;padding:15px;border-radius:10px;background:var(--red);color:white;font-weight:bold;display:flex;justify-content:space-between}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -157,12 +131,9 @@ footer a{color:white;text-decoration:none}
   <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Laricão">
   <div class="brand-area">
    <div class="brand-name">Laricão<span>Lanches</span></div>
-   <div id="storeStatus" class="status open">
-    <span class="status-dot"></span><span>ABERTO</span>
-   </div>
+   <div id="storeStatus" class="status open"><span class="status-dot"></span><span>ABERTO</span></div>
   </div>
  </div>
-
  <nav>
   <a href="#inicio">🏠<br>Início</a>
   <a href="#cardapio">🍴<br>Cardápio</a>
@@ -170,7 +141,6 @@ footer a{color:white;text-decoration:none}
   <a href="#localizacao">📍<br>Localização</a>
   <a href="#contato">☎<br>Contato</a>
  </nav>
-
  <button class="order-top" id="topOrder" onclick="openCheckout()">◉ Fazer pedido →</button>
 </header>
 
@@ -192,13 +162,15 @@ footer a{color:white;text-decoration:none}
   <button class="cat" onclick="filter('bebidas',this)">🥤 Bebidas</button>
  </div>
 
- <input class="search" id="search" placeholder="🔎 Buscar no cardápio..." oninput="render()">
+ <input class="search" id="search" type="search" placeholder="🔎 Buscar no cardápio..." oninput="render()">
 
  <div class="layout">
   <div id="menu"></div>
+
   <aside class="sidebar">
    <div class="sidebar-head">
-    <span>🛒 Meu Pedido</span><span class="count" id="count">0</span>
+    <span>🛒 Meu Pedido</span>
+    <span class="count" id="count">0</span>
    </div>
    <div class="sidebar-content">
     <div id="cart">
@@ -208,35 +180,31 @@ footer a{color:white;text-decoration:none}
       <p>Adicione seus produtos<br>para continuar.</p>
      </div>
     </div>
-    <div class="total"><span>Total:</span><strong id="total">R$ 0,00</strong></div>
-    <button class="whatsapp" id="sideOrder" onclick="openCheckout()">◉ Finalizar pelo WhatsApp ›</button>
    </div>
   </aside>
  </div>
 </main>
 
-<div class="benefits" id="delivery">
- <span><b>ϟ</b> Entrega Rápida</span>
- <span><b>⬟</b> Pagamento combinado</span>
- <span><b>★</b> Qualidade Garantida</span>
- <span><b>♧</b> Atendimento Especializado</span>
-</div>
+<section class="benefits" id="delivery">
+ <span><b>✓</b> Delivery disponível</span>
+ <span><b>✓</b> Retirada no local</span>
+ <span><b>✓</b> Pedido pelo WhatsApp</span>
+</section>
 
 <footer>
- <div>
-  <h2>🍔 Laricão Lanches</h2>
-  <p>Sempre com você!</p>
-  <p>Sabor de verdade em cada mordida.</p>
- </div>
  <div id="localizacao">
-  <h3>📍 Nossa Localização</h3>
+  <h3>📍 Onde estamos</h3>
   <p>Avenida Cafeteira, ao lado do Restaurante Popular.</p>
   <p>Atendimento das 20h às 5h da manhã.</p>
  </div>
+ <div>
+  <h3>🛵 Delivery</h3>
+  <p>Peça pelo nosso cardápio online e finalize diretamente pelo WhatsApp.</p>
+ </div>
  <div id="contato">
-  <h3>Siga nossas redes sociais</h3>
-  <p><a href="https://instagram.com/" target="_blank">📸 Instagram</a></p>
-  <p>📱 WhatsApp: faça seu pedido online</p>
+  <h3>📱 Fale com a gente</h3>
+  <p><a href="https://wa.me/5598981887951" target="_blank" rel="noopener">WhatsApp: faça seu pedido online</a></p>
+  <p><a href="https://instagram.com/" target="_blank" rel="noopener">📸 Instagram</a></p>
  </div>
 </footer>
 
@@ -254,46 +222,52 @@ footer a{color:white;text-decoration:none}
    <button class="close" onclick="closeCheckout()">×</button>
   </div>
   <p style="color:#bbb;font-size:13px">Como deseja receber seu pedido?</p>
-
   <div class="choices">
    <button id="deliveryChoice" onclick="setMode('delivery')">🛵<br><br>Delivery</button>
    <button id="pickupChoice" onclick="setMode('pickup')">🏪<br><br>Retirada</button>
   </div>
-
   <label>Seu nome *</label>
   <input id="name" placeholder="Digite seu nome">
-
   <div id="addressBox" style="display:none">
    <label>Endereço completo *</label>
    <input id="address" placeholder="Rua, número e bairro">
    <label>Referência</label>
    <input id="reference" placeholder="Ponto de referência">
   </div>
-
   <label>Observações</label>
   <textarea id="notes" placeholder="Alguma observação?"></textarea>
-
   <div class="total">
-   <span>Total do pedido</span><strong id="modalTotal">R$ 0,00</strong>
+   <span>Total do pedido</span>
+   <strong id="modalTotal">R$ 0,00</strong>
   </div>
   <button class="send" onclick="sendOrder()">◉ ENVIAR PEDIDO PELO WHATSAPP</button>
  </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* CONFIGURAÇÃO DO SUPABASE */
+const SUPABASE_URL="https://iiendyeudsyuhbfvmcqy.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_HmQSeNajx0TkphRH1GaFYA_B_qropLH";
 const WHATSAPP_NUMBER="5598981887951";
 
-const products=[
- {id:1,name:"X-Tudo",category:"hamburgueres",price:25,featured:true,desc:"Pão, carne, queijo, presunto, bacon, alface e tomate.",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500"},
- {id:2,name:"X-Bacon",category:"hamburgueres",price:22,desc:"Pão, carne, queijo, bacon, alface e tomate.",img:"https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=500"},
- {id:3,name:"X-Salada",category:"hamburgueres",price:20,desc:"Pão, carne, queijo e salada completa.",img:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=500"},
- {id:4,name:"Cachorro-Quente",category:"hotdog",price:15,featured:true,desc:"Salsicha, molho e batata palha.",img:"https://images.unsplash.com/photo-1612392062126-3c5f6d3a7a8e?w=500"},
- {id:5,name:"Porção de Batata",category:"porcoes",price:15,desc:"Batata frita crocante.",img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500"},
- {id:6,name:"Nuggets",category:"porcoes",price:18,desc:"10 unidades de nuggets.",img:"https://images.unsplash.com/photo-1562967914-608f82629710?w=500"},
- {id:7,name:"Coca-Cola",category:"bebidas",price:7,desc:"Lata 350ml gelada.",img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500"},
- {id:8,name:"Guaraná Antarctica",category:"bebidas",price:7,desc:"Lata 350ml gelada.",img:"https://images.unsplash.com/photo-1581636625402-3726ecdf080e?w=500"},
- {id:9,name:"Combo Laricão",category:"combos",price:35,featured:true,desc:"Um combo especial para matar sua fome.",img:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=500"},
- {id:10,name:"Macarronada",category:"porcoes",price:25,desc:"Macarronada preparada na hora.",img:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=500"}
+const supabaseClient=window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_ANON_KEY
+);
+
+/* PRODUTOS DE DEMONSTRAÇÃO */
+const demoProducts=[
+{id:1,name:"X-Tudo",category:"hamburgueres",price:25,featured:true,desc:"Pão, carne, queijo, presunto, bacon, alface e tomate.",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500"},
+{id:2,name:"X-Bacon",category:"hamburgueres",price:22,desc:"Pão, carne, queijo, bacon, alface e tomate.",img:"https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=500"},
+{id:3,name:"X-Salada",category:"hamburgueres",price:20,desc:"Pão, carne, queijo e salada completa.",img:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=500"},
+{id:4,name:"Cachorro-Quente",category:"hotdog",price:15,featured:true,desc:"Salsicha, molho e batata palha.",img:"https://images.unsplash.com/photo-1612392062126-3c5f6d3a7a8e?w=500"},
+{id:5,name:"Porção de Batata",category:"porcoes",price:15,desc:"Batata frita crocante.",img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500"},
+{id:6,name:"Nuggets",category:"porcoes",price:18,desc:"10 unidades de nuggets.",img:"https://images.unsplash.com/photo-1562967914-608f82629710?w=500"},
+{id:7,name:"Coca-Cola",category:"bebidas",price:7,desc:"Lata 350ml gelada.",img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500"},
+{id:8,name:"Guaraná Antarctica",category:"bebidas",price:7,desc:"Lata 350ml gelada.",img:"https://images.unsplash.com/photo-1581636625402-3726ecdf080e?w=500"},
+{id:9,name:"Combo Laricão",category:"combos",price:35,featured:true,desc:"Um combo especial para matar sua fome.",img:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=500"},
+{id:10,name:"Macarronada",category:"porcoes",price:25,desc:"Macarronada preparada na hora.",img:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=500"}
 ];
 
 const categories=[
@@ -303,38 +277,49 @@ const categories=[
  ["bebidas","🥤 BEBIDAS"]
 ];
 
+let products=[...demoProducts];
 let cart={};
 let category="todos";
 let mode="";
 
-/* LOJA ABERTA CONTINUAMENTE */
-function isStoreOpen(){
- return true;
-}
-
-function updateStoreStatus(){
- const status=document.getElementById("storeStatus");
- status.className="status open";
- status.innerHTML='<span class="status-dot"></span><span>ABERTO</span>';
-
- [
-  document.getElementById("topOrder"),
-  document.getElementById("sideOrder"),
-  document.getElementById("mobileOrder")
- ].forEach(button=>{
-  if(button)button.disabled=false;
- });
-
- document.querySelectorAll(".add").forEach(button=>{
-  button.disabled=false;
- });
-
-}
-
-const money=value=>value.toLocaleString("pt-BR",{
- style:"currency",currency:"BRL"
+const money=v=>Number(v||0).toLocaleString("pt-BR",{
+ style:"currency",
+ currency:"BRL"
 });
 
+/* CARREGA OS PRODUTOS DO SUPABASE */
+async function loadProducts(){
+ const {data,error}=await supabaseClient
+  .from("produtos")
+  .select("*")
+  .eq("disponivel",true)
+  .order("id");
+
+ if(error){
+  console.error("Supabase:",error.message);
+  return;
+ }
+
+ if(data && data.length){
+  products=data.map(p=>({
+   id:p.id,
+   name:p.nome,
+   category:p.categoria||"lanches",
+   price:Number(p.preco),
+   featured:!!p.destaque,
+   desc:p.descricao||"",
+   img:p.imagem_url||"https://placehold.co/500x300/222/fff?text=Laricao+Lanches"
+  }));
+ }else if(data && data.length===0){
+  products=[];
+ }
+
+ cart={};
+ render();
+ updateCart();
+}
+
+/* MOSTRA OS PRODUTOS */
 function render(){
  const term=document.getElementById("search").value.toLowerCase();
  const root=document.getElementById("menu");
@@ -343,17 +328,14 @@ function render(){
  categories.forEach(([key,title])=>{
   if(category!=="todos"&&category!==key)return;
 
-  let items;
-
-  if(key==="destaques"){
-   items=products.filter(p=>p.featured);
-  }else if(key==="lanches"){
-   items=products.filter(p=>["hamburgueres","hotdog","combos"].includes(p.category));
-  }else{
-   items=products.filter(p=>p.category===key);
-  }
+  let items=key==="destaques"
+   ?products.filter(p=>p.featured)
+   :key==="lanches"
+    ?products.filter(p=>["hamburgueres","hotdog","combos","lanches"].includes(p.category))
+    :products.filter(p=>p.category===key);
 
   items=items.filter(p=>(p.name+" "+p.desc).toLowerCase().includes(term));
+
   if(!items.length)return;
 
   const section=document.createElement("section");
@@ -420,22 +402,26 @@ function render(){
  if(!root.innerHTML){
   root.innerHTML='<div class="no-result">Nenhum produto encontrado.</div>';
  }
-
- updateStoreStatus();
 }
 
+/* FILTROS */
 function filter(value,btn){
  category=value;
- document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
+
+ document.querySelectorAll(".cat").forEach(b=>{
+  b.classList.remove("active");
+ });
+
  btn.classList.add("active");
  render();
 
  if(value!=="todos"){
-  const section=document.getElementById("sec-"+value);
-  if(section)section.scrollIntoView({behavior:"smooth",block:"start"});
+  const s=document.getElementById("sec-"+value);
+  if(s)s.scrollIntoView({behavior:"smooth",block:"start"});
  }
 }
 
+/* CARRINHO */
 function addProduct(id){
  cart[id]=(cart[id]||0)+1;
  updateCart();
@@ -448,7 +434,7 @@ function change(id,amount){
 }
 
 function getTotal(){
- return products.reduce((sum,p)=>sum+p.price*(cart[p.id]||0),0);
+ return products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0);
 }
 
 function getCount(){
@@ -471,12 +457,7 @@ function updateCart(){
  const selected=products.filter(p=>cart[p.id]);
 
  if(!selected.length){
-  root.innerHTML=`
-   <div class="empty-cart">
-    <div class="icon">🛒</div>
-    <strong>Seu carrinho está vazio!</strong>
-    <p>Adicione seus produtos<br>para continuar.</p>
-   </div>`;
+  root.innerHTML='<div class="empty-cart"><div class="icon">🛒</div><strong>Seu carrinho está vazio!</strong><p>Adicione seus produtos<br>para continuar.</p></div>';
   return;
  }
 
@@ -490,6 +471,7 @@ function updateCart(){
 
   const price=document.createElement("span");
   price.textContent=money(p.price*cart[p.id]);
+
   info.append(name,price);
 
   const qty=document.createElement("div");
@@ -512,11 +494,12 @@ function updateCart(){
  });
 }
 
+/* FINALIZAÇÃO */
 function openCheckout(){
  if(!getCount()){
-  alert("Adicione produtos ao pedido primeiro!");
-  return;
+  return alert("Adicione produtos ao pedido primeiro!");
  }
+
  document.getElementById("checkout").classList.add("show");
  updateCart();
 }
@@ -525,16 +508,17 @@ function closeCheckout(){
  document.getElementById("checkout").classList.remove("show");
 }
 
-function setMode(value){
- mode=value;
+function setMode(v){
+ mode=v;
 
- document.getElementById("deliveryChoice").classList.toggle("selected",value==="delivery");
- document.getElementById("pickupChoice").classList.toggle("selected",value==="pickup");
+ document.getElementById("deliveryChoice").classList.toggle("selected",v==="delivery");
+ document.getElementById("pickupChoice").classList.toggle("selected",v==="pickup");
 
  document.getElementById("addressBox").style.display=
-  value==="delivery"?"block":"none";
+  v==="delivery"?"block":"none";
 }
 
+/* ENVIA O PEDIDO PARA O WHATSAPP */
 function sendOrder(){
  const name=document.getElementById("name").value.trim();
  const address=document.getElementById("address").value.trim();
@@ -567,16 +551,16 @@ function sendOrder(){
 
  message+="\n\nAguardo a confirmação do pedido!";
 
- const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
-
- window.open(url,"_blank");
+ window.open(
+  "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),
+  "_blank"
+ );
 }
 
 /* INICIALIZAÇÃO */
 render();
 updateCart();
-updateStoreStatus();
+loadProducts();
 </script>
-
 </body>
 </html>
