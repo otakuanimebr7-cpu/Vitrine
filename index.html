@@ -8,107 +8,473 @@
 <title>Laricão Lanches | Delivery</title>
 
 <style>
-:root{--red:#ed101b;--yellow:#ffca05;--green:#39df35;--bg:#080808;--card:#151515;--line:#292929}
+:root{
+ --red:#ed101b;
+ --yellow:#ffca05;
+ --green:#39df35;
+ --bg:#080808;
+ --card:#151515;
+ --line:#292929
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:white;font-family:Arial,Helvetica,sans-serif;padding-bottom:100px}
+body{
+ background:var(--bg);
+ color:white;
+ font-family:Arial,Helvetica,sans-serif;
+ padding-bottom:100px
+}
 button,input,textarea{font:inherit}
 button{cursor:pointer;border:0}
-header{background:#050505;border-bottom:1px solid #292929;padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:20}
+
+header{
+ background:#050505;
+ border-bottom:1px solid #292929;
+ padding:12px 4%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ position:sticky;
+ top:0;
+ z-index:20
+}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{width:55px;height:55px;object-fit:contain}
 .brand-name{font-size:25px;font-weight:900;font-style:italic}
 .brand-name span{color:var(--red)}
-.status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:30px;font-size:10px;font-weight:900;color:var(--green);background:#123116}
+.status{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ padding:7px 10px;
+ border-radius:30px;
+ font-size:10px;
+ font-weight:900;
+ color:var(--green);
+ background:#123116
+}
 .status-dot{width:8px;height:8px;border-radius:50%;background:currentColor}
-nav{display:flex;align-items:center;gap:5px;background:#111;border:1px solid #292929;border-radius:40px;padding:6px}
-nav a{color:white;text-decoration:none;padding:10px;font-size:11px;border-radius:30px}
+nav{
+ display:flex;
+ align-items:center;
+ gap:5px;
+ background:#111;
+ border:1px solid #292929;
+ border-radius:40px;
+ padding:6px
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ padding:10px;
+ font-size:11px;
+ border-radius:30px
+}
 nav a:hover{background:#222}
 .header-buttons{display:flex;gap:8px;flex-wrap:wrap}
-.order-top,.track-top{padding:12px 15px;border-radius:30px;font-weight:bold;white-space:nowrap}
+.order-top,.track-top{
+ padding:12px 15px;
+ border-radius:30px;
+ font-weight:bold;
+ white-space:nowrap
+}
 .order-top{background:var(--red);color:white}
 .track-top{background:#252525;color:var(--yellow);border:1px solid #555}
-.hero{min-height:300px;display:flex;align-items:center;padding:35px 6%;background:linear-gradient(90deg,#050505 0%,#050505d9 34%,#05050522 100%),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600') center/cover;border-bottom:2px solid #681015}
+
+.hero{
+ min-height:300px;
+ display:flex;
+ align-items:center;
+ padding:35px 6%;
+ background:
+ linear-gradient(90deg,#050505 0%,#050505d9 34%,#05050522 100%),
+ url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600') center/cover;
+ border-bottom:2px solid #681015
+}
 .hero-content{max-width:500px}
-.hero h1{font-size:clamp(42px,6vw,76px);font-weight:1000;font-style:italic;line-height:.95}
+.hero h1{
+ font-size:clamp(42px,6vw,76px);
+ font-weight:1000;
+ font-style:italic;
+ line-height:.95
+}
 .hero h1 span{display:block;color:var(--red)}
 .hero p{font-size:22px;font-weight:bold;margin-top:16px}
 .hero p strong{color:var(--yellow)}
 .hero small{display:block;margin-top:20px;font-size:15px}
-.hero button{margin-top:20px;padding:13px 23px;background:var(--yellow);color:#111;border-radius:8px;font-weight:900}
+.hero button{
+ margin-top:20px;
+ padding:13px 23px;
+ background:var(--yellow);
+ color:#111;
+ border-radius:8px;
+ font-weight:900
+}
+
 .wrap{max-width:1450px;margin:auto;padding:20px 3%}
-.categories{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 18px}
-.cat{flex:0 0 auto;background:#171717;color:white;border:1px solid #292929;border-radius:30px;padding:14px 21px;font-weight:bold;white-space:nowrap}
+.categories{
+ display:flex;
+ gap:10px;
+ overflow-x:auto;
+ padding:3px 2px 18px
+}
+.cat{
+ flex:0 0 auto;
+ background:#171717;
+ color:white;
+ border:1px solid #292929;
+ border-radius:30px;
+ padding:14px 21px;
+ font-weight:bold;
+ white-space:nowrap
+}
 .cat.active,.cat:hover{background:var(--red);border-color:var(--red)}
-.search{width:100%;padding:14px;background:#151515;color:white;border:1px solid #333;border-radius:10px;outline:none;margin-bottom:22px}
+.search{
+ width:100%;
+ padding:14px;
+ background:#151515;
+ color:white;
+ border:1px solid #333;
+ border-radius:10px;
+ outline:none;
+ margin-bottom:22px
+}
 .section{margin-bottom:27px}
-.section-title{font-size:19px;font-weight:900;border-left:4px solid var(--red);padding-left:11px;margin-bottom:14px}
-.section-row{display:flex;gap:13px;overflow-x:auto;padding:5px 2px 15px;scroll-snap-type:x mandatory}
-.product{position:relative;flex:0 0 210px;background:var(--card);border:1px solid #292929;border-radius:13px;overflow:hidden;scroll-snap-align:start}
-.product img{display:block;width:100%;height:145px;object-fit:cover;background:#222}
-.product-badge{position:absolute;top:9px;left:9px;background:var(--yellow);color:#111;padding:7px 9px;border-radius:6px;font-size:10px;font-weight:1000}
+.section-title{
+ font-size:19px;
+ font-weight:900;
+ border-left:4px solid var(--red);
+ padding-left:11px;
+ margin-bottom:14px
+}
+.section-row{
+ display:flex;
+ gap:13px;
+ overflow-x:auto;
+ padding:5px 2px 15px;
+ scroll-snap-type:x mandatory
+}
+.product{
+ position:relative;
+ flex:0 0 210px;
+ background:var(--card);
+ border:1px solid #292929;
+ border-radius:13px;
+ overflow:hidden;
+ scroll-snap-align:start
+}
+.product img{
+ display:block;
+ width:100%;
+ height:145px;
+ object-fit:cover;
+ background:#222
+}
+.product-badge{
+ position:absolute;
+ top:9px;
+ left:9px;
+ background:var(--yellow);
+ color:#111;
+ padding:7px 9px;
+ border-radius:6px;
+ font-size:10px;
+ font-weight:1000
+}
 .product-info{padding:11px}
 .product h3{font-size:15px;margin-bottom:6px}
-.product p{color:#ccc;font-size:12px;line-height:1.45;min-height:34px}
-.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:12px}
+.product p{
+ color:#ccc;
+ font-size:12px;
+ line-height:1.45;
+ min-height:34px
+}
+.product-bottom{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:5px;
+ margin-top:12px
+}
 .price{color:var(--yellow);font-size:17px;font-weight:900}
-.add{background:var(--red);color:white;padding:9px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.add{
+ background:var(--red);
+ color:white;
+ padding:9px 12px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold
+}
 .no-result{padding:25px;color:#aaa}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:20px}
-.sidebar{background:#101010;border:1px solid #393939;border-radius:14px;height:max-content;position:sticky;top:110px;overflow:hidden}
-.sidebar-head{display:flex;justify-content:space-between;padding:17px;border-bottom:1px solid #333;font-size:18px;font-weight:bold}
-.count{background:var(--red);width:29px;height:29px;display:grid;place-items:center;border-radius:50%}
+
+.layout{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 275px;
+ gap:20px
+}
+.sidebar{
+ background:#101010;
+ border:1px solid #393939;
+ border-radius:14px;
+ height:max-content;
+ position:sticky;
+ top:110px;
+ overflow:hidden
+}
+.sidebar-head{
+ display:flex;
+ justify-content:space-between;
+ padding:17px;
+ border-bottom:1px solid #333;
+ font-size:18px;
+ font-weight:bold
+}
+.count{
+ background:var(--red);
+ width:29px;
+ height:29px;
+ display:grid;
+ place-items:center;
+ border-radius:50%
+}
 .sidebar-content{padding:15px}
 .empty-cart{text-align:center;padding:28px 5px;color:#ccc}
 .empty-cart .icon{font-size:50px;margin-bottom:12px}
 .empty-cart p{font-size:13px;line-height:1.6;margin-top:8px}
-.cart-line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #292929;font-size:12px}
+.cart-line{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ padding:12px 0;
+ border-bottom:1px solid #292929;
+ font-size:12px
+}
 .cart-line strong{display:block;margin-bottom:5px}
 .qty{display:flex;align-items:center;gap:8px}
 .qty button{background:#333;color:white;border-radius:5px;padding:6px 10px}
-.total{display:flex;justify-content:space-between;border-top:1px solid #444;padding:17px 0;font-weight:bold}
+.total{
+ display:flex;
+ justify-content:space-between;
+ border-top:1px solid #444;
+ padding:17px 0;
+ font-weight:bold
+}
 .total strong{color:var(--green);font-size:19px}
-.benefits{display:flex;justify-content:space-around;flex-wrap:wrap;gap:15px;background:#111;padding:20px 3%;border-block:1px solid #333}
+
+.benefits{
+ display:flex;
+ justify-content:space-around;
+ flex-wrap:wrap;
+ gap:15px;
+ background:#111;
+ padding:20px 3%;
+ border-block:1px solid #333
+}
 .benefits span{font-size:13px;font-weight:bold}
 .benefits b{color:var(--red);font-size:21px;margin-right:7px}
-footer{background:#050505;padding:30px 4%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:25px}
+
+footer{
+ background:#050505;
+ padding:30px 4%;
+ display:grid;
+ grid-template-columns:1fr 1fr 1fr;
+ gap:25px
+}
 footer h3{margin-bottom:12px}
 footer p{font-size:13px;color:#ccc;line-height:1.7}
 footer a{color:white;text-decoration:none}
-.footer-credit{grid-column:1/-1;border-top:1px solid #292929;padding-top:17px;text-align:center;color:#888;font-size:11px}
+.footer-credit{
+ grid-column:1/-1;
+ border-top:1px solid #292929;
+ padding-top:17px;
+ text-align:center;
+ color:#888;
+ font-size:11px
+}
 .footer-credit a{color:var(--yellow);font-weight:bold}
-.overlay{display:none;position:fixed;inset:0;background:#000d;z-index:50;align-items:center;justify-content:center;padding:15px}
+
+.overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000d;
+ z-index:50;
+ align-items:center;
+ justify-content:center;
+ padding:15px
+}
 .overlay.show{display:flex}
-.modal{width:100%;max-width:490px;max-height:90vh;overflow:auto;background:#171717;border:1px solid #444;border-radius:16px;padding:22px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}
-.close{background:#333;color:white;width:34px;height:34px;border-radius:50%;font-size:21px;flex-shrink:0}
-.modal label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
-.modal input,.modal textarea{width:100%;padding:13px;border-radius:8px;background:#252525;border:1px solid #444;color:white;outline:none}
+.modal{
+ width:100%;
+ max-width:490px;
+ max-height:90vh;
+ overflow:auto;
+ background:#171717;
+ border:1px solid #444;
+ border-radius:16px;
+ padding:22px
+}
+.modal-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:18px;
+ gap:10px
+}
+.close{
+ background:#333;
+ color:white;
+ width:34px;
+ height:34px;
+ border-radius:50%;
+ font-size:21px;
+ flex-shrink:0
+}
+.modal label{
+ display:block;
+ font-size:13px;
+ font-weight:bold;
+ margin:15px 0 7px
+}
+.modal input,.modal textarea{
+ width:100%;
+ padding:13px;
+ border-radius:8px;
+ background:#252525;
+ border:1px solid #444;
+ color:white;
+ outline:none
+}
 .modal textarea{height:75px;resize:vertical}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
-.choices button{padding:16px;background:#252525;color:white;border:2px solid #444;border-radius:10px;font-weight:bold}
-.choices button.selected{border-color:var(--red);background:#3a1719}
-.send{width:100%;background:var(--green);color:#071007;padding:15px;border-radius:9px;font-weight:900;margin-top:12px}
+.choices{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin:15px 0
+}
+.choices button{
+ padding:16px;
+ background:#252525;
+ color:white;
+ border:2px solid #444;
+ border-radius:10px;
+ font-weight:bold
+}
+.choices button.selected{
+ border-color:var(--red);
+ background:#3a1719
+}
+.send{
+ width:100%;
+ background:var(--green);
+ color:#071007;
+ padding:15px;
+ border-radius:9px;
+ font-weight:900;
+ margin-top:12px
+}
 .send:disabled{opacity:.6;cursor:wait}
 
-/* CORREÇÃO: A CAIXA APARECE QUANDO O ENDEREÇO É EXIBIDO */
-.location-box{display:block;margin-top:17px;padding:14px;background:#101010;border:1px solid #383838;border-radius:12px}
-
+.location-box{
+ display:block;
+ margin-top:17px;
+ padding:14px;
+ background:#101010;
+ border:1px solid #383838;
+ border-radius:12px
+}
 .location-box h3{font-size:14px;margin-bottom:8px}
-.location-box p{font-size:12px;color:#bbb;line-height:1.5;margin-bottom:12px}
+.location-box p{
+ font-size:12px;
+ color:#bbb;
+ line-height:1.5;
+ margin-bottom:12px
+}
 .location-options{display:grid;gap:9px}
-.location-option{width:100%;padding:12px;text-align:left;background:#252525;color:white;border:1px solid #444;border-radius:9px;font-size:12px;line-height:1.5}
-.location-option.selected{border:1px solid var(--green);background:#15301a}
-.location-option strong{display:block;font-size:13px;margin-bottom:3px}
-.location-message{font-size:12px;color:var(--yellow);margin-top:10px;line-height:1.5}
-.location-link{display:none;color:var(--green);font-size:12px;margin-top:10px;word-break:break-word}
+.location-option{
+ width:100%;
+ padding:12px;
+ text-align:left;
+ background:#252525;
+ color:white;
+ border:1px solid #444;
+ border-radius:9px;
+ font-size:12px;
+ line-height:1.5
+}
+.location-option.selected{
+ border:1px solid var(--green);
+ background:#15301a
+}
+.location-option strong{
+ display:block;
+ font-size:13px;
+ margin-bottom:3px
+}
+.location-message{
+ font-size:12px;
+ color:var(--yellow);
+ margin-top:10px;
+ line-height:1.5
+}
+.location-link{
+ display:none;
+ color:var(--green);
+ font-size:12px;
+ margin-top:10px;
+ word-break:break-word
+}
 .location-link a{color:var(--green)}
-.track-result{margin-top:18px;padding:15px;background:#101010;border:1px solid #333;border-radius:12px;display:none}
-.track-code{color:var(--yellow);font-size:21px;font-weight:900;letter-spacing:2px;margin:8px 0}
-.track-status{font-size:14px;font-weight:bold;color:var(--green);margin:12px 0}
+
+.track-result{
+ margin-top:18px;
+ padding:15px;
+ background:#101010;
+ border:1px solid #333;
+ border-radius:12px;
+ display:none
+}
+.track-code{
+ color:var(--yellow);
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:2px;
+ margin:8px 0
+}
+.track-status{
+ font-size:14px;
+ font-weight:bold;
+ color:var(--green);
+ margin:12px 0
+}
 .timeline{margin-top:18px}
-.step{display:flex;gap:12px;align-items:flex-start;position:relative;padding-bottom:20px;color:#777}
-.step:not(:last-child):before{content:"";position:absolute;left:10px;top:22px;width:2px;height:calc(100% - 15px);background:#444}
-.step-dot{width:21px;height:21px;flex:0 0 21px;border-radius:50%;background:#444;border:4px solid #252525;z-index:1}
+.step{
+ display:flex;
+ gap:12px;
+ align-items:flex-start;
+ position:relative;
+ padding-bottom:20px;
+ color:#777
+}
+.step:not(:last-child):before{
+ content:"";
+ position:absolute;
+ left:10px;
+ top:22px;
+ width:2px;
+ height:calc(100% - 15px);
+ background:#444
+}
+.step-dot{
+ width:21px;
+ height:21px;
+ flex:0 0 21px;
+ border-radius:50%;
+ background:#444;
+ border:4px solid #252525;
+ z-index:1
+}
 .step.done{color:white}
 .step.done .step-dot{background:var(--green);border-color:#1b4920}
 .step.current{color:var(--yellow);font-weight:bold}
@@ -147,13 +513,33 @@ footer a{color:white;text-decoration:none}
  .benefits{justify-content:flex-start}
  footer{grid-template-columns:1fr}
  .footer-credit{grid-column:1}
- .mobile-cart{display:block;position:fixed;bottom:0;left:0;width:100%;padding:10px 13px;background:#080808;border-top:1px solid #333;z-index:30}
- .mobile-cart button{width:100%;padding:15px;border-radius:10px;background:var(--red);color:white;font-weight:bold;display:flex;justify-content:space-between}
+ .mobile-cart{
+  display:block;
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  padding:10px 13px;
+  background:#080808;
+  border-top:1px solid #333;
+  z-index:30
+ }
+ .mobile-cart button{
+  width:100%;
+  padding:15px;
+  border-radius:10px;
+  background:var(--red);
+  color:white;
+  font-weight:bold;
+  display:flex;
+  justify-content:space-between
+ }
 }
 </style>
 </head>
 
 <body>
+
 <header>
  <div class="brand">
   <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Laricão Lanches">
@@ -187,6 +573,7 @@ footer a{color:white;text-decoration:none}
 </section>
 
 <main class="wrap" id="cardapio">
+
  <div class="categories">
   <button class="cat active" onclick="filter('todos',this)">🍽️ Todos</button>
   <button class="cat" onclick="filter('destaques',this)">⭐ Destaques</button>
@@ -199,11 +586,19 @@ footer a{color:white;text-decoration:none}
 
  <div class="layout">
   <div id="menu"><div class="no-result">Carregando cardápio...</div></div>
+
   <aside class="sidebar">
-   <div class="sidebar-head"><span>🛒 Meu Pedido</span><span class="count" id="count">0</span></div>
+   <div class="sidebar-head">
+    <span>🛒 Meu Pedido</span>
+    <span class="count" id="count">0</span>
+   </div>
    <div class="sidebar-content">
     <div id="cart">
-     <div class="empty-cart"><div class="icon">🛒</div><strong>Seu carrinho está vazio!</strong><p>Adicione seus produtos<br>para continuar.</p></div>
+     <div class="empty-cart">
+      <div class="icon">🛒</div>
+      <strong>Seu carrinho está vazio!</strong>
+      <p>Adicione seus produtos<br>para continuar.</p>
+     </div>
     </div>
    </div>
   </aside>
@@ -222,10 +617,12 @@ footer a{color:white;text-decoration:none}
   <p>Avenida Cafeteira, ao lado do Restaurante Popular.</p>
   <p>Atendimento das 20h às 5h da manhã.</p>
  </div>
+
  <div>
   <h3>🛵 Delivery</h3>
   <p>Peça pelo nosso cardápio online e finalize diretamente pelo WhatsApp.</p>
  </div>
+
  <div id="contato">
   <h3>📱 Fale com a gente</h3>
   <p><a href="https://wa.me/5598981887951" target="_blank" rel="noopener">WhatsApp: faça seu pedido online</a></p>
@@ -244,6 +641,8 @@ footer a{color:white;text-decoration:none}
   <span id="mobileTotal">R$ 0,00 →</span>
  </button>
 </div>
+
+<!-- FINALIZAR PEDIDO -->
 
 <div class="overlay" id="checkout">
  <div class="modal">
@@ -270,18 +669,13 @@ footer a{color:white;text-decoration:none}
    <input id="reference" placeholder="Ponto de referência">
 
    <div class="location-box" id="locationBox">
-    <h3>📍 Como deseja compartilhar sua localização?</h3>
-    <p>Você pode enviar sua localização atual, compartilhar em tempo real pelo WhatsApp ou não compartilhar localização.</p>
+    <h3>📍 Localização para entrega</h3>
+    <p>Se autorizar o GPS, sua localização será registrada junto com o pedido e ficará disponível no Portal Admin. Você também pode informar somente seu endereço.</p>
 
     <div class="location-options">
      <button type="button" class="location-option" id="gpsOption" onclick="getCurrentLocation()">
-      <strong>📍 Usar minha localização atual</strong>
-      Envia um ponto do mapa para ajudar a encontrar seu endereço.
-     </button>
-
-     <button type="button" class="location-option" id="liveOption" onclick="selectLocationMode('live')">
-      <strong>🟢 Compartilhar em tempo real pelo WhatsApp</strong>
-      Você poderá iniciar o compartilhamento dentro do próprio WhatsApp.
+      <strong>📍 Enviar minha localização atual</strong>
+      Captura um ponto do mapa para a loja localizar sua entrega.
      </button>
 
      <button type="button" class="location-option selected" id="noneOption" onclick="selectLocationMode('none')">
@@ -291,7 +685,7 @@ footer a{color:white;text-decoration:none}
     </div>
 
     <div id="locationMessage" class="location-message">
-     Nenhuma localização será compartilhada.
+     Nenhuma localização GPS foi enviada. O endereço informado será utilizado.
     </div>
 
     <div id="locationLink" class="location-link"></div>
@@ -309,6 +703,8 @@ footer a{color:white;text-decoration:none}
   <button class="send" id="sendButton" onclick="sendOrder()">◉ ENVIAR PEDIDO PELO WHATSAPP</button>
  </div>
 </div>
+
+<!-- ACOMPANHAMENTO -->
 
 <div class="overlay" id="tracking">
  <div class="modal">
@@ -337,7 +733,10 @@ const SUPABASE_URL="https://iiendyeudsyuhbfvmcqy.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_HmQSeNajx0TkphRH1GaFYA_B_qropLH";
 const WHATSAPP_NUMBER="5598981887951";
 
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const supabaseClient=window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_ANON_KEY
+);
 
 const categories=[
  ["destaques","⭐ DESTAQUES"],
@@ -353,19 +752,26 @@ let mode="";
 let sendingOrder=false;
 let trackingTimer=null;
 let lastTrackingCode="";
-
 let locationMode="none";
 let currentLocation=null;
 
-const money=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const money=v=>Number(v||0).toLocaleString("pt-BR",{
+ style:"currency",
+ currency:"BRL"
+});
+
+/* CARREGAR PRODUTOS */
 
 async function loadProducts(){
  const root=document.getElementById("menu");
  root.innerHTML='<div class="no-result">Carregando produtos...</div>';
 
  try{
-  const {data,error}=await supabaseClient.from("produtos")
-   .select("*").eq("disponivel",true).order("id");
+  const {data,error}=await supabaseClient
+   .from("produtos")
+   .select("*")
+   .eq("disponivel",true)
+   .order("id");
 
   if(error)throw error;
 
@@ -388,6 +794,8 @@ async function loadProducts(){
  }
 }
 
+/* MOSTRAR CARDÁPIO */
+
 function render(){
  const term=document.getElementById("search").value.toLowerCase();
  const root=document.getElementById("menu");
@@ -396,9 +804,11 @@ function render(){
  categories.forEach(([key,title])=>{
   if(category!=="todos"&&category!==key)return;
 
-  let items=key==="destaques"?products.filter(p=>p.featured):
-   key==="lanches"?products.filter(p=>["hamburgueres","hotdog","combos","lanches"].includes(p.category)):
-   products.filter(p=>p.category===key);
+  let items=key==="destaques"
+   ?products.filter(p=>p.featured)
+   :key==="lanches"
+    ?products.filter(p=>["hamburgueres","hotdog","combos","lanches"].includes(p.category))
+    :products.filter(p=>p.category===key);
 
   items=items.filter(p=>(p.name+" "+p.desc).toLowerCase().includes(term));
   if(!items.length)return;
@@ -429,7 +839,9 @@ function render(){
    img.src=p.img;
    img.alt=p.name;
    img.loading="lazy";
-   img.onerror=()=>{img.src="https://placehold.co/500x300/222/fff?text=Produto";};
+   img.onerror=()=>{
+    img.src="https://placehold.co/500x300/222/fff?text=Produto";
+   };
 
    const info=document.createElement("div");
    info.className="product-info";
@@ -462,7 +874,9 @@ function render(){
   root.append(section);
  });
 
- if(!root.innerHTML)root.innerHTML='<div class="no-result">Nenhum produto encontrado.</div>';
+ if(!root.innerHTML){
+  root.innerHTML='<div class="no-result">Nenhum produto encontrado.</div>';
+ }
 }
 
 function filter(value,btn){
@@ -476,6 +890,8 @@ function filter(value,btn){
   if(section)section.scrollIntoView({behavior:"smooth",block:"start"});
  }
 }
+
+/* CARRINHO */
 
 function addProduct(id){
  cart[id]=(cart[id]||0)+1;
@@ -547,9 +963,10 @@ function updateCart(){
  });
 }
 
+/* CHECKOUT */
+
 function openCheckout(){
  if(!getCount())return alert("Adicione produtos ao pedido primeiro!");
-
  document.getElementById("checkout").classList.add("show");
  updateCart();
 }
@@ -558,8 +975,6 @@ function closeCheckout(){
  if(sendingOrder)return;
  document.getElementById("checkout").classList.remove("show");
 }
-
-/* FUNÇÃO DE ENTREGA E RETIRADA */
 
 function setMode(v){
  mode=v;
@@ -575,13 +990,12 @@ function setMode(v){
  }
 }
 
-/* LOCALIZAÇÃO DO CLIENTE */
+/* LOCALIZAÇÃO GPS */
 
 function selectLocationMode(value){
  locationMode=value;
 
  document.getElementById("gpsOption").classList.toggle("selected",value==="current");
- document.getElementById("liveOption").classList.toggle("selected",value==="live");
  document.getElementById("noneOption").classList.toggle("selected",value==="none");
 
  const message=document.getElementById("locationMessage");
@@ -592,21 +1006,16 @@ function selectLocationMode(value){
 
  if(value==="none"){
   currentLocation=null;
-  message.textContent="Nenhuma localização será compartilhada. O endereço informado será utilizado.";
- }
-
- if(value==="live"){
-  currentLocation=null;
-  message.textContent="Quando o WhatsApp abrir, envie seu pedido. Depois, toque no clipe ou no botão de anexar, escolha Localização e Compartilhar localização em tempo real. Você controla quando iniciar e encerrar.";
+  message.textContent="Nenhuma localização GPS será registrada. O endereço informado será utilizado.";
  }
 
  if(value==="current"){
   if(currentLocation){
-   message.textContent="Sua localização atual foi capturada.";
-   link.innerHTML='<a href="'+currentLocation.url+'" target="_blank" rel="noopener">Ver localização no Google Maps</a>';
+   message.textContent="Sua localização atual foi capturada e será salva junto com o pedido no Portal Admin.";
+   link.innerHTML='<a href="'+currentLocation.url+'" target="_blank" rel="noopener">📍 Ver localização no Google Maps</a>';
    link.style.display="block";
   }else{
-   message.textContent="Toque novamente para permitir o acesso ao GPS do seu aparelho.";
+   message.textContent="Toque no botão para permitir o acesso ao GPS do seu aparelho.";
   }
  }
 }
@@ -637,18 +1046,17 @@ function getCurrentLocation(){
    const url="https://www.google.com/maps?q="+latitude+","+longitude;
 
    currentLocation={
-    latitude,
-    longitude,
-    url
+    latitude:latitude,
+    longitude:longitude,
+    url:url
    };
 
    locationMode="current";
 
    document.getElementById("gpsOption").classList.add("selected");
-   document.getElementById("liveOption").classList.remove("selected");
    document.getElementById("noneOption").classList.remove("selected");
 
-   message.textContent="Localização atual capturada com sucesso! O link será enviado junto com o pedido.";
+   message.textContent="Localização capturada! Ela será registrada junto com o pedido no Portal Admin.";
 
    const link=document.getElementById("locationLink");
    link.innerHTML='<a href="'+url+'" target="_blank" rel="noopener">📍 Ver minha localização no Google Maps</a>';
@@ -663,9 +1071,17 @@ function getCurrentLocation(){
 
    let explanation="Não foi possível obter sua localização.";
 
-   if(error.code===1)explanation="Você não autorizou o acesso à localização. Permita o GPS nas configurações do navegador.";
-   if(error.code===2)explanation="O aparelho não conseguiu identificar sua localização. Verifique se o GPS está ligado.";
-   if(error.code===3)explanation="A localização demorou demais. Tente novamente.";
+   if(error.code===1){
+    explanation="Você não autorizou o acesso à localização. Permita o GPS nas configurações do navegador.";
+   }
+
+   if(error.code===2){
+    explanation="O aparelho não conseguiu identificar sua localização. Verifique se o GPS está ligado.";
+   }
+
+   if(error.code===3){
+    explanation="A localização demorou demais. Tente novamente.";
+   }
 
    message.textContent=explanation;
    button.innerHTML="<strong>📍 Tentar novamente</strong>Permita o acesso ao GPS do aparelho.";
@@ -681,7 +1097,7 @@ function getCurrentLocation(){
  );
 }
 
-/* GERA UM CÓDIGO ALEATÓRIO PARA O CLIENTE */
+/* CÓDIGO DE ACOMPANHAMENTO */
 
 function generateTrackingCode(){
  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -690,7 +1106,7 @@ function generateTrackingCode(){
  return Array.from(values,v=>chars[v%chars.length]).join("");
 }
 
-/* REGISTRA O PEDIDO E ENVIA AO WHATSAPP */
+/* REGISTRAR PEDIDO NO SUPABASE E ENVIAR AO WHATSAPP */
 
 async function sendOrder(){
  if(sendingOrder)return;
@@ -708,6 +1124,10 @@ async function sendOrder(){
   return alert("Informe seu endereço ou compartilhe sua localização atual pelo GPS.");
  }
 
+ if(mode==="delivery"&&locationMode==="current"&&!currentLocation){
+  return alert("Sua localização não foi capturada. Tente novamente.");
+ }
+
  const selected=products.filter(p=>cart[p.id]);
  if(!selected.length)return alert("Adicione produtos ao pedido.");
 
@@ -722,26 +1142,29 @@ async function sendOrder(){
  const total=Number(getTotal().toFixed(2));
  const trackingCode=generateTrackingCode();
 
- let savedNotes=notes;
-
- if(mode==="delivery"&&locationMode==="current"&&currentLocation){
-  savedNotes+=(savedNotes?"\n\n":"")+"Localização GPS do cliente: "+currentLocation.url;
- }
-
- if(mode==="delivery"&&locationMode==="live"){
-  savedNotes+=(savedNotes?"\n\n":"")+"Cliente deseja compartilhar localização em tempo real pelo WhatsApp.";
- }
-
  const pedido={
   cliente_nome:name,
   tipo_entrega:mode,
   endereco:mode==="delivery"?(address||"Localização GPS enviada"):null,
   referencia:mode==="delivery"?reference:null,
-  observacoes:savedNotes||null,
+  observacoes:notes||null,
   itens:items,
   total:total,
   status:"recebido",
-  codigo_acompanhamento:trackingCode
+  codigo_acompanhamento:trackingCode,
+
+  // COORDENADAS SALVAS DIRETAMENTE NA TABELA PEDIDOS
+  localizacao_latitude:
+   mode==="delivery"&&locationMode==="current"
+    ?currentLocation.latitude:null,
+
+  localizacao_longitude:
+   mode==="delivery"&&locationMode==="current"
+    ?currentLocation.longitude:null,
+
+  localizacao_url:
+   mode==="delivery"&&locationMode==="current"
+    ?currentLocation.url:null
  };
 
  const button=document.getElementById("sendButton");
@@ -751,7 +1174,10 @@ async function sendOrder(){
  button.textContent="REGISTRANDO PEDIDO...";
 
  try{
-  const {error}=await supabaseClient.from("pedidos").insert([pedido]);
+  const {error}=await supabaseClient
+   .from("pedidos")
+   .insert([pedido]);
+
   if(error)throw error;
 
   lastTrackingCode=trackingCode;
@@ -769,13 +1195,8 @@ async function sendOrder(){
    if(reference)message+="🧭 Referência: "+reference+"\n";
 
    if(locationMode==="current"&&currentLocation){
-    message+="\n📍 LOCALIZAÇÃO GPS DO CLIENTE:\n";
+    message+="\n📍 Localização GPS registrada no Portal Admin:\n";
     message+=currentLocation.url+"\n";
-   }
-
-   if(locationMode==="live"){
-    message+="\n🟢 LOCALIZAÇÃO EM TEMPO REAL:\n";
-    message+="Quero compartilhar minha localização em tempo real. No WhatsApp, toque no clipe ou botão de anexar, escolha Localização e depois Compartilhar localização em tempo real.\n";
    }
 
    if(locationMode==="none"){
@@ -793,19 +1214,33 @@ async function sendOrder(){
   message+="\n📦 CÓDIGO PARA ACOMPANHAR: "+trackingCode;
   message+="\nAcesse o cardápio e toque em Acompanhar meu pedido.";
 
-  if(notes)message+="\n\n📝 Observações: "+notes;
+  if(notes){
+   message+="\n\n📝 Observações: "+notes;
+  }
 
   message+="\n\nAguardo a confirmação do pedido!";
 
-  alert("Pedido registrado com sucesso!\n\nSeu código de acompanhamento é:\n\n"+trackingCode+"\n\nGuarde esse código para consultar o andamento do pedido.");
+  alert(
+   "Pedido registrado com sucesso!\n\n"+
+   "Seu código de acompanhamento é:\n\n"+
+   trackingCode+
+   (pedido.localizacao_url
+    ?"\n\nSua localização também foi salva no Portal Admin."
+    :"")
+  );
 
-  const whatsappURL="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+  const whatsappURL="https://wa.me/"+WHATSAPP_NUMBER+
+   "?text="+encodeURIComponent(message);
+
   window.location.href=whatsappURL;
 
  }catch(error){
   console.error("Erro ao registrar pedido:",error);
 
-  alert("Não foi possível registrar seu pedido. Confira sua conexão e tente novamente. "+(error.message||""));
+  alert(
+   "Não foi possível registrar seu pedido. Confira sua conexão e tente novamente. "+
+   (error.message||"")
+  );
 
   sendingOrder=false;
   button.disabled=false;
@@ -871,7 +1306,10 @@ async function lookupOrder(){
  result.style.display="none";
 
  try{
-  const {data,error}=await supabaseClient.rpc("acompanhar_pedido",{p_codigo:code});
+  const {data,error}=await supabaseClient.rpc(
+   "acompanhar_pedido",
+   {p_codigo:code}
+  );
 
   if(error)throw error;
 
@@ -901,7 +1339,10 @@ async function refreshTracking(code){
  if(!document.getElementById("tracking").classList.contains("show"))return;
 
  try{
-  const {data,error}=await supabaseClient.rpc("acompanhar_pedido",{p_codigo:code});
+  const {data,error}=await supabaseClient.rpc(
+   "acompanhar_pedido",
+   {p_codigo:code}
+  );
 
   if(error)throw error;
   if(data)renderTracking(data,code);
@@ -1009,6 +1450,7 @@ try{
  const saved=localStorage.getItem("laricao_ultimo_codigo");
  if(saved)lastTrackingCode=saved;
 }catch(e){}
+
 </script>
 </body>
 </html>
