@@ -89,7 +89,10 @@ footer a{color:white;text-decoration:none}
 .choices button.selected{border-color:var(--red);background:#3a1719}
 .send{width:100%;background:var(--green);color:#071007;padding:15px;border-radius:9px;font-weight:900;margin-top:12px}
 .send:disabled{opacity:.6;cursor:wait}
-.location-box{display:none;margin-top:17px;padding:14px;background:#101010;border:1px solid #383838;border-radius:12px}
+
+/* CORREÇÃO: A CAIXA APARECE QUANDO O ENDEREÇO É EXIBIDO */
+.location-box{display:block;margin-top:17px;padding:14px;background:#101010;border:1px solid #383838;border-radius:12px}
+
 .location-box h3{font-size:14px;margin-bottom:8px}
 .location-box p{font-size:12px;color:#bbb;line-height:1.5;margin-bottom:12px}
 .location-options{display:grid;gap:9px}
@@ -113,6 +116,7 @@ footer a{color:white;text-decoration:none}
 .step small{display:block;color:#999;font-size:11px;margin-top:4px}
 .track-error{color:#ff9999;font-size:13px;margin-top:12px}
 .mobile-cart{display:none}
+
 @media(max-width:1000px){
  header{flex-wrap:wrap}
  nav{order:3;width:100%;justify-content:space-around}
@@ -241,7 +245,6 @@ footer a{color:white;text-decoration:none}
  </button>
 </div>
 
-<!-- MODAL DO CHECKOUT -->
 <div class="overlay" id="checkout">
  <div class="modal">
   <div class="modal-head">
@@ -307,7 +310,6 @@ footer a{color:white;text-decoration:none}
  </div>
 </div>
 
-<!-- MODAL ACOMPANHAMENTO -->
 <div class="overlay" id="tracking">
  <div class="modal">
   <div class="modal-head">
@@ -557,7 +559,7 @@ function closeCheckout(){
  document.getElementById("checkout").classList.remove("show");
 }
 
-/* FUNÇÃO CORRIGIDA: MOSTRA AS OPÇÕES DE LOCALIZAÇÃO NO DELIVERY */
+/* FUNÇÃO DE ENTREGA E RETIRADA */
 
 function setMode(v){
  mode=v;
@@ -566,9 +568,6 @@ function setMode(v){
  document.getElementById("pickupChoice").classList.toggle("selected",v==="pickup");
 
  document.getElementById("addressBox").style.display=
-  v==="delivery"?"block":"none";
-
- document.getElementById("locationBox").style.display=
   v==="delivery"?"block":"none";
 
  if(v==="pickup"){
