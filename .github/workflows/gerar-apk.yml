@@ -7,6 +7,9 @@ on:
       - 'android-app/**'
       - '.github/workflows/gerar-apk.yml'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -28,8 +31,11 @@ jobs:
       - name: Gerar APK
         run: gradle -p android-app assembleDebug
 
-      - name: Disponibilizar APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Laricao-Admin-APK
-          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publicar APK para download direto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "laricao-admin-${{ github.run_number }}" \
+            android-app/app/build/outputs/apk/debug/app-debug.apk \
+            --title "Laricão Admin" \
+            --notes "Aplicativo Android Laricão Admin"
