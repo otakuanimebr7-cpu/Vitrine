@@ -47,6 +47,9 @@ button:disabled{opacity:.5}
 .order-items{background:#202020;padding:12px;border-radius:8px;margin:10px 0;white-space:pre-wrap;font-size:13px}
 .order-notes{background:#202020;padding:12px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
 .map-link{display:inline-block;color:#39df35;font-weight:bold;margin-top:8px}
+.location-box{background:#172318;border:1px solid #315d32;padding:13px;border-radius:10px;margin:12px 0}
+.location-title{font-weight:bold;color:#39df35;margin-bottom:8px}
+.copy-location{background:#303030;color:white}
 .status{display:inline-block;padding:6px 9px;border-radius:6px;background:#333;font-size:12px}
 .status.recebido{color:#ffca05}
 .status.preparando{color:#64b5ff}
@@ -61,6 +64,8 @@ button:disabled{opacity:.5}
  .product img{width:68px;height:68px}
  .product .actions{flex-direction:column}
  .order{padding:13px}
+ .location-box .actions{flex-direction:column}
+ .location-box button{width:100%}
 }
 </style>
 </head>
@@ -232,6 +237,42 @@ function showApp(){
  loadOrders();
 }
 
+/* Localiza links conhecidos do Google Maps nas observações do pedido. */
+function extractLocationUrl(text){
+ const urls=String(text||"").match(/https?:\/\/[^\s]+/g)||[];
+ for(const raw of urls){
+  const url=raw.replace(/[),.;]+$/,"");
+  if(/google\.[^/]+\/maps|maps\.google\.|maps\.app\.goo\.gl|goo\.gl\/maps/i.test(url)){
+   return url;
+  }
+ }
+ return null;
+}
+
+/* Copia o link para a área de transferência. */
+async function copyLocation(url,button){
+ const original=button.textContent;
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(url);
+  }else{
+   const field=document.createElement("textarea");
+   field.value=url;
+   field.style.position="fixed";
+   field.style.opacity="0";
+   document.body.appendChild(field);
+   field.select();
+   const copied=document.execCommand("copy");
+   field.remove();
+   if(!copied)throw new Error("Não foi possível copiar automaticamente.");
+  }
+  button.textContent="✓ Link copiado!";
+  setTimeout(()=>button.textContent=original,2200);
+ }catch(error){
+  alert("Não foi possível copiar automaticamente. Link da localização:\n\n"+url);
+ }
+}
+
 async function loadOrders(){
  const root=document.getElementById("ordersList");
  root.innerHTML='<p class="muted">Carregando pedidos...</p>';
@@ -299,6 +340,36 @@ async function loadOrders(){
   items.className="order-items";
   items.textContent="Itens do pedido:\n"+formatItems(order.itens);
   card.append(items);
+
+  const locationUrl=extractLocationUrl(order.observacoes);
+  if(locationUrl){
+   const locationBox=document.createElement("div");
+   locationBox.className="location-box";
+
+   const locationTitle=document.createElement("div");
+   locationTitle.className="location-title";
+   locationTitle.textContent="📍 Localização GPS do cliente";
+   locationBox.append(locationTitle);
+
+   const locationActions=document.createElement("div");
+   locationActions.className="actions";
+
+   const openButton=document.createElement("button");
+   openButton.className="green";
+   openButton.textContent="📍 Abrir localização no Google Maps";
+   openButton.onclick=()=>{
+    window.open(locationUrl,"_blank","noopener,noreferrer");
+   };
+
+   const copyButton=document.createElement("button");
+   copyButton.className="copy-location";
+   copyButton.textContent="📋 Copiar link da localização";
+   copyButton.onclick=()=>copyLocation(locationUrl,copyButton);
+
+   locationActions.append(openButton,copyButton);
+   locationBox.append(locationActions);
+   card.append(locationBox);
+  }
 
   if(order.observacoes){
    const notes=document.createElement("div");
