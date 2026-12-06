@@ -1,3 +1,5 @@
+
+cat > android-app/app/src/main/java/com/dzvitrine/laricaoadmin/MainActivity.java <<'EOF'
 package com.dzvitrine.laricaoadmin;
 
 import android.app.Activity;
@@ -5,12 +7,13 @@ import android.os.Bundle;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.view.Gravity;
-import android.view.View;
-import android.view.inputmethod.InputMethodManager;
-import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebChromeClient;
+import android.webkit.ValueCallback;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.EditText;
@@ -29,13 +32,15 @@ public class MainActivity extends Activity {
     private static final String PAINEL =
         "https://otakuanimebr7-cpu.github.io/Vitrine/admin.html";
 
+    private static final int CODIGO_ARQUIVO = 1001;
+
     private SharedPreferences preferencias;
     private WebView webView;
+    private ValueCallback<Uri[]> retornoArquivo;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
         preferencias = getSharedPreferences("seguranca", MODE_PRIVATE);
         mostrarTelaSenha();
     }
@@ -44,20 +49,16 @@ public class MainActivity extends Activity {
         PBEKeySpec spec = new PBEKeySpec(
             senha.toCharArray(), salt, 120000, 256
         );
-
         SecretKeyFactory factory =
             SecretKeyFactory.getInstance("PBKDF2WithHmacSHA1");
-
         byte[] resultado = factory.generateSecret(spec).getEncoded();
         spec.clearPassword();
-
         return Base64.encodeToString(resultado, Base64.NO_WRAP);
     }
 
     private void cadastrarSenha(String senha) throws Exception {
         byte[] salt = new byte[16];
         new SecureRandom().nextBytes(salt);
-
         String hash = gerarHash(senha, salt);
 
         preferencias.edit()
@@ -98,18 +99,17 @@ public class MainActivity extends Activity {
         logo.setGravity(Gravity.CENTER);
 
         TextView titulo = new TextView(this);
-        titulo.setText(primeiraVez
-            ? "Crie sua senha de acesso"
-            : "Acesso protegido");
+        titulo.setText(primeiraVez ?
+            "Crie sua senha de acesso" : "Acesso protegido");
         titulo.setTextColor(Color.WHITE);
         titulo.setTextSize(20);
         titulo.setGravity(Gravity.CENTER);
         titulo.setPadding(0, 25, 0, 12);
 
         TextView descricao = new TextView(this);
-        descricao.setText(primeiraVez
-            ? "Cadastre uma senha para proteger o painel."
-            : "Digite sua senha para continuar.");
+        descricao.setText(primeiraVez ?
+            "Cadastre uma senha para proteger o painel." :
+            "Digite sua senha para continuar.");
         descricao.setTextColor(Color.LTGRAY);
         descricao.setTextSize(14);
         descricao.setGravity(Gravity.CENTER);
@@ -228,8 +228,63 @@ public class MainActivity extends Activity {
         webView.getSettings().setDatabaseEnabled(true);
         webView.setWebViewClient(new WebViewClient());
 
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(
+                WebView view,
+                ValueCallback<Uri[]> filePathCallback,
+                FileChooserParams fileChooserParams
+            ) {
+                if (retornoArquivo != null) {
+                    retornoArquivo.onReceiveValue(null);
+                }
+
+                retornoArquivo = filePathCallback;
+
+                Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("image/*");
+
+                try {
+                    startActivityForResult(
+                        Intent.createChooser(intent, "Escolher foto"),
+                        CODIGO_ARQUIVO
+                    );
+                } catch (Exception e) {
+                    retornoArquivo = null;
+                    Toast.makeText(MainActivity.this,
+                        "Não foi possível abrir a galeria.",
+                        Toast.LENGTH_LONG).show();
+                    return false;
+                }
+
+                return true;
+            }
+        });
+
         setContentView(webView);
         webView.loadUrl(PAINEL);
+    }
+
+    @Override
+    protected void onActivityResult(
+        int requestCode, int resultCode, Intent data
+    ) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == CODIGO_ARQUIVO && retornoArquivo != null) {
+            Uri[] resultado = null;
+
+            if (resultCode == Activity.RESULT_OK && data != null) {
+                Uri arquivo = data.getData();
+                if (arquivo != null) {
+                    resultado = new Uri[]{arquivo};
+                }
+            }
+
+            retornoArquivo.onReceiveValue(resultado);
+            retornoArquivo = null;
+        }
     }
 
     @Override
