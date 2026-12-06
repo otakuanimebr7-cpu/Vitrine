@@ -1,19 +1,19 @@
-
-cat > android-app/app/src/main/java/com/dzvitrine/laricaoadmin/MainActivity.java <<'EOF'
 package com.dzvitrine.laricaoadmin;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.graphics.Color;
-import android.graphics.Typeface;
-import android.view.Gravity;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.net.Uri;
+import android.graphics.Color;
+import android.view.View;
+import android.view.Gravity;
+import android.view.inputmethod.InputMethodManager;
+import android.content.Context;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebChromeClient;
 import android.webkit.ValueCallback;
+import android.webkit.WebSettings;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.EditText;
@@ -29,203 +29,164 @@ import javax.crypto.spec.PBEKeySpec;
 
 public class MainActivity extends Activity {
 
-    private static final String PAINEL =
+    private static final int CODIGO_ARQUIVO = 1001;
+    private static final String URL_ADMIN =
         "https://otakuanimebr7-cpu.github.io/Vitrine/admin.html";
 
-    private static final int CODIGO_ARQUIVO = 1001;
-
-    private SharedPreferences preferencias;
-    private WebView webView;
     private ValueCallback<Uri[]> retornoArquivo;
+    private WebView webView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        preferencias = getSharedPreferences("seguranca", MODE_PRIVATE);
-        mostrarTelaSenha();
+
+        String senhaSalva = getPreferences(0).getString("hash", null);
+
+        if (senhaSalva == null) {
+            telaSenha(true);
+        } else {
+            telaSenha(false);
+        }
     }
 
-    private String gerarHash(String senha, byte[] salt) throws Exception {
-        PBEKeySpec spec = new PBEKeySpec(
-            senha.toCharArray(), salt, 120000, 256
-        );
-        SecretKeyFactory factory =
-            SecretKeyFactory.getInstance("PBKDF2WithHmacSHA1");
-        byte[] resultado = factory.generateSecret(spec).getEncoded();
-        spec.clearPassword();
-        return Base64.encodeToString(resultado, Base64.NO_WRAP);
-    }
-
-    private void cadastrarSenha(String senha) throws Exception {
-        byte[] salt = new byte[16];
-        new SecureRandom().nextBytes(salt);
-        String hash = gerarHash(senha, salt);
-
-        preferencias.edit()
-            .putString("salt", Base64.encodeToString(salt, Base64.NO_WRAP))
-            .putString("hash", hash)
-            .apply();
-    }
-
-    private boolean conferirSenha(String senha) throws Exception {
-        String saltSalvo = preferencias.getString("salt", null);
-        String hashSalvo = preferencias.getString("hash", null);
-
-        if (saltSalvo == null || hashSalvo == null) return false;
-
-        byte[] salt = Base64.decode(saltSalvo, Base64.NO_WRAP);
-        String hashDigitado = gerarHash(senha, salt);
-
-        return MessageDigest.isEqual(
-            hashDigitado.getBytes("UTF-8"),
-            hashSalvo.getBytes("UTF-8")
-        );
-    }
-
-    private void mostrarTelaSenha() {
-        boolean primeiraVez = !preferencias.contains("hash");
-
-        LinearLayout tela = new LinearLayout(this);
-        tela.setOrientation(LinearLayout.VERTICAL);
-        tela.setGravity(Gravity.CENTER);
-        tela.setPadding(32, 32, 32, 32);
-        tela.setBackgroundColor(Color.rgb(8, 8, 8));
-
-        TextView logo = new TextView(this);
-        logo.setText("LARICÃO ADMIN");
-        logo.setTextColor(Color.rgb(255, 202, 5));
-        logo.setTextSize(27);
-        logo.setTypeface(null, Typeface.BOLD);
-        logo.setGravity(Gravity.CENTER);
+    private void telaSenha(boolean criar) {
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setGravity(Gravity.CENTER);
+        layout.setPadding(32, 32, 32, 32);
+        layout.setBackgroundColor(Color.rgb(8, 8, 8));
 
         TextView titulo = new TextView(this);
-        titulo.setText(primeiraVez ?
-            "Crie sua senha de acesso" : "Acesso protegido");
-        titulo.setTextColor(Color.WHITE);
-        titulo.setTextSize(20);
+        titulo.setText("LARICÃO ADMIN");
+        titulo.setTextColor(Color.rgb(237, 16, 27));
+        titulo.setTextSize(28);
         titulo.setGravity(Gravity.CENTER);
-        titulo.setPadding(0, 25, 0, 12);
+        titulo.setPadding(0, 0, 0, 25);
+        layout.addView(titulo);
 
         TextView descricao = new TextView(this);
-        descricao.setText(primeiraVez ?
-            "Cadastre uma senha para proteger o painel." :
-            "Digite sua senha para continuar.");
-        descricao.setTextColor(Color.LTGRAY);
-        descricao.setTextSize(14);
+        descricao.setText(criar ?
+            "Crie uma senha para proteger seu aplicativo" :
+            "Digite sua senha para entrar");
+        descricao.setTextColor(Color.WHITE);
+        descricao.setTextSize(16);
         descricao.setGravity(Gravity.CENTER);
-        descricao.setPadding(0, 0, 0, 24);
+        descricao.setPadding(0, 0, 0, 20);
+        layout.addView(descricao);
 
-        EditText campoSenha = new EditText(this);
-        campoSenha.setSingleLine(true);
-        campoSenha.setHint("Senha de acesso");
-        campoSenha.setHintTextColor(Color.GRAY);
-        campoSenha.setTextColor(Color.WHITE);
-        campoSenha.setInputType(
-            InputType.TYPE_CLASS_TEXT |
-            InputType.TYPE_TEXT_VARIATION_PASSWORD
-        );
-        campoSenha.setPadding(18, 14, 18, 14);
-        campoSenha.setBackgroundColor(Color.rgb(35, 35, 35));
-
-        EditText confirmacao = new EditText(this);
-        confirmacao.setSingleLine(true);
-        confirmacao.setHint("Confirme sua senha");
-        confirmacao.setHintTextColor(Color.GRAY);
-        confirmacao.setTextColor(Color.WHITE);
-        confirmacao.setInputType(
-            InputType.TYPE_CLASS_TEXT |
-            InputType.TYPE_TEXT_VARIATION_PASSWORD
-        );
-        confirmacao.setPadding(18, 14, 18, 14);
-        confirmacao.setBackgroundColor(Color.rgb(35, 35, 35));
+        EditText campo = new EditText(this);
+        campo.setHint("Senha");
+        campo.setHintTextColor(Color.GRAY);
+        campo.setTextColor(Color.WHITE);
+        campo.setInputType(InputType.TYPE_CLASS_TEXT |
+            InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        campo.setSingleLine(true);
+        campo.setPadding(20, 15, 20, 15);
+        campo.setBackgroundColor(Color.rgb(35, 35, 35));
+        layout.addView(campo);
 
         Button entrar = new Button(this);
-        entrar.setText(primeiraVez ? "CRIAR SENHA" : "ENTRAR");
-        entrar.setTextColor(Color.BLACK);
-        entrar.setTextSize(15);
-        entrar.setTypeface(null, Typeface.BOLD);
+        entrar.setText(criar ? "CRIAR SENHA" : "ENTRAR");
+        entrar.setTextColor(Color.WHITE);
         entrar.setBackgroundTintList(
             android.content.res.ColorStateList.valueOf(
-                Color.rgb(255, 202, 5)
+                Color.rgb(237, 16, 27)
             )
         );
 
-        tela.addView(logo);
-        tela.addView(titulo);
-        tela.addView(descricao);
-        tela.addView(campoSenha);
-
-        if (primeiraVez) {
-            LinearLayout.LayoutParams margem =
-                new LinearLayout.LayoutParams(-1, -2);
-            margem.topMargin = 14;
-            tela.addView(confirmacao, margem);
-        }
-
-        LinearLayout.LayoutParams botaoMargem =
-            new LinearLayout.LayoutParams(-1, -2);
-        botaoMargem.topMargin = 22;
-        tela.addView(entrar, botaoMargem);
-
-        TextView aviso = new TextView(this);
-        aviso.setText("Acesso exclusivo ao responsável pelo restaurante");
-        aviso.setTextColor(Color.GRAY);
-        aviso.setTextSize(12);
-        aviso.setGravity(Gravity.CENTER);
-        aviso.setPadding(0, 28, 0, 0);
-        tela.addView(aviso);
-
-        setContentView(tela);
+        LinearLayout.LayoutParams params =
+            new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+        params.topMargin = 25;
+        layout.addView(entrar, params);
 
         entrar.setOnClickListener(v -> {
-            String senha = campoSenha.getText().toString();
+            String senha = campo.getText().toString();
+
+            if (senha.length() < 6) {
+                Toast.makeText(this,
+                    "A senha precisa ter pelo menos 6 caracteres",
+                    Toast.LENGTH_LONG).show();
+                return;
+            }
 
             try {
-                if (senha.length() < 6) {
+                if (criar) {
+                    byte[] salt = new byte[16];
+                    new SecureRandom().nextBytes(salt);
+
+                    String hash = gerarHash(senha, salt);
+
+                    getPreferences(0).edit()
+                        .putString("salt", Base64.encodeToString(
+                            salt, Base64.NO_WRAP))
+                        .putString("hash", hash)
+                        .apply();
+
                     Toast.makeText(this,
-                        "A senha precisa ter pelo menos 6 caracteres.",
-                        Toast.LENGTH_LONG).show();
-                    return;
-                }
-
-                if (primeiraVez) {
-                    String confirmar = confirmacao.getText().toString();
-
-                    if (!senha.equals(confirmar)) {
-                        Toast.makeText(this,
-                            "As senhas não são iguais.",
-                            Toast.LENGTH_LONG).show();
-                        return;
-                    }
-
-                    cadastrarSenha(senha);
-                    Toast.makeText(this,
-                        "Senha cadastrada com sucesso!",
+                        "Senha criada com sucesso!",
                         Toast.LENGTH_SHORT).show();
+
                     abrirPainel();
 
-                } else if (conferirSenha(senha)) {
-                    abrirPainel();
                 } else {
-                    campoSenha.setText("");
-                    Toast.makeText(this,
-                        "Senha incorreta.",
-                        Toast.LENGTH_LONG).show();
-                }
+                    String saltSalvo = getPreferences(0)
+                        .getString("salt", "");
 
+                    String hashSalvo = getPreferences(0)
+                        .getString("hash", "");
+
+                    byte[] salt = Base64.decode(
+                        saltSalvo, Base64.NO_WRAP);
+
+                    String hashDigitado = gerarHash(senha, salt);
+
+                    if (MessageDigest.isEqual(
+                        hashDigitado.getBytes("UTF-8"),
+                        hashSalvo.getBytes("UTF-8"))) {
+                        abrirPainel();
+                    } else {
+                        Toast.makeText(this,
+                            "Senha incorreta!",
+                            Toast.LENGTH_SHORT).show();
+                    }
+                }
             } catch (Exception e) {
                 Toast.makeText(this,
-                    "Erro ao verificar a senha.",
+                    "Erro ao verificar senha",
                     Toast.LENGTH_LONG).show();
             }
         });
+
+        setContentView(layout);
+    }
+
+    private String gerarHash(String senha, byte[] salt)
+        throws Exception {
+
+        PBEKeySpec spec = new PBEKeySpec(
+            senha.toCharArray(), salt, 80000, 256);
+
+        SecretKeyFactory factory =
+            SecretKeyFactory.getInstance("PBKDF2WithHmacSHA1");
+
+        byte[] resultado = factory.generateSecret(spec).getEncoded();
+        spec.clearPassword();
+
+        return Base64.encodeToString(resultado, Base64.NO_WRAP);
     }
 
     private void abrirPainel() {
         webView = new WebView(this);
-        webView.getSettings().setJavaScriptEnabled(true);
-        webView.getSettings().setDomStorageEnabled(true);
-        webView.getSettings().setDatabaseEnabled(true);
+
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowFileAccess(true);
+        settings.setAllowContentAccess(true);
+
         webView.setWebViewClient(new WebViewClient());
 
         webView.setWebChromeClient(new WebChromeClient() {
@@ -233,8 +194,8 @@ public class MainActivity extends Activity {
             public boolean onShowFileChooser(
                 WebView view,
                 ValueCallback<Uri[]> filePathCallback,
-                FileChooserParams fileChooserParams
-            ) {
+                FileChooserParams fileChooserParams) {
+
                 if (retornoArquivo != null) {
                     retornoArquivo.onReceiveValue(null);
                 }
@@ -253,7 +214,7 @@ public class MainActivity extends Activity {
                 } catch (Exception e) {
                     retornoArquivo = null;
                     Toast.makeText(MainActivity.this,
-                        "Não foi possível abrir a galeria.",
+                        "Não foi possível abrir as fotos",
                         Toast.LENGTH_LONG).show();
                     return false;
                 }
@@ -263,27 +224,30 @@ public class MainActivity extends Activity {
         });
 
         setContentView(webView);
-        webView.loadUrl(PAINEL);
+        webView.loadUrl(URL_ADMIN);
     }
 
     @Override
     protected void onActivityResult(
-        int requestCode, int resultCode, Intent data
-    ) {
+        int requestCode, int resultCode, Intent data) {
+
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (requestCode == CODIGO_ARQUIVO && retornoArquivo != null) {
-            Uri[] resultado = null;
+        if (requestCode == CODIGO_ARQUIVO) {
+            if (retornoArquivo != null) {
+                Uri[] resultados = null;
 
-            if (resultCode == Activity.RESULT_OK && data != null) {
-                Uri arquivo = data.getData();
-                if (arquivo != null) {
-                    resultado = new Uri[]{arquivo};
+                if (resultCode == Activity.RESULT_OK && data != null) {
+                    Uri selecionado = data.getData();
+
+                    if (selecionado != null) {
+                        resultados = new Uri[]{selecionado};
+                    }
                 }
-            }
 
-            retornoArquivo.onReceiveValue(resultado);
-            retornoArquivo = null;
+                retornoArquivo.onReceiveValue(resultados);
+                retornoArquivo = null;
+            }
         }
     }
 
