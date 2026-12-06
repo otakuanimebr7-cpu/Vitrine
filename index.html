@@ -5,125 +5,510 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<title>Laricão Lanches | Delivery</title>
+<title>Cardápio Digital | Seu Estabelecimento</title>
 
 <style>
-:root{--red:#ed101b;--yellow:#ffca05;--green:#39df35;--bg:#080808;--card:#151515;--line:#292929}
+:root{
+ --red:#ed101b;
+ --yellow:#ffca05;
+ --green:#39df35;
+ --bg:#080808;
+ --card:#151515;
+ --line:#292929;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:white;font-family:Arial,Helvetica,sans-serif;padding-bottom:100px}
+body{
+ background:var(--bg);
+ color:white;
+ font-family:Arial,Helvetica,sans-serif;
+ padding-bottom:100px;
+}
 button,input,textarea{font:inherit}
 button{cursor:pointer;border:0}
-header{background:#050505;border-bottom:1px solid #292929;padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:20}
+header{
+ background:#050505;
+ border-bottom:1px solid #292929;
+ padding:12px 4%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ position:sticky;
+ top:0;
+ z-index:20;
+}
 .brand{display:flex;align-items:center;gap:10px}
-.brand img{width:65px;height:65px;object-fit:contain}
-.brand-name{font-size:29px;font-weight:900;font-style:italic;line-height:.9}
-.brand-name span{display:block;color:var(--red);margin-left:23px}
-.status{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:30px;font-size:11px;font-weight:900;white-space:nowrap}
-.status.open{color:#39df35;background:#123116;border:1px solid #236d2a}
-.status-dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.brand img{
+ width:60px;height:60px;
+ object-fit:contain;
+}
 .brand-area{display:flex;flex-direction:column;gap:7px}
-nav{display:flex;align-items:center;gap:5px;background:#111;border:1px solid #292929;border-radius:40px;padding:6px}
-nav a{color:white;text-decoration:none;padding:11px 15px;text-align:center;font-size:12px;border-radius:30px}
+.brand-name{
+ font-size:23px;
+ font-weight:900;
+ font-style:italic;
+ line-height:1;
+}
+.brand-name span{display:block;color:var(--red)}
+.status{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ padding:6px 10px;
+ border-radius:30px;
+ font-size:10px;
+ font-weight:900;
+ white-space:nowrap;
+}
+.status.open{
+ color:#39df35;
+ background:#123116;
+ border:1px solid #236d2a;
+}
+.status-dot{
+ width:8px;height:8px;
+ border-radius:50%;
+ background:currentColor;
+}
+nav{
+ display:flex;
+ align-items:center;
+ gap:5px;
+ background:#111;
+ border:1px solid #292929;
+ border-radius:40px;
+ padding:6px;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ padding:11px 13px;
+ text-align:center;
+ font-size:12px;
+ border-radius:30px;
+}
 nav a:hover{color:var(--red);background:#222}
-.order-top{background:var(--red);color:white;padding:14px 18px;border-radius:30px;font-weight:bold;white-space:nowrap}
-.hero{min-height:320px;display:flex;align-items:center;padding:35px 6%;background:linear-gradient(90deg,#050505 0%,#050505d9 34%,#05050522 100%),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600') center/cover;border-bottom:2px solid #681015}
+.order-top{
+ background:var(--red);
+ color:white;
+ padding:14px 18px;
+ border-radius:30px;
+ font-weight:bold;
+ white-space:nowrap;
+}
+.hero{
+ min-height:320px;
+ display:flex;
+ align-items:center;
+ padding:35px 6%;
+ background:
+ linear-gradient(90deg,#050505 0%,#050505df 38%,#05050530 100%),
+ url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600') center/cover;
+ border-bottom:2px solid #681015;
+}
 .hero-content{max-width:500px}
-.hero h1{font-size:clamp(42px,6vw,76px);font-weight:1000;font-style:italic;line-height:.95}
+.hero h1{
+ font-size:clamp(42px,6vw,76px);
+ font-weight:1000;
+ font-style:italic;
+ line-height:.95;
+}
 .hero h1 span{display:block;color:var(--red)}
-.hero p{font-size:22px;font-weight:bold;margin-top:16px}
+.hero p{
+ font-size:22px;
+ font-weight:bold;
+ margin-top:16px;
+}
 .hero p strong{color:var(--yellow)}
-.hero small{display:block;margin-top:20px;font-size:15px}
-.hero button{margin-top:20px;padding:13px 23px;background:var(--yellow);color:#111;border-radius:8px;font-weight:900}
-.wrap{max-width:1450px;margin:auto;padding:20px 3%}
-.categories{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--red) #222}
-.cat{flex:0 0 auto;background:#171717;color:white;border:1px solid #292929;border-radius:30px;padding:14px 21px;font-weight:bold;white-space:nowrap}
-.cat.active,.cat:hover{background:var(--red);border-color:var(--red)}
-.search{width:100%;padding:14px;background:#151515;color:white;border:1px solid #333;border-radius:10px;outline:none;margin-bottom:22px}
-.section{margin-bottom:27px;scroll-margin-top:115px}
-.section-title{font-size:19px;font-weight:900;border-left:4px solid var(--red);padding-left:11px;margin-bottom:14px}
-.section-row{display:flex;gap:13px;overflow-x:auto;overflow-y:hidden;padding:5px 2px 15px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--red) #222}
-.product{position:relative;flex:0 0 210px;width:210px;background:var(--card);border:1px solid #292929;border-radius:13px;overflow:hidden;scroll-snap-align:start;transition:.2s}
-.product:hover{border-color:#777;transform:translateY(-2px)}
-.product img{display:block;width:100%;height:145px;object-fit:cover;background:#222}
-.product-badge{position:absolute;top:9px;left:9px;z-index:2;background:var(--yellow);color:#111;padding:7px 9px;border-radius:6px;font-size:10px;font-weight:1000;box-shadow:0 2px 10px #0008}
+.hero small{
+ display:block;
+ margin-top:20px;
+ font-size:15px;
+}
+.hero button{
+ margin-top:20px;
+ padding:13px 23px;
+ background:var(--yellow);
+ color:#111;
+ border-radius:8px;
+ font-weight:900;
+}
+.demo-label{
+ display:inline-block;
+ margin-bottom:14px;
+ padding:7px 11px;
+ border:1px solid #ffffff40;
+ background:#0008;
+ border-radius:30px;
+ color:#eee;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+.wrap{
+ max-width:1450px;
+ margin:auto;
+ padding:20px 3%;
+}
+.categories{
+ display:flex;
+ gap:10px;
+ overflow-x:auto;
+ padding:3px 2px 18px;
+ scrollbar-width:thin;
+ scrollbar-color:var(--red) #222;
+}
+.cat{
+ flex:0 0 auto;
+ background:#171717;
+ color:white;
+ border:1px solid #292929;
+ border-radius:30px;
+ padding:14px 21px;
+ font-weight:bold;
+ white-space:nowrap;
+}
+.cat.active,.cat:hover{
+ background:var(--red);
+ border-color:var(--red);
+}
+.search{
+ width:100%;
+ padding:14px;
+ background:#151515;
+ color:white;
+ border:1px solid #333;
+ border-radius:10px;
+ outline:none;
+ margin-bottom:22px;
+}
+.section{margin-bottom:27px}
+.section-title{
+ font-size:19px;
+ font-weight:900;
+ border-left:4px solid var(--red);
+ padding-left:11px;
+ margin-bottom:14px;
+}
+.section-row{
+ display:flex;
+ gap:13px;
+ overflow-x:auto;
+ overflow-y:hidden;
+ padding:5px 2px 15px;
+ scroll-snap-type:x mandatory;
+ -webkit-overflow-scrolling:touch;
+ scrollbar-width:thin;
+ scrollbar-color:var(--red) #222;
+}
+.product{
+ position:relative;
+ flex:0 0 210px;
+ width:210px;
+ background:var(--card);
+ border:1px solid #292929;
+ border-radius:13px;
+ overflow:hidden;
+ scroll-snap-align:start;
+ transition:.2s;
+}
+.product:hover{
+ border-color:#777;
+ transform:translateY(-2px);
+}
+.product img{
+ display:block;
+ width:100%;
+ height:145px;
+ object-fit:cover;
+ background:#222;
+}
+.product-badge{
+ position:absolute;
+ top:9px;
+ left:9px;
+ z-index:2;
+ background:var(--yellow);
+ color:#111;
+ padding:7px 9px;
+ border-radius:6px;
+ font-size:10px;
+ font-weight:1000;
+}
 .product-info{padding:11px}
 .product h3{font-size:15px;margin-bottom:6px}
-.product p{color:#ccc;font-size:12px;line-height:1.45;min-height:34px}
-.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:12px}
-.price{color:var(--yellow);font-size:17px;font-weight:900}
-.add{background:var(--red);color:white;padding:9px 12px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
-.add:disabled{background:#444;color:#aaa;cursor:not-allowed}
+.product p{
+ color:#ccc;
+ font-size:12px;
+ line-height:1.45;
+ min-height:34px;
+}
+.product-bottom{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:5px;
+ margin-top:12px;
+}
+.price{
+ color:var(--yellow);
+ font-size:17px;
+ font-weight:900;
+}
+.add{
+ background:var(--red);
+ color:white;
+ padding:9px 12px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+ white-space:nowrap;
+}
 .no-result{padding:25px;color:#aaa}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:20px}
-.sidebar{background:#101010;border:1px solid #393939;border-radius:14px;height:max-content;position:sticky;top:110px;overflow:hidden}
-.sidebar-head{display:flex;justify-content:space-between;align-items:center;padding:17px;border-bottom:1px solid #333;font-size:18px;font-weight:bold}
-.count{background:var(--red);width:29px;height:29px;display:grid;place-items:center;border-radius:50%}
+.layout{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 275px;
+ gap:20px;
+}
+.sidebar{
+ background:#101010;
+ border:1px solid #393939;
+ border-radius:14px;
+ height:max-content;
+ position:sticky;
+ top:110px;
+ overflow:hidden;
+}
+.sidebar-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:17px;
+ border-bottom:1px solid #333;
+ font-size:18px;
+ font-weight:bold;
+}
+.count{
+ background:var(--red);
+ width:29px;height:29px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+}
 .sidebar-content{padding:15px}
-.empty-cart{text-align:center;padding:28px 5px;color:#ccc}
+.empty-cart{
+ text-align:center;
+ padding:28px 5px;
+ color:#ccc;
+}
 .empty-cart .icon{font-size:50px;margin-bottom:12px}
-.empty-cart p{font-size:13px;line-height:1.6;margin-top:8px}
-.cart-line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #292929;font-size:12px}
+.empty-cart p{
+ font-size:13px;
+ line-height:1.6;
+ margin-top:8px;
+}
+.cart-line{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ padding:12px 0;
+ border-bottom:1px solid #292929;
+ font-size:12px;
+}
 .cart-line strong{display:block;margin-bottom:5px}
 .qty{display:flex;align-items:center;gap:8px}
-.qty button{background:#333;color:white;border-radius:5px;padding:6px 10px}
-.total{display:flex;justify-content:space-between;border-top:1px solid #444;padding:17px 0;font-weight:bold}
+.qty button{
+ background:#333;
+ color:white;
+ border-radius:5px;
+ padding:6px 10px;
+}
+.total{
+ display:flex;
+ justify-content:space-between;
+ border-top:1px solid #444;
+ padding:17px 0;
+ font-weight:bold;
+}
 .total strong{color:var(--green);font-size:19px}
-.whatsapp{width:100%;background:var(--green);color:#071007;padding:14px 8px;border-radius:25px;font-weight:900}
-.whatsapp:disabled{background:#444;color:#aaa;cursor:not-allowed}
-.benefits{display:flex;justify-content:space-around;flex-wrap:wrap;gap:15px;background:#111;padding:20px 3%;border-top:1px solid #333;border-bottom:1px solid #661018}
+.benefits{
+ display:flex;
+ justify-content:space-around;
+ flex-wrap:wrap;
+ gap:15px;
+ background:#111;
+ padding:20px 3%;
+ border-top:1px solid #333;
+ border-bottom:1px solid #661018;
+}
 .benefits span{font-size:13px;font-weight:bold}
-.benefits b{color:var(--red);font-size:21px;margin-right:7px}
-footer{background:#050505;padding:30px 4%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:25px}
+.benefits b{
+ color:var(--red);
+ font-size:21px;
+ margin-right:7px;
+}
+footer{
+ background:#050505;
+ padding:30px 4%;
+ display:grid;
+ grid-template-columns:1fr 1fr 1fr;
+ gap:25px;
+}
 footer h3{margin-bottom:12px}
-footer p{font-size:13px;color:#ccc;line-height:1.7}
+footer p{
+ font-size:13px;
+ color:#ccc;
+ line-height:1.7;
+}
 footer a{color:white;text-decoration:none}
-.overlay{display:none;position:fixed;inset:0;background:#000c;z-index:50;align-items:center;justify-content:center;padding:15px}
+.creator{
+ grid-column:1/-1;
+ border-top:1px solid #222;
+ padding-top:17px;
+ text-align:center;
+ color:#777;
+ font-size:11px;
+ line-height:1.8;
+}
+.creator strong{color:#aaa}
+.creator a{color:#aaa}
+.overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000c;
+ z-index:50;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
 .overlay.show{display:flex}
-.modal{width:100%;max-width:490px;max-height:90vh;overflow:auto;background:#171717;border:1px solid #444;border-radius:16px;padding:22px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.close{background:#333;color:white;width:34px;height:34px;border-radius:50%;font-size:21px}
-.modal label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
-.modal input,.modal textarea{width:100%;padding:13px;border-radius:8px;background:#252525;border:1px solid #444;color:white;outline:none}
+.modal{
+ width:100%;
+ max-width:490px;
+ max-height:90vh;
+ overflow:auto;
+ background:#171717;
+ border:1px solid #444;
+ border-radius:16px;
+ padding:22px;
+}
+.modal-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:18px;
+}
+.close{
+ background:#333;
+ color:white;
+ width:34px;height:34px;
+ border-radius:50%;
+ font-size:21px;
+}
+.modal label{
+ display:block;
+ font-size:13px;
+ font-weight:bold;
+ margin:15px 0 7px;
+}
+.modal input,.modal textarea{
+ width:100%;
+ padding:13px;
+ border-radius:8px;
+ background:#252525;
+ border:1px solid #444;
+ color:white;
+ outline:none;
+}
 .modal textarea{height:75px;resize:vertical}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
-.choices button{padding:16px;background:#252525;color:white;border:2px solid #444;border-radius:10px;font-weight:bold}
-.choices button.selected{border-color:var(--red);background:#3a1719}
-.send{width:100%;background:var(--green);color:#071007;padding:15px;border-radius:9px;font-weight:900;margin-top:12px}
+.choices{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin:15px 0;
+}
+.choices button{
+ padding:16px;
+ background:#252525;
+ color:white;
+ border:2px solid #444;
+ border-radius:10px;
+ font-weight:bold;
+}
+.choices button.selected{
+ border-color:var(--red);
+ background:#3a1719;
+}
+.send{
+ width:100%;
+ background:var(--green);
+ color:#071007;
+ padding:15px;
+ border-radius:9px;
+ font-weight:900;
+ margin-top:12px;
+}
 .mobile-cart{display:none}
 
 @media(max-width:1000px){
-header{flex-wrap:wrap}
-nav{order:3;width:100%;justify-content:space-around}
-nav a{padding:9px;font-size:11px}
-.layout{grid-template-columns:minmax(0,1fr) 230px}
+ header{flex-wrap:wrap}
+ nav{
+  order:3;
+  width:100%;
+  justify-content:space-around;
+ }
+ nav a{padding:9px;font-size:11px}
+ .layout{grid-template-columns:minmax(0,1fr) 230px}
 }
 @media(max-width:650px){
-header{position:relative;padding:10px 12px}
-.brand img{width:51px;height:51px}
-.brand-name{font-size:23px}
-.status{font-size:10px;padding:6px 9px}
-.order-top{font-size:11px;padding:12px}
-nav{overflow-x:auto}
-nav a{min-width:60px}
-.hero{min-height:230px;padding:22px;background-position:60% center}
-.hero h1{font-size:45px}
-.hero p{font-size:17px}
-.hero small{font-size:12px}
-.wrap{padding:15px 12px 25px}
-.layout{display:block}
-.product{flex-basis:175px;width:175px}
-.product img{height:120px}
-.product-info{padding:9px}
-.product h3{font-size:13px}
-.product p{font-size:11px}
-.price{font-size:14px}
-.add{padding:8px;font-size:11px}
-.product-badge{font-size:9px;padding:6px 7px}
-.sidebar{position:static;margin-top:22px}
-.benefits{justify-content:flex-start}
-footer{grid-template-columns:1fr}
-.mobile-cart{display:block;position:fixed;bottom:22px;left:0;width:100%;padding:10px 13px;background:#080808;border-top:1px solid #333;z-index:30}
-.mobile-cart button{width:100%;padding:15px;border-radius:10px;background:var(--red);color:white;font-weight:bold;display:flex;justify-content:space-between}
+ header{position:relative;padding:10px 12px}
+ .brand img{width:48px;height:48px}
+ .brand-name{font-size:19px}
+ .status{font-size:9px;padding:6px 8px}
+ .order-top{font-size:10px;padding:12px}
+ nav{overflow-x:auto}
+ nav a{min-width:60px}
+ .hero{min-height:230px;padding:22px;background-position:60% center}
+ .hero h1{font-size:43px}
+ .hero p{font-size:17px}
+ .hero small{font-size:12px}
+ .wrap{padding:15px 12px 25px}
+ .layout{display:block}
+ .product{flex-basis:175px;width:175px}
+ .product img{height:120px}
+ .product-info{padding:9px}
+ .product h3{font-size:13px}
+ .product p{font-size:11px}
+ .price{font-size:14px}
+ .add{padding:8px;font-size:11px}
+ .product-badge{font-size:9px;padding:6px 7px}
+ .sidebar{position:static;margin-top:22px}
+ .benefits{justify-content:flex-start}
+ footer{grid-template-columns:1fr}
+ .creator{grid-column:1}
+ .mobile-cart{
+  display:block;
+  position:fixed;
+  bottom:22px;
+  left:0;
+  width:100%;
+  padding:10px 13px;
+  background:#080808;
+  border-top:1px solid #333;
+  z-index:30;
+ }
+ .mobile-cart button{
+  width:100%;
+  padding:15px;
+  border-radius:10px;
+  background:var(--red);
+  color:white;
+  font-weight:bold;
+  display:flex;
+  justify-content:space-between;
+ }
 }
 </style>
 </head>
@@ -132,10 +517,13 @@ footer{grid-template-columns:1fr}
 
 <header>
  <div class="brand">
-  <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Laricão">
+  <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Logo demonstrativa">
   <div class="brand-area">
-   <div class="brand-name">Laricão<span>Lanches</span></div>
-   <div id="storeStatus" class="status open"><span class="status-dot"></span><span>ABERTO</span></div>
+   <div class="brand-name">Nome do seu<span>Estabelecimento</span></div>
+   <div class="status open">
+    <span class="status-dot"></span>
+    <span>ABERTO</span>
+   </div>
   </div>
  </div>
 
@@ -147,15 +535,18 @@ footer{grid-template-columns:1fr}
   <a href="#contato">☎<br>Contato</a>
  </nav>
 
- <button class="order-top" id="topOrder" onclick="openCheckout()">◉ Fazer pedido →</button>
+ <button class="order-top" onclick="openCheckout()">◉ Fazer pedido →</button>
 </header>
 
 <section class="hero" id="inicio">
  <div class="hero-content">
-  <h1>Laricão <span>Lanches</span></h1>
-  <p>Sabor de verdade,<br><strong>em cada mordida!</strong></p>
+  <span class="demo-label">MODELO DE CARDÁPIO DIGITAL</span>
+  <h1>Seu negócio<span>merece mais!</span></h1>
+  <p>Seu sabor favorito,<br><strong>a poucos cliques!</strong></p>
   <small>🍔 Lanches • Porções • Bebidas</small>
-  <button onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">VER CARDÁPIO →</button>
+  <button onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">
+   VER CARDÁPIO →
+  </button>
  </div>
 </section>
 
@@ -169,12 +560,11 @@ footer{grid-template-columns:1fr}
   <button class="cat" onclick="filter('bebidas',this)">🥤 Bebidas</button>
  </div>
 
- <input class="search" id="search" type="search" placeholder="🔎 Buscar no cardápio..." oninput="render()">
+ <input class="search" id="search" type="search"
+ placeholder="🔎 Buscar no cardápio..." oninput="render()">
 
  <div class="layout">
-  <div id="menu">
-   <div class="no-result">Carregando cardápio...</div>
-  </div>
+  <div id="menu"></div>
 
   <aside class="sidebar">
    <div class="sidebar-head">
@@ -182,13 +572,7 @@ footer{grid-template-columns:1fr}
     <span class="count" id="count">0</span>
    </div>
    <div class="sidebar-content">
-    <div id="cart">
-     <div class="empty-cart">
-      <div class="icon">🛒</div>
-      <strong>Seu carrinho está vazio!</strong>
-      <p>Adicione seus produtos<br>para continuar.</p>
-     </div>
-    </div>
+    <div id="cart"></div>
    </div>
   </aside>
  </div>
@@ -197,28 +581,38 @@ footer{grid-template-columns:1fr}
 <section class="benefits" id="delivery">
  <span><b>✓</b> Delivery disponível</span>
  <span><b>✓</b> Retirada no local</span>
- <span><b>✓</b> Pedido pelo WhatsApp</span>
+ <span><b>✓</b> Pedido online</span>
 </section>
 
 <footer>
  <div id="localizacao">
   <h3>📍 Onde estamos</h3>
-  <p>Avenida Cafeteira, ao lado do Restaurante Popular.</p>
-  <p>Atendimento das 20h às 5h da manhã.</p>
+  <p>Endereço do estabelecimento.</p>
+  <p>Horário de funcionamento.</p>
  </div>
+
  <div>
   <h3>🛵 Delivery</h3>
-  <p>Peça pelo nosso cardápio online e finalize diretamente pelo WhatsApp.</p>
+  <p>Peça pelo cardápio digital e receba seu pedido em casa.</p>
  </div>
+
  <div id="contato">
   <h3>📱 Fale com a gente</h3>
-  <p><a href="https://wa.me/5598981887951" target="_blank" rel="noopener">WhatsApp: faça seu pedido online</a></p>
-  <p><a href="https://instagram.com/" target="_blank" rel="noopener">📸 Instagram</a></p>
+  <p>WhatsApp do estabelecimento</p>
+  <p>Instagram do estabelecimento</p>
+ </div>
+
+ <div class="creator">
+  Criado por <strong>DZ Vitrine</strong><br>
+  Quer seu próprio cardápio digital?
+  <a href="https://instagram.com/dz19oficial" target="_blank" rel="noopener">
+   Crie o seu também · @dz19oficial
+  </a>
  </div>
 </footer>
 
 <div class="mobile-cart">
- <button id="mobileOrder" onclick="openCheckout()">
+ <button onclick="openCheckout()">
   <span>🛒 Meu Pedido (<span id="mobileCount">0</span>)</span>
   <span id="mobileTotal">R$ 0,00 →</span>
  </button>
@@ -231,11 +625,17 @@ footer{grid-template-columns:1fr}
    <button class="close" onclick="closeCheckout()">×</button>
   </div>
 
-  <p style="color:#bbb;font-size:13px">Como deseja receber seu pedido?</p>
+  <p style="color:#bbb;font-size:13px">
+   Como deseja receber seu pedido?
+  </p>
 
   <div class="choices">
-   <button id="deliveryChoice" onclick="setMode('delivery')">🛵<br><br>Delivery</button>
-   <button id="pickupChoice" onclick="setMode('pickup')">🏪<br><br>Retirada</button>
+   <button id="deliveryChoice" onclick="setMode('delivery')">
+    🛵<br><br>Delivery
+   </button>
+   <button id="pickupChoice" onclick="setMode('pickup')">
+    🏪<br><br>Retirada
+   </button>
   </div>
 
   <label>Seu nome *</label>
@@ -256,37 +656,29 @@ footer{grid-template-columns:1fr}
    <strong id="modalTotal">R$ 0,00</strong>
   </div>
 
-  <button class="send" onclick="sendOrder()">◉ ENVIAR PEDIDO PELO WHATSAPP</button>
+  <button class="send" onclick="sendOrder()">
+   ◉ TESTAR FINALIZAÇÃO DO PEDIDO
+  </button>
+  <p style="font-size:11px;color:#999;text-align:center;margin-top:12px">
+   Esta é uma demonstração. Os dados de contato serão configurados para cada estabelecimento.
+  </p>
  </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-/* CONFIGURAÇÃO DO SUPABASE */
-
-const SUPABASE_URL="https://iiendyeudsyuhbfvmcqy.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_HmQSeNajx0TkphRH1GaFYA_B_qropLH";
-const WHATSAPP_NUMBER="5598981887951";
-
-const supabaseClient=window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_ANON_KEY
-);
-
-/* PRODUTOS DE DEMONSTRAÇÃO */
+/* PRODUTOS FICTÍCIOS PARA DEMONSTRAÇÃO */
 
 const demoProducts=[
-{id:1,name:"X-Tudo",category:"hamburgueres",price:25,featured:true,desc:"Pão, carne, queijo, presunto, bacon, alface e tomate.",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500"},
-{id:2,name:"X-Bacon",category:"hamburgueres",price:22,desc:"Pão, carne, queijo, bacon, alface e tomate.",img:"https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=500"},
-{id:3,name:"X-Salada",category:"hamburgueres",price:20,desc:"Pão, carne, queijo e salada completa.",img:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=500"},
-{id:4,name:"Cachorro-Quente",category:"hotdog",price:15,featured:true,desc:"Salsicha, molho e batata palha.",img:"https://images.unsplash.com/photo-1612392062126-3c5f6d3a7a8e?w=500"},
-{id:5,name:"Porção de Batata",category:"porcoes",price:15,desc:"Batata frita crocante.",img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500"},
-{id:6,name:"Nuggets",category:"porcoes",price:18,desc:"10 unidades de nuggets.",img:"https://images.unsplash.com/photo-1562967914-608f82629710?w=500"},
-{id:7,name:"Coca-Cola",category:"bebidas",price:7,desc:"Lata 350ml gelada.",img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500"},
-{id:8,name:"Guaraná Antarctica",category:"bebidas",price:7,desc:"Lata 350ml gelada.",img:"https://images.unsplash.com/photo-1581636625402-3726ecdf080e?w=500"},
-{id:9,name:"Combo Laricão",category:"combos",price:35,featured:true,desc:"Um combo especial para matar sua fome.",img:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=500"},
-{id:10,name:"Macarronada",category:"porcoes",price:25,desc:"Macarronada preparada na hora.",img:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=500"}
+ {id:1,name:"X-Tudo",category:"hamburgueres",price:25,featured:true,desc:"Pão, carne, queijo, presunto, bacon, alface e tomate.",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500"},
+ {id:2,name:"X-Bacon",category:"hamburgueres",price:22,desc:"Pão, carne, queijo, bacon, alface e tomate.",img:"https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=500"},
+ {id:3,name:"X-Salada",category:"hamburgueres",price:20,desc:"Pão, carne, queijo e salada completa.",img:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=500"},
+ {id:4,name:"Cachorro-Quente",category:"hotdog",price:15,featured:true,desc:"Salsicha, molho e batata palha.",img:"https://images.unsplash.com/photo-1612392062126-3c5f6d3a7a8e?w=500"},
+ {id:5,name:"Porção de Batata",category:"porcoes",price:15,desc:"Batata frita crocante.",img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500"},
+ {id:6,name:"Nuggets",category:"porcoes",price:18,desc:"10 unidades de nuggets.",img:"https://images.unsplash.com/photo-1562967914-608f82629710?w=500"},
+ {id:7,name:"Coca-Cola",category:"bebidas",price:7,desc:"Lata 350ml gelada.",img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500"},
+ {id:8,name:"Guaraná",category:"bebidas",price:7,desc:"Lata 350ml gelada.",img:"https://images.unsplash.com/photo-1581636625402-3726ecdf080e?w=500"},
+ {id:9,name:"Combo Especial",category:"combos",price:35,featured:true,desc:"Um combo especial para matar sua fome.",img:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=500"},
+ {id:10,name:"Macarronada",category:"porcoes",price:25,desc:"Macarronada preparada na hora.",img:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=500"}
 ];
 
 const categories=[
@@ -306,43 +698,6 @@ const money=v=>Number(v||0).toLocaleString("pt-BR",{
  currency:"BRL"
 });
 
-/* CARREGA OS PRODUTOS DO SUPABASE */
-
-async function loadProducts(){
- const root=document.getElementById("menu");
- root.innerHTML='<div class="no-result">Carregando produtos...</div>';
-
- try{
-  const {data,error}=await supabaseClient
-   .from("produtos")
-   .select("*")
-   .eq("disponivel",true)
-   .order("id");
-
-  if(error)throw error;
-
-  products=(data||[]).map(p=>({
-   id:p.id,
-   name:p.nome,
-   category:String(p.categoria||"lanches").toLowerCase().trim(),
-   price:Number(p.preco),
-   featured:!!p.destaque,
-   desc:p.descricao||"",
-   img:p.imagem_url||"https://placehold.co/500x300/222/fff?text=Laricao+Lanches"
-  }));
-
-  cart={};
-  render();
-  updateCart();
-
- }catch(error){
-  console.error("Erro ao carregar produtos:",error);
-  root.innerHTML='<div class="no-result">Não foi possível carregar os produtos. Atualize a página ou tente novamente.</div>';
- }
-}
-
-/* MOSTRA OS PRODUTOS */
-
 function render(){
  const term=document.getElementById("search").value.toLowerCase();
  const root=document.getElementById("menu");
@@ -358,7 +713,6 @@ function render(){
     :products.filter(p=>p.category===key);
 
   items=items.filter(p=>(p.name+" "+p.desc).toLowerCase().includes(term));
-
   if(!items.length)return;
 
   const section=document.createElement("section");
@@ -388,7 +742,8 @@ function render(){
    img.alt=p.name;
    img.loading="lazy";
    img.onerror=()=>{
-    img.src="https://placehold.co/500x300/222/fff?text=Laricao+Lanches";
+    img.src="https://placehold.co/500x300/222/fff?text=Produto";
+    img.onerror=null;
    };
 
    const info=document.createElement("div");
@@ -427,15 +782,9 @@ function render(){
  }
 }
 
-/* FILTROS */
-
 function filter(value,btn){
  category=value;
-
- document.querySelectorAll(".cat").forEach(b=>{
-  b.classList.remove("active");
- });
-
+ document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
  btn.classList.add("active");
  render();
 
@@ -444,8 +793,6 @@ function filter(value,btn){
   if(s)s.scrollIntoView({behavior:"smooth",block:"start"});
  }
 }
-
-/* CARRINHO */
 
 function addProduct(id){
  cart[id]=(cart[id]||0)+1;
@@ -474,11 +821,6 @@ function updateCart(){
  document.getElementById("mobileCount").textContent=amount;
  document.getElementById("mobileTotal").textContent=value+" →";
  document.getElementById("modalTotal").textContent=value;
-
- /* CORREÇÃO:
-    Removemos a referência a um elemento inexistente
-    chamado "total", que interrompia o JavaScript.
- */
 
  const root=document.getElementById("cart");
  root.innerHTML="";
@@ -523,13 +865,8 @@ function updateCart(){
  });
 }
 
-/* FINALIZAÇÃO */
-
 function openCheckout(){
- if(!getCount()){
-  return alert("Adicione produtos ao pedido primeiro!");
- }
-
+ if(!getCount())return alert("Adicione produtos ao pedido primeiro!");
  document.getElementById("checkout").classList.add("show");
  updateCart();
 }
@@ -540,57 +877,33 @@ function closeCheckout(){
 
 function setMode(v){
  mode=v;
-
  document.getElementById("deliveryChoice").classList.toggle("selected",v==="delivery");
  document.getElementById("pickupChoice").classList.toggle("selected",v==="pickup");
-
- document.getElementById("addressBox").style.display=
-  v==="delivery"?"block":"none";
+ document.getElementById("addressBox").style.display=v==="delivery"?"block":"none";
 }
-
-/* ENVIA O PEDIDO PARA O WHATSAPP */
 
 function sendOrder(){
  const name=document.getElementById("name").value.trim();
  const address=document.getElementById("address").value.trim();
- const reference=document.getElementById("reference").value.trim();
- const notes=document.getElementById("notes").value.trim();
 
  if(!getCount())return alert("Seu carrinho está vazio!");
  if(!name)return alert("Informe seu nome.");
  if(!mode)return alert("Escolha delivery ou retirada.");
  if(mode==="delivery"&&!address)return alert("Informe seu endereço.");
 
- let message="🍔 PEDIDO - LARICÃO LANCHES\n\n";
- message+="👤 Cliente: "+name+"\n";
- message+="📦 Recebimento: "+(mode==="delivery"?"Delivery":"Retirada")+"\n";
-
- if(mode==="delivery"){
-  message+="📍 Endereço: "+address+"\n";
-  if(reference)message+="🧭 Referência: "+reference+"\n";
- }
-
- message+="\n🛒 MEU PEDIDO\n";
-
- products.filter(p=>cart[p.id]).forEach(p=>{
-  message+=`${cart[p.id]}x ${p.name} - ${money(p.price*cart[p.id])}\n`;
- });
-
- message+="\n💰 TOTAL: "+money(getTotal())+"\n";
-
- if(notes)message+="\n📝 Observações: "+notes;
-
- message+="\n\nAguardo a confirmação do pedido!";
-
- window.open(
-  "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),
-  "_blank"
+ alert(
+  "Demonstração concluída! 🎉\n\n"+
+  "O cardápio está funcionando.\n"+
+  "Para colocar este site em funcionamento, vamos configurar o nome, produtos, endereço e WhatsApp do estabelecimento."
  );
 }
 
-/* INICIALIZAÇÃO */
+document.getElementById("checkout").addEventListener("click",function(e){
+ if(e.target===this)closeCheckout();
+});
 
-loadProducts();
+render();
+updateCart();
 </script>
 
 </body>
