@@ -73,11 +73,12 @@ select option{background:#222}
 .order-items{font-size:13px;line-height:1.7;margin:12px 0;color:#eee}
 .order-total{font-weight:bold;color:var(--yellow);font-size:17px}
 .order-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.order-controls select{max-width:210px}
+.order-controls select{max-width:230px}
 .status{font-size:10px;font-weight:bold;padding:6px 8px;border-radius:6px;background:#333}
 .status.recebido{color:#ffe18a}
 .status.confirmado{color:#8ac5ff}
 .status.preparando{color:#d7a4ff}
+.status.saiu_entrega{color:#ffcf8a}
 .status.concluido{color:#8dff91}
 .status.cancelado{color:#ff9999}
 .table-wrap{overflow-x:auto}
@@ -87,6 +88,7 @@ th{color:#aaa;font-size:11px}
 td strong{color:var(--yellow)}
 .empty{color:#aaa;font-size:13px;padding:15px 0}
 #refreshInfo{color:#888;font-size:11px}
+.tracking-code{display:inline-block;color:var(--yellow);font-weight:bold;letter-spacing:1px;margin-top:5px}
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
  header{padding:14px}
@@ -149,13 +151,13 @@ td strong{color:var(--yellow)}
    <h2>💰 Resumo das vendas</h2>
    <button class="btn btn-yellow" onclick="refreshAll()">ATUALIZAR DADOS</button>
   </div>
-  <p class="subtitle">Somente pedidos concluídos entram nos valores de faturamento.</p>
+  <p class="subtitle">Somente pedidos entregues entram nos valores de faturamento.</p>
 
   <div class="stats">
    <div class="stat">
     <span>Faturamento de hoje</span>
     <strong id="todayRevenue">R$ 0,00</strong>
-    <small>Pedidos concluídos hoje</small>
+    <small>Pedidos entregues hoje</small>
    </div>
    <div class="stat">
     <span>Expediente noturno</span>
@@ -168,9 +170,9 @@ td strong{color:var(--yellow)}
     <small>Todos os status</small>
    </div>
    <div class="stat">
-    <span>Vendas concluídas</span>
+    <span>Vendas entregues</span>
     <strong id="completedOrders">0</strong>
-    <small>Pedidos concluídos hoje</small>
+    <small>Pedidos entregues hoje</small>
    </div>
    <div class="stat">
     <span>Pedidos cancelados</span>
@@ -185,12 +187,12 @@ td strong{color:var(--yellow)}
    <div class="stat">
     <span>Faturamento acumulado</span>
     <strong id="totalRevenue">R$ 0,00</strong>
-    <small>Todos os pedidos concluídos carregados</small>
+    <small>Todos os pedidos entregues carregados</small>
    </div>
    <div class="stat">
     <span>Ticket médio de hoje</span>
     <strong id="averageTicket">R$ 0,00</strong>
-    <small>Faturamento de hoje ÷ concluídos</small>
+    <small>Faturamento de hoje ÷ entregues</small>
    </div>
   </div>
   <p id="refreshInfo" style="margin-top:13px">Os pedidos são atualizados automaticamente.</p>
@@ -202,7 +204,7 @@ td strong{color:var(--yellow)}
    <h2>🛎️ Pedidos dos clientes</h2>
    <button class="btn btn-yellow" onclick="loadOrders()">ATUALIZAR PEDIDOS</button>
   </div>
-  <p class="subtitle">Altere o status conforme o pedido avança. Marque como concluído somente depois de receber o pagamento.</p>
+  <p class="subtitle">Atualize o status conforme o pedido avança. Quando marcar como entregue, ele entrará no faturamento.</p>
   <div id="ordersList" class="orders-list">
    <p class="empty">Carregando pedidos...</p>
   </div>
@@ -212,7 +214,7 @@ td strong{color:var(--yellow)}
  <!-- PRODUTOS MAIS VENDIDOS -->
  <div class="card">
   <h2>🏆 Produtos mais vendidos</h2>
-  <p class="subtitle">Ranking calculado a partir dos pedidos concluídos.</p>
+  <p class="subtitle">Ranking calculado a partir dos pedidos entregues.</p>
   <div id="bestSellers" class="table-wrap">
    <p class="empty">Carregando vendas...</p>
   </div>
@@ -221,7 +223,7 @@ td strong{color:var(--yellow)}
  <!-- HISTÓRICO -->
  <div class="card">
   <h2>📅 Histórico de vendas</h2>
-  <p class="subtitle">Consulte o faturamento e a quantidade de pedidos concluídos em uma data.</p>
+  <p class="subtitle">Consulte o faturamento e a quantidade de pedidos entregues em uma data.</p>
   <div class="row">
    <div>
     <label>Escolha uma data</label>
@@ -346,9 +348,7 @@ function orderDate(order){
  return new Date(order.created_at);
 }
 
-/* EXPEDIENTE NOTURNO: 18H ATÉ 5H.
-   Pedidos feitos depois da meia-noite e antes das 5h
-   pertencem ao expediente iniciado no dia anterior. */
+/* EXPEDIENTE NOTURNO: 18H ATÉ 5H */
 function nightSessionKey(date){
  const hour=date.getHours();
  if(hour>=18)return localDateKey(date);
@@ -360,12 +360,14 @@ function nightSessionKey(date){
  return null;
 }
 
+/* NOMES DOS STATUS */
 function statusName(status){
  const names={
-  recebido:"RECEBIDO",
-  confirmado:"CONFIRMADO",
-  preparando:"PREPARANDO",
-  concluido:"CONCLUÍDO",
+  recebido:"PEDIDO RECEBIDO",
+  confirmado:"PEDIDO CONFIRMADO",
+  preparando:"SENDO PREPARADO",
+  saiu_entrega:"SAIU PARA ENTREGA",
+  concluido:"ENTREGUE",
   cancelado:"CANCELADO"
  };
  return names[status]||status;
@@ -473,12 +475,21 @@ function renderOrders(){
   const customer=document.createElement("div");
   const customerName=document.createElement("h3");
   customerName.textContent=order.cliente_nome||"Cliente";
+
   const meta=document.createElement("div");
   meta.className="order-meta";
   const date=orderDate(order);
   const delivery=order.tipo_entrega==="delivery"?"Delivery":"Retirada no local";
   meta.textContent=`Pedido #${order.id} • ${formatDate(date)} às ${date.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})} • ${delivery}`;
   customer.append(customerName,meta);
+
+  /* CÓDIGO DE ACOMPANHAMENTO */
+  if(order.codigo_acompanhamento){
+   const code=document.createElement("div");
+   code.className="tracking-code";
+   code.textContent="Código para o cliente: "+order.codigo_acompanhamento;
+   customer.append(code);
+  }
 
   const badge=document.createElement("span");
   badge.className="status "+(order.status||"recebido");
@@ -526,7 +537,15 @@ function renderOrders(){
   controls.className="order-controls";
 
   const select=document.createElement("select");
-  ["recebido","confirmado","preparando","concluido","cancelado"].forEach(status=>{
+
+  [
+   "recebido",
+   "confirmado",
+   "preparando",
+   "saiu_entrega",
+   "concluido",
+   "cancelado"
+  ].forEach(status=>{
    const option=document.createElement("option");
    option.value=status;
    option.textContent=statusName(status);
@@ -545,6 +564,7 @@ function renderOrders(){
  });
 }
 
+/* ATUALIZAR STATUS DO PEDIDO */
 async function updateOrderStatus(id,status,button){
  const oldText=button.textContent;
  button.disabled=true;
@@ -557,7 +577,13 @@ async function updateOrderStatus(id,status,button){
    .eq("id",id);
 
   if(error)throw error;
-  showMessage("ordersMessage","Status do pedido #"+id+" atualizado para "+statusName(status)+".","success");
+
+  showMessage(
+   "ordersMessage",
+   "Pedido #"+id+" atualizado: "+statusName(status)+".",
+   "success"
+  );
+
   await loadOrders();
  }catch(error){
   showMessage("ordersMessage","Não foi possível atualizar o pedido: "+error.message,"error");
@@ -575,6 +601,7 @@ function renderFinancial(){
  const todayOrders=ordersCache.filter(order=>
   localDateKey(orderDate(order))===todayKey
  );
+
  const completedToday=todayOrders.filter(order=>order.status==="concluido");
  const cancelledToday=todayOrders.filter(order=>order.status==="cancelado");
 
@@ -582,8 +609,6 @@ function renderFinancial(){
  const allCompleted=ordersCache.filter(order=>order.status==="concluido");
  const totalRevenue=allCompleted.reduce((sum,order)=>sum+Number(order.total||0),0);
 
- /* Durante o dia, mostra o último expediente noturno.
-    A partir das 18h, mostra o expediente que acabou de começar. */
  let nightKey;
  if(now.getHours()>=18){
   nightKey=todayKey;
@@ -627,8 +652,9 @@ function renderBestSellers(){
  });
 
  const ranking=Object.entries(totals).sort((a,b)=>b[1]-a[1]).slice(0,10);
+
  if(!ranking.length){
-  root.innerHTML='<p class="empty">Ainda não há vendas concluídas para montar o ranking.</p>';
+  root.innerHTML='<p class="empty">Ainda não há vendas entregues para montar o ranking.</p>';
   return;
  }
 
@@ -668,6 +694,7 @@ function showHistory(){
  const orders=ordersCache.filter(order=>
   localDateKey(orderDate(order))===key
  );
+
  const completed=orders.filter(order=>order.status==="concluido");
  const cancelled=orders.filter(order=>order.status==="cancelado");
  const revenue=completed.reduce((sum,order)=>sum+Number(order.total||0),0);
@@ -679,7 +706,7 @@ function showHistory(){
  const values=[
   ["Faturamento",money(revenue)],
   ["Pedidos no dia",orders.length],
-  ["Concluídos",completed.length],
+  ["Entregues",completed.length],
   ["Cancelados",cancelled.length]
  ];
 
@@ -693,12 +720,13 @@ function showHistory(){
   card.append(span,strong);
   summary.append(card);
  });
+
  root.append(summary);
 
  const note=document.createElement("p");
  note.className="order-meta";
  note.style.marginTop="12px";
- note.textContent="Data consultada: "+formatDate(dateFromKey(key))+". O faturamento considera somente pedidos concluídos.";
+ note.textContent="Data consultada: "+formatDate(dateFromKey(key))+". O faturamento considera somente pedidos entregues.";
  root.append(note);
 }
 
@@ -715,16 +743,18 @@ function renderNightHistory(){
   sessions[key].orders++;
  });
 
- const entries=Object.entries(sessions).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,30);
+ const entries=Object.entries(sessions)
+  .sort((a,b)=>b[0].localeCompare(a[0]))
+  .slice(0,30);
 
  if(!entries.length){
-  root.innerHTML='<p class="empty">Ainda não há expedientes noturnos com vendas concluídas.</p>';
+  root.innerHTML='<p class="empty">Ainda não há expedientes noturnos com vendas entregues.</p>';
   return;
  }
 
  const table=document.createElement("table");
  const thead=document.createElement("thead");
- thead.innerHTML="<tr><th>INÍCIO DO EXPEDIENTE</th><th>PEDIDOS CONCLUÍDOS</th><th>FATURAMENTO</th></tr>";
+ thead.innerHTML="<tr><th>INÍCIO DO EXPEDIENTE</th><th>PEDIDOS ENTREGUES</th><th>FATURAMENTO</th></tr>";
  table.append(thead);
  const tbody=document.createElement("tbody");
 
@@ -783,8 +813,11 @@ async function uploadImage(file){
  const fileName=(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2))+"."+safeExtension;
 
  const {error}=await db.storage.from("produtos").upload(fileName,file,{
-  cacheControl:"3600",upsert:false,contentType:file.type||"image/jpeg"
+  cacheControl:"3600",
+  upsert:false,
+  contentType:file.type||"image/jpeg"
  });
+
  if(error)throw error;
 
  const {data}=db.storage.from("produtos").getPublicUrl(fileName);
@@ -813,6 +846,7 @@ document.getElementById("productForm").addEventListener("submit",async e=>{
   if(!Number.isFinite(price)||price<=0)throw new Error("Informe um preço válido.");
 
   const imageUrl=await uploadImage(file);
+
   const product={
    nome:name,
    descricao:description,
@@ -824,14 +858,21 @@ document.getElementById("productForm").addEventListener("submit",async e=>{
   };
 
   let result;
+
   if(editingId){
    result=await db.from("produtos").update(product).eq("id",editingId);
   }else{
    result=await db.from("produtos").insert([product]);
   }
+
   if(result.error)throw result.error;
 
-  showMessage("formMessage",wasEditing?"Produto atualizado com sucesso!":"Produto cadastrado com sucesso!","success");
+  showMessage(
+   "formMessage",
+   wasEditing?"Produto atualizado com sucesso!":"Produto cadastrado com sucesso!",
+   "success"
+  );
+
   resetForm();
   await loadProducts();
 
@@ -849,7 +890,10 @@ async function loadProducts(){
  const root=document.getElementById("productList");
  root.innerHTML='<p class="empty">Carregando...</p>';
 
- const {data,error}=await db.from("produtos").select("*").order("id",{ascending:false});
+ const {data,error}=await db
+  .from("produtos")
+  .select("*")
+  .order("id",{ascending:false});
 
  if(error){
   root.innerHTML="";
@@ -858,12 +902,14 @@ async function loadProducts(){
  }
 
  productsCache=data||[];
+
  if(!productsCache.length){
   root.innerHTML='<p class="empty">Nenhum produto cadastrado ainda.</p>';
   return;
  }
 
  root.innerHTML="";
+
  productsCache.forEach(product=>{
   const item=document.createElement("div");
   item.className="product";
@@ -931,6 +977,7 @@ function editProduct(product){
  document.getElementById("productImage").value="";
 
  const preview=document.getElementById("preview");
+
  if(currentImageUrl){
   preview.src=currentImageUrl;
   preview.style.display="block";
@@ -961,10 +1008,12 @@ async function deleteProduct(id,name){
  if(!confirm('Tem certeza que deseja excluir "'+name+'"?'))return;
 
  const {error}=await db.from("produtos").delete().eq("id",id);
+
  if(error){
   showMessage("listMessage","Erro ao excluir: "+error.message,"error");
   return;
  }
+
  showMessage("listMessage","Produto excluído com sucesso!","success");
  await loadProducts();
 }
