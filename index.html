@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -89,6 +88,7 @@ footer a{color:white;text-decoration:none}
 .choices button{padding:16px;background:#252525;color:white;border:2px solid #444;border-radius:10px;font-weight:bold}
 .choices button.selected{border-color:var(--red);background:#3a1719}
 .send{width:100%;background:var(--green);color:#071007;padding:15px;border-radius:9px;font-weight:900;margin-top:12px}
+.send:disabled{opacity:.6;cursor:wait}
 .mobile-cart{display:none}
 
 @media(max-width:1000px){
@@ -256,7 +256,7 @@ footer{grid-template-columns:1fr}
    <strong id="modalTotal">R$ 0,00</strong>
   </div>
 
-  <button class="send" onclick="sendOrder()">◉ ENVIAR PEDIDO PELO WHATSAPP</button>
+  <button class="send" id="sendButton" onclick="sendOrder()">◉ ENVIAR PEDIDO PELO WHATSAPP</button>
  </div>
 </div>
 
@@ -300,6 +300,7 @@ let products=[...demoProducts];
 let cart={};
 let category="todos";
 let mode="";
+let sendingOrder=false;
 
 const money=v=>Number(v||0).toLocaleString("pt-BR",{
  style:"currency",
@@ -328,7 +329,7 @@ async function loadProducts(){
    price:Number(p.preco),
    featured:!!p.destaque,
    desc:p.descricao||"",
-   img:p.imagem_url||"https://placehold.co/500x300/222/fff?text=Nome+do+estabelecimento"
+   img:p.imagem_url||"https://placehold.co/500x300/222/fff?text=Produto"
   }));
 
   cart={};
@@ -379,7 +380,7 @@ function render(){
    if(key==="destaques"){
     const badge=document.createElement("span");
     badge.className="product-badge";
-    badge.textContent="🔥 MAIS VENDIDO";
+    badge.textContent="🔥 DESTAQUE";
     item.append(badge);
    }
 
@@ -388,7 +389,7 @@ function render(){
    img.alt=p.name;
    img.loading="lazy";
    img.onerror=()=>{
-    img.src="https://placehold.co/500x300/222/fff?text=Nome+do+estabelecimento";
+    img.src="https://placehold.co/500x300/222/fff?text=Produto";
    };
 
    const info=document.createElement("div");
@@ -475,11 +476,6 @@ function updateCart(){
  document.getElementById("mobileTotal").textContent=value+" →";
  document.getElementById("modalTotal").textContent=value;
 
- /* CORREÇÃO:
-    Removemos a referência a um elemento inexistente
-    chamado "total", que interrompia o JavaScript.
- */
-
  const root=document.getElementById("cart");
  root.innerHTML="";
 
@@ -535,6 +531,7 @@ function openCheckout(){
 }
 
 function closeCheckout(){
+ if(sendingOrder)return;
  document.getElementById("checkout").classList.remove("show");
 }
 
@@ -548,9 +545,12 @@ function setMode(v){
   v==="delivery"?"block":"none";
 }
 
-/* ENVIA O PEDIDO PARA O WHATSAPP */
+/* REGISTRA NO SUPABASE E ENVIA PARA O WHATSAPP */
 
-function sendOrder(){
+async function sendOrder(){
+
+ if(sendingOrder)return;
+
  const name=document.getElementById("name").value.trim();
  const address=document.getElementById("address").value.trim();
  const reference=document.getElementById("reference").value.trim();
@@ -561,31 +561,93 @@ function sendOrder(){
  if(!mode)return alert("Escolha delivery ou retirada.");
  if(mode==="delivery"&&!address)return alert("Informe seu endereço.");
 
- let message="🍔 PEDIDO - NOME DO SEU ESTABELECIMENTO\n\n";
- message+="👤 Cliente: "+name+"\n";
- message+="📦 Recebimento: "+(mode==="delivery"?"Delivery":"Retirada")+"\n";
+ const selected=products.filter(p=>cart[p.id]);
 
- if(mode==="delivery"){
-  message+="📍 Endereço: "+address+"\n";
-  if(reference)message+="🧭 Referência: "+reference+"\n";
+ if(!selected.length){
+  return alert("Adicione produtos ao pedido.");
  }
 
- message+="\n🛒 MEU PEDIDO\n";
+ const items=selected.map(p=>({
+  produto_id:p.id,
+  nome:p.name,
+  preco:Number(p.price),
+  quantidade:cart[p.id],
+  subtotal:Number((p.price*cart[p.id]).toFixed(2))
+ }));
 
- products.filter(p=>cart[p.id]).forEach(p=>{
-  message+=`${cart[p.id]}x ${p.name} - ${money(p.price*cart[p.id])}\n`;
- });
+ const total=Number(getTotal().toFixed(2));
 
- message+="\n💰 TOTAL: "+money(getTotal())+"\n";
+ const pedido={
+  cliente_nome:name,
+  tipo_entrega:mode,
+  endereco:mode==="delivery"?address:null,
+  referencia:mode==="delivery"?reference:null,
+  observacoes:notes||null,
+  itens:items,
+  total:total,
+  status:"recebido"
+ };
 
- if(notes)message+="\n📝 Observações: "+notes;
+ const button=document.getElementById("sendButton");
+ sendingOrder=true;
+ button.disabled=true;
+ button.textContent="REGISTRANDO PEDIDO...";
 
- message+="\n\nAguardo a confirmação do pedido!";
+ try{
 
- window.open(
-  "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),
-  "_blank"
- );
+  /* SALVA O PEDIDO NA TABELA pedidos */
+
+  const {error}=await supabaseClient
+   .from("pedidos")
+   .insert([pedido]);
+
+  if(error)throw error;
+
+  /* MONTA A MENSAGEM DO WHATSAPP */
+
+  let message="🍔 PEDIDO - NOME DO SEU ESTABELECIMENTO\n\n";
+  message+="👤 Cliente: "+name+"\n";
+  message+="📦 Recebimento: "+(mode==="delivery"?"Delivery":"Retirada")+"\n";
+
+  if(mode==="delivery"){
+   message+="📍 Endereço: "+address+"\n";
+   if(reference)message+="🧭 Referência: "+reference+"\n";
+  }
+
+  message+="\n🛒 MEU PEDIDO\n";
+
+  selected.forEach(p=>{
+   message+=`${cart[p.id]}x ${p.name} - ${money(p.price*cart[p.id])}\n`;
+  });
+
+  message+="\n💰 TOTAL: "+money(total)+"\n";
+
+  if(notes)message+="\n📝 Observações: "+notes;
+
+  message+="\n\nAguardo a confirmação do pedido!";
+
+  const whatsappURL=
+   "https://wa.me/"+WHATSAPP_NUMBER+
+   "?text="+encodeURIComponent(message);
+
+  /* ABRE O WHATSAPP APÓS REGISTRAR */
+
+  window.location.href=whatsappURL;
+
+ }catch(error){
+
+  console.error("Erro ao registrar pedido:",error);
+
+  alert(
+   "Não foi possível registrar seu pedido. "+
+   "Confira sua conexão e tente novamente. "+
+   (error.message||"")
+  );
+
+  sendingOrder=false;
+  button.disabled=false;
+  button.textContent="◉ ENVIAR PEDIDO PELO WHATSAPP";
+ }
 }
 
 /* INICIALIZAÇÃO */
