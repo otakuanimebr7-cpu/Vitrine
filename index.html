@@ -557,13 +557,19 @@ function closeCheckout(){
  document.getElementById("checkout").classList.remove("show");
 }
 
+/* FUNÇÃO CORRIGIDA: MOSTRA AS OPÇÕES DE LOCALIZAÇÃO NO DELIVERY */
+
 function setMode(v){
  mode=v;
 
  document.getElementById("deliveryChoice").classList.toggle("selected",v==="delivery");
  document.getElementById("pickupChoice").classList.toggle("selected",v==="pickup");
 
- document.getElementById("addressBox").style.display=v==="delivery"?"block":"none";
+ document.getElementById("addressBox").style.display=
+  v==="delivery"?"block":"none";
+
+ document.getElementById("locationBox").style.display=
+  v==="delivery"?"block":"none";
 
  if(v==="pickup"){
   selectLocationMode("none");
