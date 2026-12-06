@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<title>seu estabelecimento| Delivery</title>
+<title>Nome do seu estabelecimento | Delivery</title>
 
 <style>
 :root{--red:#ed101b;--yellow:#ffca05;--green:#39df35;--bg:#080808;--card:#151515;--line:#292929}
@@ -132,9 +132,9 @@ footer{grid-template-columns:1fr}
 
 <header>
  <div class="brand">
-  <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Laricão">
+  <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Nome do seu estabelecimento">
   <div class="brand-area">
-   <div class="brand-name">Laricão<span>Lanches</span></div>
+   <div class="brand-name">Nome do seu estabelecimento</div>
    <div id="storeStatus" class="status open"><span class="status-dot"></span><span>ABERTO</span></div>
   </div>
  </div>
@@ -152,7 +152,7 @@ footer{grid-template-columns:1fr}
 
 <section class="hero" id="inicio">
  <div class="hero-content">
-  <h1>Laricão <span>Lanches</span></h1>
+  <h1>Nome do seu estabelecimento</h1>
   <p>Sabor de verdade,<br><strong>em cada mordida!</strong></p>
   <small>🍔 Lanches • Porções • Bebidas</small>
   <button onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">VER CARDÁPIO →</button>
@@ -203,7 +203,7 @@ footer{grid-template-columns:1fr}
 <footer>
  <div id="localizacao">
   <h3>📍 Onde estamos</h3>
-  <p>seu endereço aqui.</p>
+  <p>Avenida Cafeteira, ao lado do Restaurante Popular.</p>
   <p>Atendimento das 20h às 5h da manhã.</p>
  </div>
  <div>
@@ -328,7 +328,7 @@ async function loadProducts(){
    price:Number(p.preco),
    featured:!!p.destaque,
    desc:p.descricao||"",
-   img:p.imagem_url||"https://placehold.co/500x300/222/fff?text=Laricao+Lanches"
+   img:p.imagem_url||"https://placehold.co/500x300/222/fff?text=Nome+do+estabelecimento"
   }));
 
   cart={};
@@ -388,7 +388,7 @@ function render(){
    img.alt=p.name;
    img.loading="lazy";
    img.onerror=()=>{
-    img.src="https://placehold.co/500x300/222/fff?text=Laricao+Lanches";
+    img.src="https://placehold.co/500x300/222/fff?text=Nome+do+estabelecimento";
    };
 
    const info=document.createElement("div");
@@ -561,7 +561,7 @@ function sendOrder(){
  if(!mode)return alert("Escolha delivery ou retirada.");
  if(mode==="delivery"&&!address)return alert("Informe seu endereço.");
 
- let message="🍔 PEDIDO - LARICÃO LANCHES\n\n";
+ let message="🍔 PEDIDO - NOME DO SEU ESTABELECIMENTO\n\n";
  message+="👤 Cliente: "+name+"\n";
  message+="📦 Recebimento: "+(mode==="delivery"?"Delivery":"Retirada")+"\n";
 
