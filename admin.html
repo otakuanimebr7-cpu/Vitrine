@@ -54,8 +54,8 @@ button:disabled{opacity:.5;cursor:wait}
 .status.recebido{color:#ffca05}
 .status.confirmado{color:#39df35}
 .status.preparando{color:#64b5ff}
-.status.saiu_para_entrega{color:#ce9cff}
-.status.entregue{color:#39df35}
+.status.saiu_entrega{color:#ce9cff}
+.status.concluido{color:#39df35}
 .status-control{background:#202020;padding:13px;border-radius:9px;margin:12px 0}
 .status-control label{display:block;margin-bottom:5px}
 .status-control select{max-width:100%;margin-bottom:5px}
@@ -185,8 +185,8 @@ const ORDER_STATUSES=[
  {value:"recebido",label:"🟡 Pedido recebido"},
  {value:"confirmado",label:"🔵 Pedido confirmado"},
  {value:"preparando",label:"👨‍🍳 Em preparação"},
- {value:"saiu_para_entrega",label:"🛵 Saiu para entrega"},
- {value:"entregue",label:"🟢 Pedido entregue"}
+ {value:"saiu_entrega",label:"🛵 Saiu para entrega"},
+ {value:"concluido",label:"🟢 Pedido entregue"}
 ];
 
 function msg(id,text){
@@ -387,7 +387,6 @@ async function loadOrders(){
 
   card.append(info);
 
-  /* Controle de andamento do pedido */
   const statusControl=document.createElement("div");
   statusControl.className="status-control";
 
@@ -630,4 +629,3 @@ checkSession();
 </script>
 </body>
 </html>
-
