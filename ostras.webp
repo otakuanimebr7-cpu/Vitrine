@@ -1,10 +1,1 @@
-v.hero{
-  min-height:300px;
-  display:flex;
-  align-items:center;
-  padding:35px 6%;
-  background:
-  linear-gradient(90deg,#050505 0%,#050505d9 34%,#05050522 100%),
-  url('banner-ostras.jpg') center/cover;
-  border-bottom:2px solid #681015;
-}
+
