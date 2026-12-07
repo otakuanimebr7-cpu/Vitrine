@@ -1,11 +1,12 @@
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<title>Laricão Lanches | Delivery</title>
+<title>oreidasotr | Delivery</title>
 
 <style>
 :root{
@@ -178,7 +179,7 @@ footer a{color:white;text-decoration:none}
  <div class="hero-content">
   <h1>Laricão <span>Lanches</span></h1>
   <p>Sabor de verdade,<br><strong>em cada mordida!</strong></p>
-  <small>🍔 Lanches • Porções • Bebidas</small>
+  <small>🦪 </small>
   <button onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">VER CARDÁPIO →</button>
  </div>
 </section>
@@ -187,9 +188,9 @@ footer a{color:white;text-decoration:none}
  <div class="categories">
   <button class="cat active" onclick="filter('todos',this)">🍽️ Todos</button>
   <button class="cat" onclick="filter('destaques',this)">⭐ Destaques</button>
-  <button class="cat" onclick="filter('lanches',this)">🍔 Lanches da Casa</button>
-  <button class="cat" onclick="filter('porcoes',this)">🍟 Porções</button>
-  <button class="cat" onclick="filter('bebidas',this)">🥤 Bebidas</button>
+  <button class="cat" onclick="filter('lanches',this)">🦪 pequena</button>
+  <button class="cat" onclick="filter('porcoes',this)">🦪 medias</button>
+  <button class="cat" onclick="filter('bebidas',this)">🦪 grande</button>
  </div>
  <input class="search" id="search" type="search" placeholder="🔎 Buscar no cardápio..." oninput="render()">
  <div class="layout">
@@ -222,7 +223,7 @@ footer a{color:white;text-decoration:none}
  <div id="localizacao">
   <h3>📍 Onde estamos</h3>
   <p>Avenida Cafeteira, ao lado do Restaurante Popular.</p>
-  <p>Atendimento das 20h às 5h da manhã.</p>
+  <p>Atendimento das 08h às 12h da manhã.</p>
  </div>
  <div>
   <h3>🛵 Delivery</h3>
@@ -249,7 +250,7 @@ footer a{color:white;text-decoration:none}
 <div class="overlay" id="checkout">
  <div class="modal">
   <div class="modal-head">
-   <h2>Finalizar pedido 🍔</h2>
+   <h2>Finalizar pedido 🦪</h2>
    <button class="close" onclick="closeCheckout()">×</button>
   </div>
   <p style="color:#bbb;font-size:13px">Como deseja receber seu pedido?</p>
@@ -318,9 +319,9 @@ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY
 
 const categories=[
  ["destaques","⭐ DESTAQUES"],
- ["lanches","🍔 LANCHES DA CASA"],
- ["porcoes","🍟 PORÇÕES"],
- ["bebidas","🥤 BEBIDAS"]
+ ["lanches","🦪 pequena"],
+ ["porcoes","🦪 medias"],
+ ["bebidas","🦪 grande"]
 ];
 
 let products=[];
