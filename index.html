@@ -1,25 +1,18 @@
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<title>oreidasotr | Delivery</title>
-
+<title>O Rei das Ostras | Cardápio</title>
 <style>
-:root{
- --red:#ed101b;--yellow:#ffca05;--green:#39df35;
- --bg:#080808;--card:#151515;--line:#292929
-}
+:root{--red:#ed101b;--yellow:#ffca05;--green:#39df35;--bg:#080808;--card:#151515;--line:#292929}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:white;font-family:Arial,Helvetica,sans-serif;padding-bottom:100px}
-button,input,textarea{font:inherit}
-button{cursor:pointer;border:0}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}
 header{background:#050505;border-bottom:1px solid #292929;padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:20}
 .brand{display:flex;align-items:center;gap:10px}
-.brand img{width:55px;height:55px;object-fit:contain}
+.brand-icon{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:#171717;border:1px solid #444;font-size:34px}
 .brand-name{font-size:25px;font-weight:900;font-style:italic}
 .brand-name span{color:var(--red)}
 .status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:30px;font-size:10px;font-weight:900;color:var(--green);background:#123116}
@@ -31,7 +24,7 @@ nav a:hover{background:#222}
 .order-top,.track-top{padding:12px 15px;border-radius:30px;font-weight:bold;white-space:nowrap}
 .order-top{background:var(--red);color:white}
 .track-top{background:#252525;color:var(--yellow);border:1px solid #555}
-.hero{min-height:300px;display:flex;align-items:center;padding:35px 6%;background:linear-gradient(90deg,#050505 0%,#050505d9 34%,#05050522 100%),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600') center/cover;border-bottom:2px solid #681015}
+.hero{min-height:300px;display:flex;align-items:center;padding:35px 6%;background:linear-gradient(90deg,#050505 0%,#050505d9 34%,#05050522 100%),url('ostras.webp') center/cover;border-bottom:2px solid #681015}
 .hero-content{max-width:500px}
 .hero h1{font-size:clamp(42px,6vw,76px);font-weight:1000;font-style:italic;line-height:.95}
 .hero h1 span{display:block;color:var(--red)}
@@ -117,14 +110,10 @@ footer a{color:white;text-decoration:none}
 .step small{display:block;color:#999;font-size:11px;margin-top:4px}
 .track-error{color:#ff9999;font-size:13px;margin-top:12px}
 .mobile-cart{display:none}
-@media(max-width:1000px){
- header{flex-wrap:wrap}
- nav{order:3;width:100%;justify-content:space-around}
- .layout{grid-template-columns:minmax(0,1fr) 230px}
-}
+@media(max-width:1000px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-around}.layout{grid-template-columns:minmax(0,1fr) 230px}}
 @media(max-width:650px){
  header{position:relative;padding:10px 12px}
- .brand img{width:42px;height:42px}
+ .brand-icon{width:42px;height:42px;font-size:27px}
  .brand-name{font-size:19px}
  nav{overflow-x:auto}
  nav a{min-width:55px;padding:8px 5px}
@@ -152,13 +141,12 @@ footer a{color:white;text-decoration:none}
 }
 </style>
 </head>
-
 <body>
 <header>
  <div class="brand">
-  <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Laricão Lanches">
+  <div class="brand-icon" aria-label="Ostra">🦪</div>
   <div>
-   <div class="brand-name">Laricão <span>Lanches</span></div>
+   <div class="brand-name">O Rei <span>das Ostras</span></div>
    <div class="status"><span class="status-dot"></span> ABERTO</div>
   </div>
  </div>
@@ -177,9 +165,9 @@ footer a{color:white;text-decoration:none}
 
 <section class="hero" id="inicio">
  <div class="hero-content">
-  <h1>Laricão <span>Lanches</span></h1>
-  <p>Sabor de verdade,<br><strong>em cada mordida!</strong></p>
-  <small>🦪 </small>
+  <h1>O Rei <span>das Ostras</span></h1>
+  <p>O verdadeiro sabor<br><strong>do mar!</strong></p>
+  <small>🦪 Ostras • Frutos do mar</small>
   <button onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">VER CARDÁPIO →</button>
  </div>
 </section>
@@ -188,25 +176,18 @@ footer a{color:white;text-decoration:none}
  <div class="categories">
   <button class="cat active" onclick="filter('todos',this)">🍽️ Todos</button>
   <button class="cat" onclick="filter('destaques',this)">⭐ Destaques</button>
-  <button class="cat" onclick="filter('lanches',this)">🦪 pequena</button>
-  <button class="cat" onclick="filter('porcoes',this)">🦪 medias</button>
-  <button class="cat" onclick="filter('bebidas',this)">🦪 grande</button>
+  <button class="cat" onclick="filter('ostras',this)">🦪 Ostras e frutos do mar</button>
+  <button class="cat" onclick="filter('porcoes',this)">🍟 Porções</button>
+  <button class="cat" onclick="filter('bebidas',this)">🥤 Bebidas</button>
  </div>
  <input class="search" id="search" type="search" placeholder="🔎 Buscar no cardápio..." oninput="render()">
  <div class="layout">
   <div id="menu"><div class="no-result">Carregando cardápio...</div></div>
   <aside class="sidebar">
-   <div class="sidebar-head">
-    <span>🛒 Meu Pedido</span>
-    <span class="count" id="count">0</span>
-   </div>
+   <div class="sidebar-head"><span>🛒 Meu Pedido</span><span class="count" id="count">0</span></div>
    <div class="sidebar-content">
     <div id="cart">
-     <div class="empty-cart">
-      <div class="icon">🛒</div>
-      <strong>Seu carrinho está vazio!</strong>
-      <p>Adicione seus produtos<br>para continuar.</p>
-     </div>
+     <div class="empty-cart"><div class="icon">🛒</div><strong>Seu carrinho está vazio!</strong><p>Adicione seus produtos<br>para continuar.</p></div>
     </div>
    </div>
   </aside>
@@ -223,7 +204,7 @@ footer a{color:white;text-decoration:none}
  <div id="localizacao">
   <h3>📍 Onde estamos</h3>
   <p>Avenida Cafeteira, ao lado do Restaurante Popular.</p>
-  <p>Atendimento das 08h às 12h da manhã.</p>
+  <p>Atendimento das 20h às 5h da manhã.</p>
  </div>
  <div>
   <h3>🛵 Delivery</h3>
@@ -249,10 +230,7 @@ footer a{color:white;text-decoration:none}
 
 <div class="overlay" id="checkout">
  <div class="modal">
-  <div class="modal-head">
-   <h2>Finalizar pedido 🦪</h2>
-   <button class="close" onclick="closeCheckout()">×</button>
-  </div>
+  <div class="modal-head"><h2>Finalizar pedido 🦪</h2><button class="close" onclick="closeCheckout()">×</button></div>
   <p style="color:#bbb;font-size:13px">Como deseja receber seu pedido?</p>
   <div class="choices">
    <button id="deliveryChoice" onclick="setMode('delivery')">🛵<br><br>Delivery</button>
@@ -269,14 +247,8 @@ footer a{color:white;text-decoration:none}
     <h3>📍 Localização para entrega</h3>
     <p>Se autorizar o GPS, sua localização será registrada junto com o pedido e ficará disponível no Portal Admin. Você também pode informar somente seu endereço.</p>
     <div class="location-options">
-     <button type="button" class="location-option" id="gpsOption" onclick="getCurrentLocation()">
-      <strong>📍 Enviar minha localização atual</strong>
-      Captura um ponto do mapa para a loja localizar sua entrega.
-     </button>
-     <button type="button" class="location-option selected" id="noneOption" onclick="selectLocationMode('none')">
-      <strong>Não compartilhar localização</strong>
-      Quero informar somente meu endereço.
-     </button>
+     <button type="button" class="location-option" id="gpsOption" onclick="getCurrentLocation()"><strong>📍 Enviar minha localização atual</strong>Captura um ponto do mapa para a loja localizar sua entrega.</button>
+     <button type="button" class="location-option selected" id="noneOption" onclick="selectLocationMode('none')"><strong>Não compartilhar localização</strong>Quero informar somente meu endereço.</button>
     </div>
     <div id="locationMessage" class="location-message">Nenhuma localização GPS foi enviada. O endereço informado será utilizado.</div>
     <div id="locationLink" class="location-link"></div>
@@ -284,23 +256,15 @@ footer a{color:white;text-decoration:none}
   </div>
   <label>Observações</label>
   <textarea id="notes" placeholder="Alguma observação?"></textarea>
-  <div class="total">
-   <span>Total do pedido</span>
-   <strong id="modalTotal">R$ 0,00</strong>
-  </div>
+  <div class="total"><span>Total do pedido</span><strong id="modalTotal">R$ 0,00</strong></div>
   <button class="send" id="sendButton" onclick="sendOrder()">◉ ENVIAR PEDIDO PELO WHATSAPP</button>
  </div>
 </div>
 
 <div class="overlay" id="tracking">
  <div class="modal">
-  <div class="modal-head">
-   <h2>📦 Acompanhar meu pedido</h2>
-   <button class="close" onclick="closeTracking()">×</button>
-  </div>
-  <p style="color:#bbb;font-size:13px;line-height:1.5">
-   Digite o código que recebeu quando fez seu pedido para consultar o andamento.
-  </p>
+  <div class="modal-head"><h2>📦 Acompanhar meu pedido</h2><button class="close" onclick="closeTracking()">×</button></div>
+  <p style="color:#bbb;font-size:13px;line-height:1.5">Digite o código que recebeu quando fez seu pedido para consultar o andamento.</p>
   <label>Código do pedido</label>
   <input id="trackingCode" placeholder="Ex.: ABC12345" maxlength="8" style="text-transform:uppercase">
   <button class="send" id="trackButton" onclick="lookupOrder()">CONSULTAR PEDIDO</button>
@@ -314,14 +278,14 @@ footer a{color:white;text-decoration:none}
 const SUPABASE_URL="https://iiendyeudsyuhbfvmcqy.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_HmQSeNajx0TkphRH1GaFYA_B_qropLH";
 const WHATSAPP_NUMBER="5598981887951";
-
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
+/* CATEGORIAS DO REI DAS OSTRAS */
 const categories=[
  ["destaques","⭐ DESTAQUES"],
- ["lanches","🦪 pequena"],
- ["porcoes","🦪 medias"],
- ["bebidas","🦪 grande"]
+ ["ostras","🦪 OSTRAS E FRUTOS DO MAR"],
+ ["porcoes","🍟 PORÇÕES"],
+ ["bebidas","🥤 BEBIDAS"]
 ];
 
 let products=[];
@@ -336,20 +300,64 @@ let currentLocation=null;
 
 const money=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 
+/* NORMALIZA CATEGORIAS DO SUPABASE */
+function normalizeCategory(value){
+ return String(value||"")
+  .toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"")
+  .replace(/[^a-z0-9]/g,"");
+}
+
+/* IDENTIFICA AS CATEGORIAS QUE PODEM APARECER */
+function productGroup(value){
+ const c=normalizeCategory(value);
+
+ if(["ostras","ostra","frutosdomar","frutosdomar","camarao","camarão","peixes","peixe","mariscos","frutos"].includes(c)){
+  return "ostras";
+ }
+
+ if(["porcoes","porcao","acompanhamentos"].includes(c)){
+  return "porcoes";
+ }
+
+ if(["bebidas","bebida","refrigerantes","sucos","agua","aguas"].includes(c)){
+  return "bebidas";
+ }
+
+ /* Categorias antigas de lanches, hambúrgueres e combos ficam ocultas. */
+ return null;
+}
+
 /* CARREGAR PRODUTOS */
 async function loadProducts(){
  const root=document.getElementById("menu");
  root.innerHTML='<div class="no-result">Carregando produtos...</div>';
+
  try{
-  const {data,error}=await supabaseClient.from("produtos").select("*").eq("disponivel",true).order("id");
+  const {data,error}=await supabaseClient
+   .from("produtos")
+   .select("*")
+   .eq("disponivel",true)
+   .order("id");
+
   if(error)throw error;
-  products=(data||[]).map(p=>({
-   id:p.id,name:p.nome,category:String(p.categoria||"lanches").toLowerCase().trim(),
-   price:Number(p.preco),featured:!!p.destaque,desc:p.descricao||"",
-   img:p.imagem_url||"https://placehold.co/500x300/222/fff?text=Produto"
-  }));
+
+  products=(data||[])
+   .filter(p=>productGroup(p.categoria)!==null)
+   .map(p=>({
+    id:p.id,
+    name:p.nome,
+    category:productGroup(p.categoria),
+    price:Number(p.preco),
+    featured:!!p.destaque,
+    desc:p.descricao||"",
+    img:p.imagem_url||"https://placehold.co/500x300/222/fff?text=Produto"
+   }));
+
   render();
   updateCart();
+
  }catch(error){
   console.error(error);
   root.innerHTML='<div class="no-result">Não foi possível carregar os produtos. Atualize a página ou tente novamente.</div>';
@@ -361,46 +369,80 @@ function render(){
  const term=document.getElementById("search").value.toLowerCase();
  const root=document.getElementById("menu");
  root.innerHTML="";
+
  categories.forEach(([key,title])=>{
   if(category!=="todos"&&category!==key)return;
-  let items=key==="destaques"?products.filter(p=>p.featured):
-   key==="lanches"?products.filter(p=>["hamburgueres","hotdog","combos","lanches"].includes(p.category)):
-   products.filter(p=>p.category===key);
+
+  let items=key==="destaques"
+   ?products.filter(p=>p.featured)
+   :products.filter(p=>p.category===key);
+
   items=items.filter(p=>(p.name+" "+p.desc).toLowerCase().includes(term));
+
   if(!items.length)return;
+
   const section=document.createElement("section");
   section.className="section";
   section.id="sec-"+key;
+
   const heading=document.createElement("h2");
   heading.className="section-title";
   heading.textContent=title;
+
   const row=document.createElement("div");
   row.className="section-row";
+
   items.forEach(p=>{
    const item=document.createElement("article");
    item.className="product";
+
    if(key==="destaques"){
     const badge=document.createElement("span");
     badge.className="product-badge";
     badge.textContent="🔥 DESTAQUE";
     item.append(badge);
    }
+
    const img=document.createElement("img");
-   img.src=p.img;img.alt=p.name;img.loading="lazy";
+   img.src=p.img;
+   img.alt=p.name;
+   img.loading="lazy";
    img.onerror=()=>{img.src="https://placehold.co/500x300/222/fff?text=Produto"};
+
    const info=document.createElement("div");
    info.className="product-info";
-   const name=document.createElement("h3");name.textContent=p.name;
-   const desc=document.createElement("p");desc.textContent=p.desc;
-   const bottom=document.createElement("div");bottom.className="product-bottom";
-   const price=document.createElement("span");price.className="price";price.textContent=money(p.price);
+
+   const name=document.createElement("h3");
+   name.textContent=p.name;
+
+   const desc=document.createElement("p");
+   desc.textContent=p.desc;
+
+   const bottom=document.createElement("div");
+   bottom.className="product-bottom";
+
+   const price=document.createElement("span");
+   price.className="price";
+   price.textContent=money(p.price);
+
    const add=document.createElement("button");
-   add.className="add";add.textContent="Adicionar +";add.onclick=()=>addProduct(p.id);
-   bottom.append(price,add);info.append(name,desc,bottom);item.append(img,info);row.append(item);
+   add.className="add";
+   add.textContent="Adicionar +";
+   add.onclick=()=>addProduct(p.id);
+
+   bottom.append(price,add);
+   info.append(name,desc,bottom);
+   item.append(img,info);
+   row.append(item);
   });
-  section.append(heading,row);root.append(section);
+
+  section.append(heading,row);
+  root.append(section);
  });
- if(!root.innerHTML)root.innerHTML='<div class="no-result">Nenhum produto encontrado.</div>';
+
+ if(!root.innerHTML){
+  root.innerHTML='<div class="no-result">Nenhum produto encontrado nesta categoria.</div>';
+ }
 }
 
 function filter(value,btn){
@@ -408,6 +450,7 @@ function filter(value,btn){
  document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
  btn.classList.add("active");
  render();
+
  if(value!=="todos"){
   const section=document.getElementById("sec-"+value);
   if(section)section.scrollIntoView({behavior:"smooth",block:"start"});
@@ -415,47 +458,89 @@ function filter(value,btn){
 }
 
 /* CARRINHO */
-function addProduct(id){cart[id]=(cart[id]||0)+1;updateCart()}
-function change(id,amount){cart[id]=(cart[id]||0)+amount;if(cart[id]<=0)delete cart[id];updateCart()}
-function getTotal(){return products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0)}
-function getCount(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function addProduct(id){
+ cart[id]=(cart[id]||0)+1;
+ updateCart();
+}
+
+function change(id,amount){
+ cart[id]=(cart[id]||0)+amount;
+ if(cart[id]<=0)delete cart[id];
+ updateCart();
+}
+
+function getTotal(){
+ return products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0);
+}
+
+function getCount(){
+ return Object.values(cart).reduce((a,b)=>a+b,0);
+}
 
 function updateCart(){
- const amount=getCount(),value=money(getTotal());
+ const amount=getCount();
+ const value=money(getTotal());
+
  document.getElementById("count").textContent=amount;
  document.getElementById("mobileCount").textContent=amount;
  document.getElementById("mobileTotal").textContent=value+" →";
  document.getElementById("modalTotal").textContent=value;
+
  const root=document.getElementById("cart");
  root.innerHTML="";
+
  const selected=products.filter(p=>cart[p.id]);
+
  if(!selected.length){
   root.innerHTML='<div class="empty-cart"><div class="icon">🛒</div><strong>Seu carrinho está vazio!</strong><p>Adicione seus produtos<br>para continuar.</p></div>';
   return;
  }
+
  selected.forEach(p=>{
-  const line=document.createElement("div");line.className="cart-line";
+  const line=document.createElement("div");
+  line.className="cart-line";
+
   const info=document.createElement("div");
-  const name=document.createElement("strong");name.textContent=p.name;
-  const price=document.createElement("span");price.textContent=money(p.price*cart[p.id]);
+  const name=document.createElement("strong");
+  name.textContent=p.name;
+
+  const price=document.createElement("span");
+  price.textContent=money(p.price*cart[p.id]);
+
   info.append(name,price);
-  const qty=document.createElement("div");qty.className="qty";
-  const minus=document.createElement("button");minus.textContent="−";minus.onclick=()=>change(p.id,-1);
-  const number=document.createElement("b");number.textContent=cart[p.id];
-  const plus=document.createElement("button");plus.textContent="+";plus.onclick=()=>change(p.id,1);
-  qty.append(minus,number,plus);line.append(info,qty);root.append(line);
+
+  const qty=document.createElement("div");
+  qty.className="qty";
+
+  const minus=document.createElement("button");
+  minus.textContent="−";
+  minus.onclick=()=>change(p.id,-1);
+
+  const number=document.createElement("b");
+  number.textContent=cart[p.id];
+
+  const plus=document.createElement("button");
+  plus.textContent="+";
+  plus.onclick=()=>change(p.id,1);
+
+  qty.append(minus,number,plus);
+  line.append(info,qty);
+  root.append(line);
  });
 }
 
 /* CHECKOUT */
 function openCheckout(){
  if(!getCount())return alert("Adicione produtos ao pedido primeiro!");
- document.getElementById("checkout").classList.add("show");updateCart();
+ document.getElementById("checkout").classList.add("show");
+ updateCart();
 }
+
 function closeCheckout(){
  if(sendingOrder)return;
  document.getElementById("checkout").classList.remove("show");
 }
+
 function setMode(v){
  mode=v;
  document.getElementById("deliveryChoice").classList.toggle("selected",v==="delivery");
@@ -467,15 +552,21 @@ function setMode(v){
 /* LOCALIZAÇÃO GPS */
 function selectLocationMode(value){
  locationMode=value;
+
  document.getElementById("gpsOption").classList.toggle("selected",value==="current");
  document.getElementById("noneOption").classList.toggle("selected",value==="none");
+
  const message=document.getElementById("locationMessage");
  const link=document.getElementById("locationLink");
- link.style.display="none";link.innerHTML="";
+
+ link.style.display="none";
+ link.innerHTML="";
+
  if(value==="none"){
   currentLocation=null;
   message.textContent="Nenhuma localização GPS será registrada. O endereço informado será utilizado.";
  }
+
  if(value==="current"){
   if(currentLocation){
    message.textContent="Sua localização atual foi capturada e será salva junto com o pedido no Portal Admin.";
@@ -490,35 +581,47 @@ function selectLocationMode(value){
 function getCurrentLocation(){
  if(!navigator.geolocation)return alert("Seu navegador não oferece suporte à localização GPS.");
  if(!window.isSecureContext)return alert("Para usar o GPS, abra o cardápio pelo endereço seguro HTTPS.");
+
  const button=document.getElementById("gpsOption");
  const message=document.getElementById("locationMessage");
+
  button.disabled=true;
  button.innerHTML="<strong>📍 Obtendo localização...</strong>Aguarde um instante.";
  message.textContent="Solicitando autorização de localização do aparelho...";
+
  navigator.geolocation.getCurrentPosition(position=>{
   const latitude=position.coords.latitude;
   const longitude=position.coords.longitude;
   const url="https://www.google.com/maps?q="+latitude+","+longitude;
+
   currentLocation={latitude,longitude,url};
   locationMode="current";
+
   document.getElementById("gpsOption").classList.add("selected");
   document.getElementById("noneOption").classList.remove("selected");
+
   message.textContent="Localização capturada! Ela será registrada junto com o pedido no Portal Admin.";
+
   const link=document.getElementById("locationLink");
   link.innerHTML='<a href="'+url+'" target="_blank" rel="noopener">📍 Ver minha localização no Google Maps</a>';
   link.style.display="block";
+
   button.innerHTML="<strong>📍 Localização capturada</strong>Toque para atualizar sua localização.";
   button.disabled=false;
+
  },error=>{
   console.error("Erro de localização:",error);
+
   let explanation="Não foi possível obter sua localização.";
   if(error.code===1)explanation="Você não autorizou o acesso à localização. Permita o GPS nas configurações do navegador.";
   if(error.code===2)explanation="O aparelho não conseguiu identificar sua localização. Verifique se o GPS está ligado.";
   if(error.code===3)explanation="A localização demorou demais. Tente novamente.";
+
   message.textContent=explanation;
   button.innerHTML="<strong>📍 Tentar novamente</strong>Permita o acesso ao GPS do aparelho.";
   button.disabled=false;
   alert(explanation);
+
  },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 }
 
@@ -533,6 +636,7 @@ function generateTrackingCode(){
 /* REGISTRAR PEDIDO NO SUPABASE E ENVIAR AO WHATSAPP */
 async function sendOrder(){
  if(sendingOrder)return;
+
  const name=document.getElementById("name").value.trim();
  const address=document.getElementById("address").value.trim();
  const reference=document.getElementById("reference").value.trim();
@@ -541,8 +645,10 @@ async function sendOrder(){
  if(!getCount())return alert("Seu carrinho está vazio!");
  if(!name)return alert("Informe seu nome.");
  if(!mode)return alert("Escolha delivery ou retirada.");
+
  if(mode==="delivery"&&!address&&locationMode!=="current")
   return alert("Informe seu endereço ou compartilhe sua localização atual pelo GPS.");
+
  if(mode==="delivery"&&locationMode==="current"&&!currentLocation)
   return alert("Sua localização não foi capturada. Tente novamente.");
 
@@ -550,9 +656,13 @@ async function sendOrder(){
  if(!selected.length)return alert("Adicione produtos ao pedido.");
 
  const items=selected.map(p=>({
-  produto_id:p.id,nome:p.name,preco:Number(p.price),
-  quantidade:cart[p.id],subtotal:Number((p.price*cart[p.id]).toFixed(2))
+  produto_id:p.id,
+  nome:p.name,
+  preco:Number(p.price),
+  quantidade:cart[p.id],
+  subtotal:Number((p.price*cart[p.id]).toFixed(2))
  }));
+
  const total=Number(getTotal().toFixed(2));
  const trackingCode=generateTrackingCode();
 
@@ -562,7 +672,9 @@ async function sendOrder(){
   endereco:mode==="delivery"?(address||"Localização GPS enviada"):null,
   referencia:mode==="delivery"?reference:null,
   observacoes:notes||null,
-  itens:items,total:total,status:"recebido",
+  itens:items,
+  total:total,
+  status:"recebido",
   codigo_acompanhamento:trackingCode,
   localizacao_latitude:mode==="delivery"&&locationMode==="current"?currentLocation.latitude:null,
   localizacao_longitude:mode==="delivery"&&locationMode==="current"?currentLocation.longitude:null,
@@ -570,30 +682,42 @@ async function sendOrder(){
  };
 
  const button=document.getElementById("sendButton");
- sendingOrder=true;button.disabled=true;button.textContent="REGISTRANDO PEDIDO...";
+ sendingOrder=true;
+ button.disabled=true;
+ button.textContent="REGISTRANDO PEDIDO...";
 
  try{
   const {error}=await supabaseClient.from("pedidos").insert([pedido]);
   if(error)throw error;
-  lastTrackingCode=trackingCode;
-  try{localStorage.setItem("laricao_ultimo_codigo",trackingCode)}catch(e){}
 
-  let message="🍔 PEDIDO - LARICÃO LANCHES\n\n";
+  lastTrackingCode=trackingCode;
+
+  try{localStorage.setItem("rei_ostras_ultimo_codigo",trackingCode)}catch(e){}
+
+  let message="🦪 PEDIDO - O REI DAS OSTRAS\n\n";
   message+="👤 Cliente: "+name+"\n";
   message+="📦 Recebimento: "+(mode==="delivery"?"Delivery":"Retirada")+"\n";
+
   if(mode==="delivery"){
    if(address)message+="📍 Endereço: "+address+"\n";
    if(reference)message+="🧭 Referência: "+reference+"\n";
+
    if(locationMode==="current"&&currentLocation){
     message+="\n📍 Localização GPS registrada no Portal Admin:\n"+currentLocation.url+"\n";
    }
+
    if(locationMode==="none")message+="\n📍 Cliente optou por não compartilhar localização.\n";
   }
+
   message+="\n🛒 MEU PEDIDO\n";
-  selected.forEach(p=>{message+=`${cart[p.id]}x ${p.name} - ${money(p.price*cart[p.id])}\n`});
+  selected.forEach(p=>{
+   message+=`${cart[p.id]}x ${p.name} - ${money(p.price*cart[p.id])}\n`;
+  });
+
   message+="\n💰 TOTAL: "+money(total)+"\n";
   message+="\n📦 CÓDIGO PARA ACOMPANHAR: "+trackingCode;
   message+="\nAcesse o cardápio e toque em Acompanhar meu pedido.";
+
   if(notes)message+="\n\n📝 Observações: "+notes;
   message+="\n\nAguardo a confirmação do pedido!";
 
@@ -606,7 +730,9 @@ async function sendOrder(){
  }catch(error){
   console.error("Erro ao registrar pedido:",error);
   alert("Não foi possível registrar seu pedido. Confira sua conexão e tente novamente. "+(error.message||""));
-  sendingOrder=false;button.disabled=false;button.textContent="◉ ENVIAR PEDIDO PELO WHATSAPP";
+  sendingOrder=false;
+  button.disabled=false;
+  button.textContent="◉ ENVIAR PEDIDO PELO WHATSAPP";
  }
 }
 
@@ -615,24 +741,25 @@ function openTracking(){
  document.getElementById("tracking").classList.add("show");
  document.getElementById("trackingError").textContent="";
  document.getElementById("trackingResult").style.display="none";
+
  let saved=lastTrackingCode;
- try{saved=saved||localStorage.getItem("laricao_ultimo_codigo")||""}catch(e){}
+ try{saved=saved||localStorage.getItem("rei_ostras_ultimo_codigo")||""}catch(e){}
+
  document.getElementById("trackingCode").value=saved;
  if(saved)lookupOrder();
 }
 
 function closeTracking(){
  document.getElementById("tracking").classList.remove("show");
- if(trackingTimer){clearInterval(trackingTimer);trackingTimer=null}
+ if(trackingTimer){
+  clearInterval(trackingTimer);
+  trackingTimer=null;
+ }
 }
 
-/* Compatibilidade com códigos antigos e com os cinco status do painel. */
 function normalizeStatus(status){
  const value=String(status||"recebido").toLowerCase();
- const aliases={
-  saiu_entrega:"saiu_para_entrega",
-  concluido:"entregue"
- };
+ const aliases={saiu_entrega:"saiu_para_entrega",concluido:"entregue"};
  return aliases[value]||value;
 }
 
@@ -659,30 +786,38 @@ async function lookupOrder(){
   return;
  }
 
- button.disabled=true;button.textContent="CONSULTANDO...";
- errorBox.textContent="";result.style.display="none";
+ button.disabled=true;
+ button.textContent="CONSULTANDO...";
+ errorBox.textContent="";
+ result.style.display="none";
 
  try{
   const {data,error}=await supabaseClient.rpc("acompanhar_pedido",{p_codigo:code});
   if(error)throw error;
+
   if(!data){
    errorBox.textContent="Não encontramos um pedido com esse código. Confira e tente novamente.";
    return;
   }
+
   renderTracking(data,code);
   lastTrackingCode=code;
+
   if(trackingTimer)clearInterval(trackingTimer);
   trackingTimer=setInterval(()=>refreshTracking(code),12000);
+
  }catch(error){
   console.error(error);
   errorBox.textContent="Não foi possível consultar agora. Tente novamente em instantes. "+(error.message||"");
  }finally{
-  button.disabled=false;button.textContent="CONSULTAR PEDIDO";
+  button.disabled=false;
+  button.textContent="CONSULTAR PEDIDO";
  }
 }
 
 async function refreshTracking(code){
  if(!document.getElementById("tracking").classList.contains("show"))return;
+
  try{
   const {data,error}=await supabaseClient.rpc("acompanhar_pedido",{p_codigo:code});
   if(error)throw error;
@@ -734,7 +869,6 @@ function renderTracking(order,code){
  total.textContent="Total: "+money(order.total);
  result.append(total);
 
- /* As cinco etapas são iguais às opções do painel administrativo. */
  const steps=[
   ["recebido","Pedido recebido","A loja recebeu seu pedido"],
   ["confirmado","Pedido confirmado","A loja confirmou seu pedido"],
@@ -750,6 +884,7 @@ function renderTracking(order,code){
  steps.forEach((step,index)=>{
   const item=document.createElement("div");
   item.className="step";
+
   if(currentIndex>=0&&index<currentIndex)item.classList.add("done");
   if(index===currentIndex)item.classList.add("current");
 
@@ -761,8 +896,8 @@ function renderTracking(order,code){
 
   const small=document.createElement("small");
   small.textContent=step[2];
-  text.append(small);
 
+  text.append(small);
   item.append(dot,text);
   timeline.append(item);
  });
@@ -779,9 +914,9 @@ function renderTracking(order,code){
 loadProducts();
 
 try{
- const saved=localStorage.getItem("laricao_ultimo_codigo");
+ const saved=localStorage.getItem("rei_ostras_ultimo_codigo");
  if(saved)lastTrackingCode=saved;
 }catch(e){}
 </script>
 </body>
-</html>
+ </html>
