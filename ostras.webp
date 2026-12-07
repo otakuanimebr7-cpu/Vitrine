@@ -1,4 +1,4 @@
-.hero{
+v.hero{
   min-height:300px;
   display:flex;
   align-items:center;
