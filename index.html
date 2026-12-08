@@ -840,8 +840,6 @@ button{transition:background .2s,border-color .2s}
   <button class="cat active" onclick="filter('todos',this)">🍽️ Todos</button>
   <button class="cat" onclick="filter('destaques',this)">⭐ Destaques</button>
   <button class="cat" onclick="filter('ostras',this)">🦪 Ostras e frutos do mar</button>
-  <button class="cat" onclick="filter('porcoes',this)">🍟 Porções</button>
-  <button class="cat" onclick="filter('bebidas',this)">🥤 Bebidas</button>
  </div>
 
  <input class="search" id="search" type="search" placeholder="🔎 Buscar no cardápio..." oninput="render()">
@@ -1035,9 +1033,7 @@ const supabaseClient=window.supabase.createClient(
 
 const categories=[
  ["destaques","⭐ DESTAQUES"],
- ["ostras","🦪 OSTRAS E FRUTOS DO MAR"],
- ["porcoes","🍟 PORÇÕES"],
- ["bebidas","🥤 BEBIDAS"]
+ ["ostras","🦪 OSTRAS E FRUTOS DO MAR"]
 ];
 
 let products=[];
