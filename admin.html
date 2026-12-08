@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -18,7 +17,6 @@
  --text:#123047;
  --muted:#637D8D;
  --red:#D04444;
- --yellow:#D99A18;
 }
 *{box-sizing:border-box}
 body{
@@ -38,7 +36,6 @@ h1 span{color:var(--blue)}
 h2{font-size:20px;color:#123B57}
 h3{color:#123B57}
 .muted{color:var(--muted);font-size:13px;line-height:1.5}
-
 .panel,.login,.formbox,.product,.order{
  background:var(--card);
  border:1px solid var(--line);
@@ -61,8 +58,7 @@ input::placeholder,textarea::placeholder{color:#829AAA}
 label{font-size:13px;font-weight:bold;color:#17415B}
 button{
  border:0;border-radius:8px;padding:12px 15px;
- font-weight:bold;cursor:pointer;
- transition:.2s
+ font-weight:bold;cursor:pointer;transition:.2s
 }
 button:disabled{opacity:.5;cursor:wait}
 .primary{background:var(--blue);color:white}
@@ -148,10 +144,6 @@ button:disabled{opacity:.5;cursor:wait}
  background:#E8F7FC;border:1px solid #B9DFEF;
  display:grid;place-items:center;font-size:27px
 }
-.order-separator{
- border:0;border-top:1px solid var(--line);
- margin:14px 0
-}
 .product-detail{font-size:12px;line-height:1.6;color:var(--muted)}
 .refresh-note{font-size:11px;color:var(--muted);margin-top:8px}
 
@@ -205,7 +197,7 @@ button:disabled{opacity:.5;cursor:wait}
  <div class="top">
   <div>
    <h2>Área administrativa</h2>
-   <p class="muted">Gerencie o cardápio e acompanhe os pedidos.</p>
+   <p class="muted">Gerencie os produtos de ostras e acompanhe os pedidos.</p>
   </div>
   <button class="secondary" onclick="logout()">Sair</button>
  </div>
@@ -247,16 +239,16 @@ button:disabled{opacity:.5;cursor:wait}
     </div>
 
     <div>
-     <label>Categoria *</label>
-     <select id="categoria">
-      <option value="ostras">🦪 Ostras e frutos do mar</option>
+     <label>Categoria</label>
+     <select id="categoria" disabled>
+      <option value="ostras">🦪 Ostras</option>
      </select>
     </div>
    </div>
 
    <label>Foto do produto</label>
    <input id="foto" type="file" accept="image/*">
-   <p class="muted">Se não escolher uma foto, a imagem atual será mantida ao editar.</p>
+   <p class="muted">Se não escolher uma foto, a imagem atual será mantida ao editar. Limite de 5 MB.</p>
 
    <label class="check">
     <input id="destaque" type="checkbox">
@@ -278,7 +270,7 @@ button:disabled{opacity:.5;cursor:wait}
 
   <div class="panel">
    <div class="top">
-    <h2>Cardápio cadastrado</h2>
+    <h2>Cardápio de ostras</h2>
     <button class="green" onclick="loadList()">↻ Atualizar</button>
    </div>
    <div id="productsList"><p class="muted">Carregando...</p></div>
@@ -308,8 +300,6 @@ const ORDER_STATUSES=[
  {value:"entregue",label:"🟢 Pedido entregue"}
 ];
 
-/* MENSAGENS */
-
 function msg(id,text){
  const el=document.getElementById(id);
  el.textContent=text;
@@ -330,8 +320,6 @@ function money(value){
 function safeText(value){
  return String(value??"");
 }
-
-/* COMPATIBILIDADE COM STATUS ANTIGOS */
 
 function normalizeStatus(status){
  const value=String(status||"recebido").toLowerCase();
@@ -452,7 +440,6 @@ function getOrderLocation(order){
   return "https://www.google.com/maps?q="+latitude+","+longitude;
  }
 
- // Compatibilidade com pedidos antigos
  return extractLocationUrl(order.observacoes);
 }
 
@@ -502,7 +489,7 @@ async function copyLocation(url,button){
  }
 }
 
-/* ATUALIZAR STATUS DO PEDIDO */
+/* ATUALIZAR STATUS */
 
 async function updateOrderStatus(orderId,newStatus,select,messageBox){
  const allowed=ORDER_STATUSES.some(item=>item.value===newStatus);
@@ -570,8 +557,6 @@ async function loadOrders(){
   const card=document.createElement("article");
   card.className="order";
 
-  /* CABEÇALHO */
-
   const head=document.createElement("div");
   head.className="order-head";
 
@@ -580,7 +565,6 @@ async function loadOrders(){
   title.textContent="Pedido de "+safeText(order.cliente_nome||"Cliente");
 
   const currentStatus=normalizeStatus(order.status);
-
   const infoStatus=statusInfo(currentStatus);
 
   const status=document.createElement("span");
@@ -590,8 +574,6 @@ async function loadOrders(){
 
   head.append(title,status);
   card.append(head);
-
-  /* INFORMAÇÕES DO CLIENTE */
 
   const info=document.createElement("div");
   info.className="order-info";
@@ -625,18 +607,13 @@ async function loadOrders(){
   addLine("Número do pedido",order.id);
   addLine("Data",dateText);
   addLine("Cliente",order.cliente_nome);
-  addLine(
-   "Recebimento",
-   order.tipo_entrega==="delivery"?"Delivery":"Retirada"
-  );
+  addLine("Recebimento",order.tipo_entrega==="delivery"?"Delivery":"Retirada");
   addLine("Endereço",order.endereco);
   addLine("Referência",order.referencia);
   addLine("Código de acompanhamento",order.codigo_acompanhamento);
   addLine("Total",money(order.total));
 
   card.append(info);
-
-  /* LOCALIZAÇÃO GPS */
 
   const locationUrl=getOrderLocation(order);
 
@@ -695,8 +672,6 @@ async function loadOrders(){
    card.append(noLocation);
   }
 
-  /* CONTROLE DE STATUS */
-
   const statusControl=document.createElement("div");
   statusControl.className="status-control";
 
@@ -732,25 +707,14 @@ async function loadOrders(){
    );
   });
 
-  statusControl.append(
-   statusLabel,
-   statusSelect,
-   statusMessage
-  );
-
+  statusControl.append(statusLabel,statusSelect,statusMessage);
   card.append(statusControl);
-
-  /* ITENS DO PEDIDO */
 
   const items=document.createElement("div");
   items.className="order-items";
-
-  items.textContent=
-   "🛒 Itens do pedido:\n"+formatItems(order.itens);
+  items.textContent="🛒 Itens do pedido:\n"+formatItems(order.itens);
 
   card.append(items);
-
-  /* OBSERVAÇÕES */
 
   if(order.observacoes){
    const notes=document.createElement("div");
@@ -830,7 +794,7 @@ function formatItems(items){
  return JSON.stringify(items,null,2);
 }
 
-/* FORMULÁRIO DE PRODUTOS */
+/* FORMULÁRIO: SOMENTE OSTRAS */
 
 function resetForm(){
  [
@@ -862,7 +826,6 @@ async function saveProduct(){
  const descricao=document.getElementById("descricao").value.trim();
  const preco=Number(document.getElementById("preco").value);
 
- // O novo cardápio trabalha somente com esta categoria
  const categoria="ostras";
 
  const destaque=document.getElementById("destaque").checked;
@@ -871,10 +834,6 @@ async function saveProduct(){
 
  if(!nome||!Number.isFinite(preco)||preco<0){
   return msg("formMsg","Preencha o nome e um preço válido.");
- }
-
- if(!id&&!file){
-  // A foto é opcional para novos produtos também.
  }
 
  const btn=document.getElementById("saveBtn");
@@ -935,7 +894,6 @@ async function saveProduct(){
     .from("produtos")
     .update(payload)
     .eq("id",id);
-
   }else{
    if(!imagem_url){
     payload.imagem_url=
@@ -963,14 +921,13 @@ async function saveProduct(){
 
  }catch(error){
   msg("formMsg","Não foi possível salvar: "+error.message);
-
  }finally{
   btn.disabled=false;
   btn.textContent="Salvar produto";
  }
 }
 
-/* LISTA DE PRODUTOS */
+/* LISTA: MOSTRAR SOMENTE OSTRAS */
 
 async function loadList(){
  const root=document.getElementById("productsList");
@@ -980,6 +937,7 @@ async function loadList(){
  const {data,error}=await db
   .from("produtos")
   .select("*")
+  .eq("categoria","ostras")
   .order("id",{ascending:false});
 
  if(error){
@@ -988,7 +946,7 @@ async function loadList(){
  }
 
  if(!data||!data.length){
-  root.innerHTML='<p class="muted">Nenhum produto cadastrado ainda.</p>';
+  root.innerHTML='<p class="muted">Nenhum produto de ostras cadastrado ainda.</p>';
   return;
  }
 
@@ -1003,7 +961,7 @@ async function loadList(){
   img.src=p.imagem_url||
    "https://placehold.co/100x100/087ECA/fff?text=Foto";
 
-  img.alt=p.nome||"Produto";
+  img.alt=p.nome||"Ostra";
 
   img.onerror=()=>{
    img.src="https://placehold.co/100x100/087ECA/fff?text=Foto";
@@ -1020,7 +978,7 @@ async function loadList(){
 
   detail.textContent=
    money(p.preco)+
-   " • Ostras e frutos do mar"+
+   " • Ostras"+
    " • "+(p.disponivel?"Disponível":"Indisponível")+
    (p.destaque?" • ⭐ Destaque":"");
 
