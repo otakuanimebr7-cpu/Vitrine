@@ -66,10 +66,9 @@ nav a:hover{background:#DCEFF8}
 .wrap{max-width:1450px;margin:auto;padding:20px 3%}
 .categories{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 18px}
 .cat{
- flex:0 0 auto;background:#fff;color:#17415B;border:1px solid #D4E7F0;
+ flex:0 0 auto;background:#087ECA;color:white;border:1px solid #087ECA;
  border-radius:30px;padding:14px 21px;font-weight:bold;white-space:nowrap
 }
-.cat.active,.cat:hover{background:#087ECA;border-color:#087ECA;color:white}
 .search{
  width:100%;padding:14px;background:#fff;color:#123047;
  border:1px solid #C9DFEA;border-radius:10px;outline:none;margin-bottom:22px
@@ -86,10 +85,6 @@ nav a:hover{background:#DCEFF8}
  border-radius:13px;overflow:hidden;scroll-snap-align:start;box-shadow:0 4px 15px #164B6410
 }
 .product img{display:block;width:100%;height:145px;object-fit:cover;background:#EAF5FA}
-.product-badge{
- position:absolute;top:9px;left:9px;background:#00A9D6;color:white;
- padding:7px 9px;border-radius:6px;font-size:10px;font-weight:1000
-}
 .product-info{padding:11px}
 .product h3{font-size:15px;margin-bottom:6px;color:#123B57}
 .product p{color:#637D8D;font-size:12px;line-height:1.45;min-height:34px}
@@ -269,19 +264,17 @@ footer a{color:#087ECA;text-decoration:none}
  <div class="hero-content">
   <h1>O Rei <span>das Ostras</span></h1>
   <p>O verdadeiro sabor<br><strong>do mar!</strong></p>
-  <small>🦪 Ostras • Frutos do mar</small>
+  <small>🦪 Ostras</small>
   <button onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">VER CARDÁPIO →</button>
  </div>
 </section>
 
 <main class="wrap" id="cardapio">
  <div class="categories">
-  <button class="cat active" onclick="filter('todos',this)">🍽️ Todos</button>
-  <button class="cat" onclick="filter('destaques',this)">⭐ Destaques</button>
-  <button class="cat" onclick="filter('ostras',this)">🦪 Ostras e frutos do mar</button>
+  <button class="cat active" type="button">🦪 Ostras</button>
  </div>
 
- <input class="search" id="search" type="search" placeholder="🔎 Buscar no cardápio..." oninput="render()">
+ <input class="search" id="search" type="search" placeholder="🔎 Buscar ostras..." oninput="render()">
 
  <div class="layout">
   <div id="menu"><div class="no-result">Carregando cardápio...</div></div>
@@ -434,14 +427,8 @@ const supabaseClient=window.supabase.createClient(
  SUPABASE_ANON_KEY
 );
 
-const categories=[
- ["destaques","⭐ DESTAQUES"],
- ["ostras","🦪 OSTRAS E FRUTOS DO MAR"]
-];
-
 let products=[];
 let cart={};
-let category="todos";
 let mode="";
 let sendingOrder=false;
 let trackingTimer=null;
@@ -462,27 +449,23 @@ function normalizeCategory(value){
   .replace(/[^a-z0-9]/g,"");
 }
 
-/* SOMENTE OSTRAS E FRUTOS DO MAR */
+/* SOMENTE A CATEGORIA OSTRAS */
 
 function productGroup(value){
  const c=normalizeCategory(value);
 
- if([
-  "ostras","ostra","frutosdomar",
-  "camarao","peixes","peixe",
-  "mariscos","frutos"
- ].includes(c)){
+ if(c==="ostras"||c==="ostra"){
   return "ostras";
  }
 
  return null;
 }
 
-/* CARREGAR PRODUTOS */
+/* CARREGAR SOMENTE PRODUTOS DE OSTRAS */
 
 async function loadProducts(){
  const root=document.getElementById("menu");
- root.innerHTML='<div class="no-result">Carregando produtos...</div>';
+ root.innerHTML='<div class="no-result">Carregando ostras...</div>';
 
  try{
   const {data,error}=await supabaseClient
@@ -494,15 +477,14 @@ async function loadProducts(){
   if(error)throw error;
 
   products=(data||[])
-   .filter(p=>productGroup(p.categoria)!==null)
+   .filter(p=>productGroup(p.categoria)==="ostras")
    .map(p=>({
     id:p.id,
     name:p.nome,
-    category:productGroup(p.categoria),
+    category:"ostras",
     price:Number(p.preco),
-    featured:!!p.destaque,
     desc:p.descricao||"",
-    img:p.imagem_url||"https://placehold.co/500x300/222/fff?text=Produto"
+    img:p.imagem_url||"https://placehold.co/500x300/222/fff?text=Ostras"
    }));
 
   render();
@@ -521,102 +503,68 @@ function render(){
  const root=document.getElementById("menu");
  root.innerHTML="";
 
- categories.forEach(([key,title])=>{
-  if(category!=="todos"&&category!==key)return;
-
-  let items=key==="destaques"
-   ?products.filter(p=>p.featured)
-   :products.filter(p=>p.category===key);
-
-  items=items.filter(p=>
-   (p.name+" "+p.desc).toLowerCase().includes(term)
-  );
-
-  if(!items.length)return;
-
-  const section=document.createElement("section");
-  section.className="section";
-  section.id="sec-"+key;
-
-  const heading=document.createElement("h2");
-  heading.className="section-title";
-  heading.textContent=title;
-
-  const row=document.createElement("div");
-  row.className="section-row";
-
-  items.forEach(p=>{
-   const item=document.createElement("article");
-   item.className="product";
-
-   if(key==="destaques"){
-    const badge=document.createElement("span");
-    badge.className="product-badge";
-    badge.textContent="🔥 DESTAQUE";
-    item.append(badge);
-   }
-
-   const img=document.createElement("img");
-   img.src=p.img;
-   img.alt=p.name;
-   img.loading="lazy";
-
-   img.onerror=()=>{
-    img.src="https://placehold.co/500x300/222/fff?text=Produto";
-   };
-
-   const info=document.createElement("div");
-   info.className="product-info";
-
-   const name=document.createElement("h3");
-   name.textContent=p.name;
-
-   const desc=document.createElement("p");
-   desc.textContent=p.desc;
-
-   const bottom=document.createElement("div");
-   bottom.className="product-bottom";
-
-   const price=document.createElement("span");
-   price.className="price";
-   price.textContent=money(p.price);
-
-   const add=document.createElement("button");
-   add.className="add";
-   add.textContent="Adicionar +";
-   add.onclick=()=>addProduct(p.id);
-
-   bottom.append(price,add);
-   info.append(name,desc,bottom);
-   item.append(img,info);
-   row.append(item);
-  });
-
-  section.append(heading,row);
-  root.append(section);
- });
-
- if(!root.innerHTML){
-  root.innerHTML='<div class="no-result">Nenhum produto encontrado nesta categoria.</div>';
- }
-}
-
-function filter(value,btn){
- category=value;
-
- document.querySelectorAll(".cat").forEach(b=>
-  b.classList.remove("active")
+ const items=products.filter(p=>
+  (p.name+" "+p.desc).toLowerCase().includes(term)
  );
 
- btn.classList.add("active");
- render();
-
- if(value!=="todos"){
-  const section=document.getElementById("sec-"+value);
-  if(section){
-   section.scrollIntoView({behavior:"smooth",block:"start"});
-  }
+ if(!items.length){
+  root.innerHTML='<div class="no-result">Nenhuma ostra encontrada. Tente outra busca.</div>';
+  return;
  }
+
+ const section=document.createElement("section");
+ section.className="section";
+ section.id="sec-ostras";
+
+ const heading=document.createElement("h2");
+ heading.className="section-title";
+ heading.textContent="🦪 OSTRAS";
+
+ const row=document.createElement("div");
+ row.className="section-row";
+
+ items.forEach(p=>{
+  const item=document.createElement("article");
+  item.className="product";
+
+  const img=document.createElement("img");
+  img.src=p.img;
+  img.alt=p.name;
+  img.loading="lazy";
+
+  img.onerror=()=>{
+   img.src="https://placehold.co/500x300/222/fff?text=Ostras";
+  };
+
+  const info=document.createElement("div");
+  info.className="product-info";
+
+  const name=document.createElement("h3");
+  name.textContent=p.name;
+
+  const desc=document.createElement("p");
+  desc.textContent=p.desc;
+
+  const bottom=document.createElement("div");
+  bottom.className="product-bottom";
+
+  const price=document.createElement("span");
+  price.className="price";
+  price.textContent=money(p.price);
+
+  const add=document.createElement("button");
+  add.className="add";
+  add.textContent="Adicionar +";
+  add.onclick=()=>addProduct(p.id);
+
+  bottom.append(price,add);
+  info.append(name,desc,bottom);
+  item.append(img,info);
+  row.append(item);
+ });
+
+ section.append(heading,row);
+ root.append(section);
 }
 
 /* CARRINHO */
@@ -760,6 +708,7 @@ function getCurrentLocation(){
 
  button.disabled=true;
  button.innerHTML="<strong>📍 Obtendo localização...</strong>Aguarde um instante.";
+
  message.textContent="Solicitando autorização de localização do aparelho...";
 
  navigator.geolocation.getCurrentPosition(position=>{
