@@ -4,63 +4,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808">
-<title>Painel | Laricão Lanches</title>
+<meta name="theme-color" content="#087ECA">
+<title>O Rei das Ostras | Admin</title>
+
 <style>
-:root{--red:#ed101b;--yellow:#ffca05;--green:#39df35;--bg:#080808;--card:#151515;--line:#303030}
+:root{
+ --blue:#087ECA;
+ --cyan:#00A9D6;
+ --light:#dff7ff;
+ --bg:#06131c;
+ --card:#102532;
+ --line:#214456;
+ --green:#28c982;
+ --yellow:#ffd166;
+ --red:#e64c5b;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;padding:16px}
-main{max-width:1000px;margin:24px auto}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+body{
+ margin:0;padding:14px;
+ background:linear-gradient(145deg,#06131c,#092b3d);
+ color:#fff;font-family:Arial,sans-serif;
+}
+main{max-width:1000px;margin:22px auto}
+.top{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap;
+ margin-bottom:20px
+}
 h1{font-size:26px;margin:0}
-h1 span{color:var(--red)}
+h1 span{color:#39c9f2}
 h2{font-size:20px}
-.muted{color:#aaa;font-size:13px;line-height:1.5}
-.panel,.login,.formbox,.product,.order{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
-input,textarea,select{width:100%;padding:13px;margin:7px 0 13px;background:#222;color:white;border:1px solid #444;border-radius:8px;font:inherit}
+.muted{color:#a9c5d3;font-size:13px;line-height:1.5}
+.panel,.login,.formbox,.product,.order{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:14px;padding:18px;margin-bottom:16px
+}
+input,textarea,select{
+ width:100%;padding:13px;margin:7px 0 13px;
+ background:#0a1c27;color:white;
+ border:1px solid #31566a;border-radius:8px;font:inherit
+}
+input:focus,textarea:focus,select:focus{
+ outline:2px solid var(--cyan);border-color:var(--cyan)
+}
 label{font-size:13px;font-weight:bold}
-button{border:0;border-radius:8px;padding:12px 15px;font-weight:bold;cursor:pointer}
+button{
+ border:0;border-radius:8px;padding:12px 15px;
+ font-weight:bold;cursor:pointer
+}
 button:disabled{opacity:.5;cursor:wait}
-.primary{background:var(--red);color:white}
-.green{background:var(--green);color:#071007}
-.secondary{background:#333;color:white}
-.danger{background:#6b151b;color:white}
+.primary{background:var(--blue);color:white}
+.green{background:var(--green);color:#062519}
+.secondary{background:#294454;color:white}
+.danger{background:#742b36;color:white}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .product{display:flex;gap:14px;align-items:center}
-.product img{width:82px;height:82px;object-fit:cover;border-radius:9px;background:#222}
+.product img{
+ width:82px;height:82px;object-fit:cover;
+ border-radius:9px;background:#0a1c27
+}
 .product-info{flex:1;min-width:0}
 .product-info strong{display:block;margin-bottom:6px}
 .hidden{display:none!important}
-.notice{padding:12px;border-radius:8px;background:#242424;color:#ddd;margin:12px 0;font-size:13px}
+.notice{
+ padding:12px;border-radius:8px;background:#15394b;
+ color:#dff7ff;margin:12px 0;font-size:13px;
+ overflow-wrap:anywhere
+}
 .check{display:flex;align-items:center;gap:9px;margin:5px 0 13px}
 .check input{width:auto;margin:0}
 .price{color:var(--yellow);font-weight:bold}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.tab{background:#292929;color:#fff}
-.tab.active{background:var(--red)}
-.order{border-left:4px solid var(--yellow)}
-.order-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tab{background:#183747;color:#fff}
+.tab.active{background:var(--blue)}
+.order{border-left:4px solid var(--cyan)}
+.order-head{
+ display:flex;justify-content:space-between;
+ gap:10px;flex-wrap:wrap
+}
 .order-title{font-weight:bold;font-size:17px}
-.order-info{font-size:14px;line-height:1.7;color:#ddd;overflow-wrap:anywhere}
+.order-info{
+ font-size:14px;line-height:1.7;color:#d8eaf2;
+ overflow-wrap:anywhere
+}
 .order-info strong{color:#fff}
-.order-items{background:#202020;padding:12px;border-radius:8px;margin:10px 0;white-space:pre-wrap;font-size:13px}
-.order-notes{background:#202020;padding:12px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
-.map-link{display:inline-block;color:#39df35;font-weight:bold;margin-top:8px}
-.location-box{background:#172318;border:1px solid #315d32;padding:13px;border-radius:10px;margin:12px 0}
-.location-title{font-weight:bold;color:#39df35;margin-bottom:8px}
-.copy-location{background:#303030;color:white}
-.status{display:inline-block;padding:6px 9px;border-radius:6px;background:#333;font-size:12px}
-.status.recebido{color:#ffca05}
-.status.confirmado{color:#39df35}
-.status.preparando{color:#64b5ff}
-.status.saiu_entrega{color:#ce9cff}
-.status.concluido{color:#39df35}
-.status-control{background:#202020;padding:13px;border-radius:9px;margin:12px 0}
+.order-items,.order-notes{
+ background:#0a1c27;padding:12px;
+ border-radius:8px;margin:10px 0;
+ white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere
+}
+.map-link{
+ display:inline-block;color:#42d6a0;
+ font-weight:bold;margin-top:8px
+}
+.location-box{
+ background:#102f32;border:1px solid #28665d;
+ padding:13px;border-radius:10px;margin:12px 0
+}
+.location-title{
+ font-weight:bold;color:#55e2ad;margin-bottom:8px
+}
+.copy-location{background:#294454;color:white}
+.status{
+ display:inline-block;padding:6px 9px;
+ border-radius:6px;background:#183747;font-size:12px
+}
+.status.recebido{color:#ffd166}
+.status.confirmado{color:#39d99b}
+.status.preparando{color:#64c5ff}
+.status.saiu_entrega{color:#d5a6ff}
+.status.concluido{color:#39d99b}
+.status-control{
+ background:#0a1c27;padding:13px;
+ border-radius:9px;margin:12px 0
+}
 .status-control label{display:block;margin-bottom:5px}
 .status-control select{max-width:100%;margin-bottom:5px}
-.status-message{font-size:12px;color:#aaa;margin-top:5px}
-.empty{padding:20px;text-align:center;color:#aaa}
+.status-message{font-size:12px;color:#a9c5d3;margin-top:5px}
+.empty{padding:20px;text-align:center;color:#a9c5d3}
+.header-link{color:#fff;text-decoration:none}
+.brand-icon{
+ width:42px;height:42px;border-radius:12px;
+ background:#087ECA;display:grid;place-items:center;
+ font-size:23px
+}
 @media(max-width:600px){
  body{padding:12px}
  .grid{grid-template-columns:1fr}
@@ -73,47 +141,56 @@ button:disabled{opacity:.5;cursor:wait}
 }
 </style>
 </head>
+
 <body>
 <main>
+
 <div class="top">
- <div>
-  <h1>🍔 Laricão <span>Admin</span></h1>
-  <p class="muted">Painel privado para gerenciar o cardápio e acompanhar pedidos.</p>
+ <div style="display:flex;align-items:center;gap:12px">
+  <div class="brand-icon">🦪</div>
+  <div>
+   <h1>O Rei <span>das Ostras</span></h1>
+   <p class="muted">Painel administrativo do estabelecimento</p>
+  </div>
  </div>
- <a href="./index.html" style="color:#fff">Ver cardápio ↗</a>
+ <a class="header-link" href="./index.html">Ver cardápio ↗</a>
 </div>
 
 <section id="loginBox" class="login">
- <h2>Entrar no painel</h2>
- <p class="muted">Use o e-mail e a senha do administrador criado no Supabase.</p>
+ <h2>🔐 Acesso administrativo</h2>
+ <p class="muted">Entre com o e-mail e a senha do administrador do Supabase.</p>
+
  <label>E-mail</label>
  <input id="email" type="email" autocomplete="username" placeholder="Seu e-mail">
+
  <label>Senha</label>
  <input id="password" type="password" autocomplete="current-password" placeholder="Sua senha">
- <button class="primary" id="loginBtn" onclick="login()">Entrar</button>
+
+ <button class="primary" id="loginBtn" onclick="login()">Entrar no painel</button>
  <div id="loginMsg" class="notice hidden"></div>
 </section>
 
 <section id="app" class="hidden">
+
  <div class="top">
   <div>
    <h2>Área administrativa</h2>
-   <p class="muted">Gerencie seus produtos e acompanhe os pedidos dos clientes.</p>
+   <p class="muted">Gerencie o cardápio e acompanhe os pedidos.</p>
   </div>
   <button class="secondary" onclick="logout()">Sair</button>
  </div>
 
  <div class="tabs">
   <button class="tab active" id="tabOrders" onclick="showSection('orders')">🛵 Pedidos</button>
-  <button class="tab" id="tabProducts" onclick="showSection('products')">🍔 Produtos</button>
+  <button class="tab" id="tabProducts" onclick="showSection('products')">🦪 Produtos</button>
  </div>
 
  <section id="ordersSection">
   <div class="panel">
    <div class="top">
     <div>
-     <h2>Pedidos recebidos</h2>
-     <p class="muted">Veja os pedidos, endereços e localização dos clientes.</p>
+     <h2>📦 Pedidos recebidos</h2>
+     <p class="muted">Consulte os pedidos, endereços e localização dos clientes.</p>
     </div>
     <button class="green" onclick="loadOrders()">↻ Atualizar</button>
    </div>
@@ -127,46 +204,54 @@ button:disabled{opacity:.5;cursor:wait}
    <input type="hidden" id="productId">
 
    <label>Nome do produto *</label>
-   <input id="nome" placeholder="Ex.: X-Bacon">
+   <input id="nome" placeholder="Ex.: Ostra Especial">
 
    <label>Descrição</label>
-   <textarea id="descricao" rows="2" placeholder="Descreva os ingredientes ou tamanho"></textarea>
+   <textarea id="descricao" rows="2" placeholder="Descrição do produto"></textarea>
 
    <div class="grid">
     <div>
      <label>Preço em reais *</label>
-     <input id="preco" type="number" min="0" step="0.01" placeholder="Ex.: 22.00">
+     <input id="preco" type="number" min="0" step="0.01" placeholder="Ex.: 29.90">
     </div>
+
     <div>
      <label>Categoria *</label>
      <select id="categoria">
-      <option value="hamburgueres">Lanches / Hambúrgueres</option>
-      <option value="hotdog">Cachorro-quente</option>
-      <option value="porcoes">Porções</option>
-      <option value="bebidas">Bebidas</option>
-      <option value="combos">Combos</option>
-      <option value="pizzas">Pizzas</option>
-      <option value="promocoes">Promoções</option>
+      <option value="ostras">🦪 Ostras e frutos do mar</option>
+      <option value="porcoes">🍟 Porções</option>
+      <option value="bebidas">🥤 Bebidas</option>
      </select>
     </div>
    </div>
 
    <label>Foto do produto</label>
    <input id="foto" type="file" accept="image/*">
-   <p class="muted">Se não escolher uma foto, será mantida a imagem atual ao editar.</p>
+   <p class="muted">Se não escolher uma foto, a imagem atual será mantida ao editar.</p>
 
-   <label class="check"><input id="destaque" type="checkbox"> Mostrar também em Destaques</label>
-   <label class="check"><input id="disponivel" type="checkbox" checked> Produto disponível para pedidos</label>
+   <label class="check">
+    <input id="destaque" type="checkbox">
+    Mostrar também em Destaques
+   </label>
+
+   <label class="check">
+    <input id="disponivel" type="checkbox" checked>
+    Produto disponível para pedidos
+   </label>
 
    <div class="actions">
-    <button class="primary" onclick="saveProduct()">Salvar produto</button>
+    <button class="primary" id="saveBtn" onclick="saveProduct()">Salvar produto</button>
     <button class="secondary" onclick="resetForm()">Limpar</button>
    </div>
+
    <div id="formMsg" class="notice hidden"></div>
   </div>
 
   <div class="panel">
-   <h2>Cardápio cadastrado</h2>
+   <div class="top">
+    <h2>Cardápio cadastrado</h2>
+    <button class="green" onclick="loadList()">↻ Atualizar</button>
+   </div>
    <div id="productsList"><p class="muted">Carregando...</p></div>
   </div>
  </section>
@@ -177,7 +262,11 @@ button:disabled{opacity:.5;cursor:wait}
 <script>
 const SUPABASE_URL="https://iiendyeudsyuhbfvmcqy.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_HmQSeNajx0TkphRH1GaFYA_B_qropLH";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+const db=window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_ANON_KEY
+);
 
 let currentUser=null;
 
@@ -194,26 +283,41 @@ function msg(id,text){
  el.textContent=text;
  el.classList.remove("hidden");
 }
+
 function hideMsg(id){
  document.getElementById(id).classList.add("hidden");
 }
+
 function money(value){
- return Number(value||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+ return Number(value||0).toLocaleString("pt-BR",{
+  style:"currency",currency:"BRL"
+ });
 }
+
 function safeText(value){
  return String(value??"");
 }
+
 function showSection(section){
  const orders=section==="orders";
+
  document.getElementById("ordersSection").classList.toggle("hidden",!orders);
  document.getElementById("productsSection").classList.toggle("hidden",orders);
  document.getElementById("tabOrders").classList.toggle("active",orders);
  document.getElementById("tabProducts").classList.toggle("active",!orders);
+
  if(orders)loadOrders();
+ else loadList();
 }
 
 async function checkSession(){
- const {data}=await db.auth.getSession();
+ const {data,error}=await db.auth.getSession();
+
+ if(error){
+  msg("loginMsg","Erro ao verificar sessão: "+error.message);
+  return;
+ }
+
  if(data.session){
   currentUser=data.session.user;
   showApp();
@@ -221,38 +325,57 @@ async function checkSession(){
   document.getElementById("loginBox").classList.remove("hidden");
  }
 }
+
 async function login(){
  hideMsg("loginMsg");
+
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
- if(!email||!password)return msg("loginMsg","Informe e-mail e senha.");
+
+ if(!email||!password)
+  return msg("loginMsg","Informe e-mail e senha.");
+
  const btn=document.getElementById("loginBtn");
  btn.disabled=true;
  btn.textContent="Entrando...";
- const {data,error}=await db.auth.signInWithPassword({email,password});
+
+ const {data,error}=await db.auth.signInWithPassword({
+  email,password
+ });
+
  btn.disabled=false;
- btn.textContent="Entrar";
- if(error)return msg("loginMsg","Não foi possível entrar: "+error.message);
+ btn.textContent="Entrar no painel";
+
+ if(error)
+  return msg("loginMsg","Não foi possível entrar: "+error.message);
+
  currentUser=data.user;
  showApp();
 }
+
 async function logout(){
  await db.auth.signOut();
  currentUser=null;
+
  document.getElementById("app").classList.add("hidden");
  document.getElementById("loginBox").classList.remove("hidden");
+ document.getElementById("password").value="";
 }
+
 function showApp(){
  document.getElementById("loginBox").classList.add("hidden");
  document.getElementById("app").classList.remove("hidden");
+
  loadList();
  loadOrders();
 }
 
 function extractLocationUrl(text){
  const urls=String(text||"").match(/https?:\/\/[^\s]+/g)||[];
+
  for(const raw of urls){
   const url=raw.replace(/[),.;]+$/,"");
+
   if(/google\.[^/]+\/maps|maps\.google\.|maps\.app\.goo\.gl|goo\.gl\/maps/i.test(url)){
    return url;
   }
@@ -262,6 +385,7 @@ function extractLocationUrl(text){
 
 async function copyLocation(url,button){
  const original=button.textContent;
+
  try{
   if(navigator.clipboard&&window.isSecureContext){
    await navigator.clipboard.writeText(url);
@@ -272,26 +396,30 @@ async function copyLocation(url,button){
    field.style.opacity="0";
    document.body.appendChild(field);
    field.select();
+
    const copied=document.execCommand("copy");
    field.remove();
-   if(!copied)throw new Error("Não foi possível copiar automaticamente.");
+
+   if(!copied)throw new Error("Não foi possível copiar.");
   }
+
   button.textContent="✓ Link copiado!";
   setTimeout(()=>button.textContent=original,2200);
+
  }catch(error){
-  alert("Não foi possível copiar automaticamente. Link da localização:\n\n"+url);
+  alert("Copie o link da localização:\n\n"+url);
  }
 }
 
-/* Atualiza o status do pedido no Supabase. */
 async function updateOrderStatus(orderId,newStatus,select,messageBox){
  const allowed=ORDER_STATUSES.some(item=>item.value===newStatus);
+
  if(!allowed){
   alert("Status inválido.");
   return;
  }
 
- const oldText=messageBox.textContent;
+ const oldValue=select.value;
  select.disabled=true;
  messageBox.textContent="Salvando atualização...";
 
@@ -303,39 +431,43 @@ async function updateOrderStatus(orderId,newStatus,select,messageBox){
  select.disabled=false;
 
  if(error){
+  select.value=oldValue;
   messageBox.textContent="Não foi possível salvar: "+error.message;
   alert("Erro ao atualizar o pedido: "+error.message);
   return;
  }
 
  messageBox.textContent="✓ Status atualizado com sucesso!";
+
  const badge=document.getElementById("status-badge-"+String(orderId));
+
  if(badge){
   badge.className="status "+newStatus;
   badge.textContent=ORDER_STATUSES.find(item=>item.value===newStatus).label;
  }
-
- setTimeout(()=>{
-  if(messageBox.isConnected)messageBox.textContent=oldText;
- },3500);
 }
 
 async function loadOrders(){
  const root=document.getElementById("ordersList");
  root.innerHTML='<p class="muted">Carregando pedidos...</p>';
 
- const {data,error}=await db.from("pedidos").select("*").order("created_at",{ascending:false});
+ const {data,error}=await db
+  .from("pedidos")
+  .select("*")
+  .order("created_at",{ascending:false});
 
  if(error){
   root.textContent="Não foi possível carregar os pedidos: "+error.message;
   return;
  }
+
  if(!data||!data.length){
   root.innerHTML='<div class="empty">Nenhum pedido encontrado ainda.</div>';
   return;
  }
 
  root.innerHTML="";
+
  data.forEach(order=>{
   const card=document.createElement("article");
   card.className="order";
@@ -348,6 +480,7 @@ async function loadOrders(){
   title.textContent="Pedido de "+safeText(order.cliente_nome||"Cliente");
 
   let currentStatus=safeText(order.status||"recebido").toLowerCase();
+
   if(!ORDER_STATUSES.some(item=>item.value===currentStatus)){
    currentStatus="recebido";
   }
@@ -364,6 +497,7 @@ async function loadOrders(){
   info.className="order-info";
 
   let dateText="";
+
   if(order.created_at){
    const date=new Date(order.created_at);
    if(!isNaN(date.getTime()))dateText=date.toLocaleString("pt-BR");
@@ -371,8 +505,10 @@ async function loadOrders(){
 
   const addLine=(label,value)=>{
    if(value===null||value===undefined||value==="")return;
+
    const line=document.createElement("div");
    const strong=document.createElement("strong");
+
    strong.textContent=label+": ";
    line.append(strong,document.createTextNode(safeText(value)));
    info.append(line);
@@ -421,6 +557,7 @@ async function loadOrders(){
   card.append(items);
 
   const locationUrl=extractLocationUrl(order.observacoes);
+
   if(locationUrl){
    const locationBox=document.createElement("div");
    locationBox.className="location-box";
@@ -453,24 +590,30 @@ async function loadOrders(){
   if(order.observacoes){
    const notes=document.createElement("div");
    notes.className="order-notes";
+
    const label=document.createElement("strong");
    label.textContent="Observações e localização:";
    notes.append(label,document.createElement("br"));
 
    const text=String(order.observacoes);
    const urlRegex=/(https?:\/\/[^\s]+)/g;
+
    let last=0,match;
+
    while((match=urlRegex.exec(text))!==null){
     notes.append(document.createTextNode(text.slice(last,match.index)));
+
     const link=document.createElement("a");
     link.href=match[0].replace(/[),.;]+$/,"");
     link.textContent="📍 Abrir localização no mapa";
     link.target="_blank";
     link.rel="noopener noreferrer";
     link.className="map-link";
+
     notes.append(link);
     last=urlRegex.lastIndex;
    }
+
    notes.append(document.createTextNode(text.slice(last)));
    card.append(notes);
   }
@@ -481,33 +624,44 @@ async function loadOrders(){
 
 function formatItems(items){
  if(!items)return "Informações dos itens não disponíveis.";
+
  if(typeof items==="string"){
   try{items=JSON.parse(items)}catch{return items}
  }
+
  if(Array.isArray(items)){
   return items.map(item=>{
    if(typeof item==="string")return "• "+item;
+
    const name=item.nome||item.name||item.produto||"Produto";
    const qty=item.quantidade||item.quantity||item.qtd||1;
    const price=item.preco??item.price;
-   return "• "+qty+"x "+name+(price!==undefined?" — "+money(price):"");
+
+   return "• "+qty+"x "+name+
+    (price!==undefined?" — "+money(price):"");
   }).join("\n");
  }
+
  return JSON.stringify(items,null,2);
 }
 
 function resetForm(){
- ["productId","nome","descricao","preco"].forEach(id=>document.getElementById(id).value="");
+ ["productId","nome","descricao","preco"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
  document.getElementById("foto").value="";
- document.getElementById("categoria").value="hamburgueres";
+ document.getElementById("categoria").value="ostras";
  document.getElementById("destaque").checked=false;
  document.getElementById("disponivel").checked=true;
  document.getElementById("formTitle").textContent="Adicionar produto";
+
  hideMsg("formMsg");
 }
 
 async function saveProduct(){
  hideMsg("formMsg");
+
  const id=document.getElementById("productId").value;
  const nome=document.getElementById("nome").value.trim();
  const descricao=document.getElementById("descricao").value.trim();
@@ -517,60 +671,101 @@ async function saveProduct(){
  const disponivel=document.getElementById("disponivel").checked;
  const file=document.getElementById("foto").files[0];
 
- if(!nome||!Number.isFinite(preco)||preco<0)
+ if(!nome||!Number.isFinite(preco)||preco<0){
   return msg("formMsg","Preencha o nome e um preço válido.");
-
- let imagem_url=null;
- if(file){
-  if(file.size>5*1024*1024)
-   return msg("formMsg","A foto deve ter no máximo 5 MB.");
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const path=Date.now()+"-"+safeName;
-  const {error:uploadError}=await db.storage.from("produtos").upload(path,file,{upsert:false,contentType:file.type});
-  if(uploadError)return msg("formMsg","Erro ao enviar foto: "+uploadError.message);
-  const {data:urlData}=db.storage.from("produtos").getPublicUrl(path);
-  imagem_url=urlData.publicUrl;
  }
 
- const payload={nome,descricao,preco,categoria,destaque,disponivel};
- if(imagem_url)payload.imagem_url=imagem_url;
+ const btn=document.getElementById("saveBtn");
+ btn.disabled=true;
+ btn.textContent="Salvando...";
 
- let result;
- if(id){
-  result=await db.from("produtos").update(payload).eq("id",id);
- }else{
-  if(!imagem_url)payload.imagem_url="https://placehold.co/500x300/222/fff?text=Laricao+Lanches";
-  result=await db.from("produtos").insert(payload);
+ try{
+  let imagem_url=null;
+
+  if(file){
+   if(file.size>5*1024*1024){
+    throw new Error("A foto deve ter no máximo 5 MB.");
+   }
+
+   const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+   const path=Date.now()+"-"+safeName;
+
+   const {error:uploadError}=await db.storage
+    .from("produtos")
+    .upload(path,file,{
+     upsert:false,
+     contentType:file.type
+    });
+
+   if(uploadError)throw new Error("Erro ao enviar foto: "+uploadError.message);
+
+   const {data:urlData}=db.storage
+    .from("produtos")
+    .getPublicUrl(path);
+
+   imagem_url=urlData.publicUrl;
+  }
+
+  const payload={
+   nome,descricao,preco,categoria,destaque,disponivel
+  };
+
+  if(imagem_url)payload.imagem_url=imagem_url;
+
+  let result;
+
+  if(id){
+   result=await db.from("produtos").update(payload).eq("id",id);
+  }else{
+   if(!imagem_url){
+    payload.imagem_url="https://placehold.co/500x300/087ECA/fff?text=O+Rei+das+Ostras";
+   }
+
+   result=await db.from("produtos").insert(payload);
+  }
+
+  if(result.error)throw new Error(result.error.message);
+
+  msg("formMsg",id?"Produto atualizado com sucesso!":"Produto adicionado ao cardápio!");
+
+  resetForm();
+  await loadList();
+
+ }catch(error){
+  msg("formMsg","Não foi possível salvar: "+error.message);
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Salvar produto";
  }
-
- if(result.error)return msg("formMsg","Erro ao salvar: "+result.error.message);
-
- msg("formMsg",id?"Produto atualizado!":"Produto adicionado ao cardápio!");
- resetForm();
- await loadList();
 }
 
 async function loadList(){
  const root=document.getElementById("productsList");
  root.innerHTML='<p class="muted">Carregando...</p>';
 
- const {data,error}=await db.from("produtos").select("*").order("id",{ascending:false});
+ const {data,error}=await db
+  .from("produtos")
+  .select("*")
+  .order("id",{ascending:false});
+
  if(error){
   root.textContent="Erro ao carregar produtos: "+error.message;
   return;
  }
- if(!data.length){
-  root.innerHTML='<p class="muted">Nenhum produto cadastrado ainda. Adicione o primeiro acima.</p>';
+
+ if(!data||!data.length){
+  root.innerHTML='<p class="muted">Nenhum produto cadastrado ainda.</p>';
   return;
  }
 
  root.innerHTML="";
+
  data.forEach(p=>{
   const row=document.createElement("div");
   row.className="product";
 
   const img=document.createElement("img");
-  img.src=p.imagem_url||"https://placehold.co/100x100/222/fff?text=Foto";
+  img.src=p.imagem_url||"https://placehold.co/100x100/087ECA/fff?text=Foto";
   img.alt=p.nome||"Produto";
 
   const info=document.createElement("div");
@@ -581,7 +776,9 @@ async function loadList(){
 
   const detail=document.createElement("span");
   detail.className="muted";
-  detail.textContent=money(p.preco)+" • "+p.categoria+" • "+(p.disponivel?"Disponível":"Indisponível");
+  detail.textContent=money(p.preco)+" • "+p.categoria+
+   " • "+(p.disponivel?"Disponível":"Indisponível")+
+   (p.destaque?" • Destaque":"");
 
   info.append(name,detail);
 
@@ -609,19 +806,33 @@ function editProduct(p){
  document.getElementById("nome").value=p.nome;
  document.getElementById("descricao").value=p.descricao||"";
  document.getElementById("preco").value=p.preco;
- document.getElementById("categoria").value=p.categoria||"hamburgueres";
+
+ const category=document.getElementById("categoria");
+ const validCategories=["ostras","porcoes","bebidas"];
+
+ category.value=validCategories.includes(p.categoria)
+  ?p.categoria:"ostras";
+
  document.getElementById("destaque").checked=!!p.destaque;
  document.getElementById("disponivel").checked=!!p.disponivel;
  document.getElementById("formTitle").textContent="Editar produto: "+p.nome;
  document.getElementById("foto").value="";
+
  hideMsg("formMsg");
+ showSection("products");
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 async function deleteProduct(id,name){
  if(!confirm('Tem certeza que deseja excluir "'+name+'"?'))return;
+
  const {error}=await db.from("produtos").delete().eq("id",id);
- if(error)return alert("Erro ao excluir: "+error.message);
+
+ if(error){
+  alert("Erro ao excluir: "+error.message);
+  return;
+ }
+
  loadList();
 }
 
