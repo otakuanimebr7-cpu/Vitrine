@@ -11,133 +11,163 @@
 :root{
  --blue:#087ECA;
  --cyan:#00A9D6;
- --light:#dff7ff;
- --bg:#06131c;
- --card:#102532;
- --line:#214456;
- --green:#28c982;
- --yellow:#ffd166;
- --red:#e64c5b;
+ --green:#079B83;
+ --bg:#F4FAFD;
+ --card:#FFFFFF;
+ --line:#D8E8F0;
+ --text:#123047;
+ --muted:#637D8D;
+ --red:#D04444;
+ --yellow:#D99A18;
 }
 *{box-sizing:border-box}
 body{
  margin:0;padding:14px;
- background:linear-gradient(145deg,#06131c,#092b3d);
- color:#fff;font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#F4FAFD,#E5F4FA);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
 }
-main{max-width:1000px;margin:22px auto}
+main{max-width:1100px;margin:22px auto}
 .top{
  display:flex;justify-content:space-between;
  align-items:center;gap:12px;flex-wrap:wrap;
  margin-bottom:20px
 }
-h1{font-size:26px;margin:0}
-h1 span{color:#39c9f2}
-h2{font-size:20px}
-.muted{color:#a9c5d3;font-size:13px;line-height:1.5}
+h1{font-size:25px;margin:0;color:#103B59}
+h1 span{color:var(--blue)}
+h2{font-size:20px;color:#123B57}
+h3{color:#123B57}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+
 .panel,.login,.formbox,.product,.order{
- background:var(--card);border:1px solid var(--line);
- border-radius:14px;padding:18px;margin-bottom:16px
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:18px;
+ margin-bottom:16px;
+ box-shadow:0 4px 15px #164B6410
 }
 input,textarea,select{
  width:100%;padding:13px;margin:7px 0 13px;
- background:#0a1c27;color:white;
- border:1px solid #31566a;border-radius:8px;font:inherit
+ background:#F5FAFD;color:#123047;
+ border:1px solid #CFE1EA;
+ border-radius:8px;font:inherit
 }
 input:focus,textarea:focus,select:focus{
- outline:2px solid var(--cyan);border-color:var(--cyan)
+ outline:2px solid var(--cyan);
+ border-color:var(--cyan)
 }
-label{font-size:13px;font-weight:bold}
+input::placeholder,textarea::placeholder{color:#829AAA}
+label{font-size:13px;font-weight:bold;color:#17415B}
 button{
  border:0;border-radius:8px;padding:12px 15px;
- font-weight:bold;cursor:pointer
+ font-weight:bold;cursor:pointer;
+ transition:.2s
 }
 button:disabled{opacity:.5;cursor:wait}
 .primary{background:var(--blue);color:white}
-.green{background:var(--green);color:#062519}
-.secondary{background:#294454;color:white}
-.danger{background:#742b36;color:white}
+.primary:hover{background:#05649F}
+.green{background:var(--green);color:white}
+.secondary{background:#E5F3F9;color:#087ECA}
+.danger{background:#FCE9E9;color:#C33D3D}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .product{display:flex;gap:14px;align-items:center}
 .product img{
  width:82px;height:82px;object-fit:cover;
- border-radius:9px;background:#0a1c27
+ border-radius:9px;background:#EAF5FA;
+ border:1px solid var(--line)
 }
 .product-info{flex:1;min-width:0}
-.product-info strong{display:block;margin-bottom:6px}
+.product-info strong{display:block;margin-bottom:6px;color:#123B57}
 .hidden{display:none!important}
 .notice{
- padding:12px;border-radius:8px;background:#15394b;
- color:#dff7ff;margin:12px 0;font-size:13px;
- overflow-wrap:anywhere
+ padding:12px;border-radius:8px;
+ background:#E5F3F9;color:#17415B;
+ border:1px solid #CFE4EF;
+ margin:12px 0;font-size:13px;overflow-wrap:anywhere
 }
 .check{display:flex;align-items:center;gap:9px;margin:5px 0 13px}
 .check input{width:auto;margin:0}
-.price{color:var(--yellow);font-weight:bold}
+.price{color:var(--blue);font-weight:bold}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.tab{background:#183747;color:#fff}
-.tab.active{background:var(--blue)}
+.tab{background:#E5F3F9;color:#17415B}
+.tab.active{background:var(--blue);color:white}
 .order{border-left:4px solid var(--cyan)}
 .order-head{
  display:flex;justify-content:space-between;
- gap:10px;flex-wrap:wrap
+ gap:10px;flex-wrap:wrap;align-items:center
 }
-.order-title{font-weight:bold;font-size:17px}
+.order-title{font-weight:bold;font-size:17px;color:#123B57}
 .order-info{
- font-size:14px;line-height:1.7;color:#d8eaf2;
- overflow-wrap:anywhere
+ font-size:14px;line-height:1.8;color:#526F80;
+ overflow-wrap:anywhere;margin-top:12px
 }
-.order-info strong{color:#fff}
+.order-info strong{color:#123B57}
 .order-items,.order-notes{
- background:#0a1c27;padding:12px;
- border-radius:8px;margin:10px 0;
- white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere
+ background:#F4FAFD;border:1px solid var(--line);
+ padding:12px;border-radius:8px;
+ margin:10px 0;white-space:pre-wrap;
+ font-size:13px;overflow-wrap:anywhere;color:#345D73
 }
 .map-link{
- display:inline-block;color:#42d6a0;
+ display:inline-block;color:var(--green);
  font-weight:bold;margin-top:8px
 }
 .location-box{
- background:#102f32;border:1px solid #28665d;
+ background:#EAF8F5;border:1px solid #B8E5D8;
  padding:13px;border-radius:10px;margin:12px 0
 }
 .location-title{
- font-weight:bold;color:#55e2ad;margin-bottom:8px
+ font-weight:bold;color:#078B78;margin-bottom:8px
 }
-.copy-location{background:#294454;color:white}
+.copy-location{background:#DCEFF8;color:#087ECA}
 .status{
- display:inline-block;padding:6px 9px;
- border-radius:6px;background:#183747;font-size:12px
+ display:inline-block;padding:7px 10px;
+ border-radius:20px;background:#EAF3F8;
+ font-size:12px;font-weight:bold
 }
-.status.recebido{color:#ffd166}
-.status.confirmado{color:#39d99b}
-.status.preparando{color:#64c5ff}
-.status.saiu_entrega{color:#d5a6ff}
-.status.concluido{color:#39d99b}
+.status.recebido{color:#A87912;background:#FFF6DB}
+.status.confirmado{color:#078B78;background:#E4F8F1}
+.status.preparando{color:#087ECA;background:#E4F3FC}
+.status.saiu_para_entrega{color:#8254B5;background:#F2EAFB}
+.status.entregue{color:#078B78;background:#E4F8F1}
 .status-control{
- background:#0a1c27;padding:13px;
- border-radius:9px;margin:12px 0
+ background:#F4FAFD;border:1px solid var(--line);
+ padding:13px;border-radius:9px;margin:12px 0
 }
 .status-control label{display:block;margin-bottom:5px}
 .status-control select{max-width:100%;margin-bottom:5px}
-.status-message{font-size:12px;color:#a9c5d3;margin-top:5px}
-.empty{padding:20px;text-align:center;color:#a9c5d3}
-.header-link{color:#fff;text-decoration:none}
-.brand-icon{
- width:42px;height:42px;border-radius:12px;
- background:#087ECA;display:grid;place-items:center;
- font-size:23px
+.status-message{font-size:12px;color:var(--muted);margin-top:5px}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+.header-link{
+ color:var(--blue);text-decoration:none;font-weight:bold
 }
+.brand-icon{
+ width:48px;height:48px;border-radius:50%;
+ background:#E8F7FC;border:1px solid #B9DFEF;
+ display:grid;place-items:center;font-size:27px
+}
+.order-separator{
+ border:0;border-top:1px solid var(--line);
+ margin:14px 0
+}
+.product-detail{font-size:12px;line-height:1.6;color:var(--muted)}
+.refresh-note{font-size:11px;color:var(--muted);margin-top:8px}
+
 @media(max-width:600px){
- body{padding:12px}
+ body{padding:10px}
+ main{margin:10px auto}
  .grid{grid-template-columns:1fr}
- .product{align-items:flex-start}
+ .product{align-items:flex-start;flex-wrap:wrap}
  .product img{width:68px;height:68px}
  .product .actions{flex-direction:column}
+ .product .actions button{width:100%}
  .order{padding:13px}
  .location-box .actions{flex-direction:column}
  .location-box button{width:100%}
+ .panel,.formbox,.login{padding:14px}
+ h1{font-size:21px}
 }
 </style>
 </head>
@@ -190,11 +220,12 @@ button:disabled{opacity:.5;cursor:wait}
    <div class="top">
     <div>
      <h2>📦 Pedidos recebidos</h2>
-     <p class="muted">Consulte os pedidos, endereços e localização dos clientes.</p>
+     <p class="muted">Consulte clientes, endereços e localização GPS.</p>
     </div>
     <button class="green" onclick="loadOrders()">↻ Atualizar</button>
    </div>
    <div id="ordersList"><p class="muted">Carregando pedidos...</p></div>
+   <p class="refresh-note">Atualize para consultar os pedidos mais recentes.</p>
   </div>
  </section>
 
@@ -219,8 +250,6 @@ button:disabled{opacity:.5;cursor:wait}
      <label>Categoria *</label>
      <select id="categoria">
       <option value="ostras">🦪 Ostras e frutos do mar</option>
-      <option value="porcoes">🍟 Porções</option>
-      <option value="bebidas">🥤 Bebidas</option>
      </select>
     </div>
    </div>
@@ -259,6 +288,7 @@ button:disabled{opacity:.5;cursor:wait}
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const SUPABASE_URL="https://iiendyeudsyuhbfvmcqy.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_HmQSeNajx0TkphRH1GaFYA_B_qropLH";
@@ -274,9 +304,11 @@ const ORDER_STATUSES=[
  {value:"recebido",label:"🟡 Pedido recebido"},
  {value:"confirmado",label:"🔵 Pedido confirmado"},
  {value:"preparando",label:"👨‍🍳 Em preparação"},
- {value:"saiu_entrega",label:"🛵 Saiu para entrega"},
- {value:"concluido",label:"🟢 Pedido entregue"}
+ {value:"saiu_para_entrega",label:"🛵 Saiu para entrega"},
+ {value:"entregue",label:"🟢 Pedido entregue"}
 ];
+
+/* MENSAGENS */
 
 function msg(id,text){
  const el=document.getElementById(id);
@@ -290,7 +322,8 @@ function hideMsg(id){
 
 function money(value){
  return Number(value||0).toLocaleString("pt-BR",{
-  style:"currency",currency:"BRL"
+  style:"currency",
+  currency:"BRL"
  });
 }
 
@@ -298,17 +331,42 @@ function safeText(value){
  return String(value??"");
 }
 
+/* COMPATIBILIDADE COM STATUS ANTIGOS */
+
+function normalizeStatus(status){
+ const value=String(status||"recebido").toLowerCase();
+
+ const aliases={
+  saiu_entrega:"saiu_para_entrega",
+  concluido:"entregue"
+ };
+
+ return aliases[value]||value;
+}
+
+function statusInfo(status){
+ const value=normalizeStatus(status);
+
+ return ORDER_STATUSES.find(item=>item.value===value)
+  ||ORDER_STATUSES[0];
+}
+
+/* NAVEGAÇÃO */
+
 function showSection(section){
  const orders=section==="orders";
 
  document.getElementById("ordersSection").classList.toggle("hidden",!orders);
  document.getElementById("productsSection").classList.toggle("hidden",orders);
+
  document.getElementById("tabOrders").classList.toggle("active",orders);
  document.getElementById("tabProducts").classList.toggle("active",!orders);
 
  if(orders)loadOrders();
  else loadList();
 }
+
+/* LOGIN */
 
 async function checkSession(){
  const {data,error}=await db.auth.getSession();
@@ -332,29 +390,35 @@ async function login(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
 
- if(!email||!password)
+ if(!email||!password){
   return msg("loginMsg","Informe e-mail e senha.");
+ }
 
  const btn=document.getElementById("loginBtn");
  btn.disabled=true;
  btn.textContent="Entrando...";
 
- const {data,error}=await db.auth.signInWithPassword({
-  email,password
- });
+ try{
+  const {data,error}=await db.auth.signInWithPassword({
+   email,password
+  });
 
- btn.disabled=false;
- btn.textContent="Entrar no painel";
+  if(error)throw error;
 
- if(error)
-  return msg("loginMsg","Não foi possível entrar: "+error.message);
+  currentUser=data.user;
+  showApp();
 
- currentUser=data.user;
- showApp();
+ }catch(error){
+  msg("loginMsg","Não foi possível entrar: "+error.message);
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Entrar no painel";
+ }
 }
 
 async function logout(){
  await db.auth.signOut();
+
  currentUser=null;
 
  document.getElementById("app").classList.add("hidden");
@@ -370,6 +434,28 @@ function showApp(){
  loadOrders();
 }
 
+/* LOCALIZAÇÃO GPS */
+
+function getOrderLocation(order){
+ if(order.localizacao_url){
+  return order.localizacao_url;
+ }
+
+ const latitude=Number(order.localizacao_latitude);
+ const longitude=Number(order.localizacao_longitude);
+
+ if(
+  Number.isFinite(latitude)&&
+  Number.isFinite(longitude)&&
+  (order.localizacao_latitude!==null&&order.localizacao_longitude!==null)
+ ){
+  return "https://www.google.com/maps?q="+latitude+","+longitude;
+ }
+
+ // Compatibilidade com pedidos antigos
+ return extractLocationUrl(order.observacoes);
+}
+
 function extractLocationUrl(text){
  const urls=String(text||"").match(/https?:\/\/[^\s]+/g)||[];
 
@@ -380,6 +466,7 @@ function extractLocationUrl(text){
    return url;
   }
  }
+
  return null;
 }
 
@@ -394,6 +481,7 @@ async function copyLocation(url,button){
    field.value=url;
    field.style.position="fixed";
    field.style.opacity="0";
+
    document.body.appendChild(field);
    field.select();
 
@@ -404,12 +492,17 @@ async function copyLocation(url,button){
   }
 
   button.textContent="✓ Link copiado!";
-  setTimeout(()=>button.textContent=original,2200);
+
+  setTimeout(()=>{
+   button.textContent=original;
+  },2200);
 
  }catch(error){
   alert("Copie o link da localização:\n\n"+url);
  }
 }
+
+/* ATUALIZAR STATUS DO PEDIDO */
 
 async function updateOrderStatus(orderId,newStatus,select,messageBox){
  const allowed=ORDER_STATUSES.some(item=>item.value===newStatus);
@@ -420,6 +513,7 @@ async function updateOrderStatus(orderId,newStatus,select,messageBox){
  }
 
  const oldValue=select.value;
+
  select.disabled=true;
  messageBox.textContent="Salvando atualização...";
 
@@ -442,13 +536,17 @@ async function updateOrderStatus(orderId,newStatus,select,messageBox){
  const badge=document.getElementById("status-badge-"+String(orderId));
 
  if(badge){
-  badge.className="status "+newStatus;
-  badge.textContent=ORDER_STATUSES.find(item=>item.value===newStatus).label;
+  const info=statusInfo(newStatus);
+  badge.className="status "+info.value;
+  badge.textContent=info.label;
  }
 }
 
+/* CARREGAR PEDIDOS */
+
 async function loadOrders(){
  const root=document.getElementById("ordersList");
+
  root.innerHTML='<p class="muted">Carregando pedidos...</p>';
 
  const {data,error}=await db
@@ -472,6 +570,8 @@ async function loadOrders(){
   const card=document.createElement("article");
   card.className="order";
 
+  /* CABEÇALHO */
+
   const head=document.createElement("div");
   head.className="order-head";
 
@@ -479,19 +579,19 @@ async function loadOrders(){
   title.className="order-title";
   title.textContent="Pedido de "+safeText(order.cliente_nome||"Cliente");
 
-  let currentStatus=safeText(order.status||"recebido").toLowerCase();
+  const currentStatus=normalizeStatus(order.status);
 
-  if(!ORDER_STATUSES.some(item=>item.value===currentStatus)){
-   currentStatus="recebido";
-  }
+  const infoStatus=statusInfo(currentStatus);
 
   const status=document.createElement("span");
   status.id="status-badge-"+String(order.id);
-  status.className="status "+currentStatus;
-  status.textContent=ORDER_STATUSES.find(item=>item.value===currentStatus).label;
+  status.className="status "+infoStatus.value;
+  status.textContent=infoStatus.label;
 
   head.append(title,status);
   card.append(head);
+
+  /* INFORMAÇÕES DO CLIENTE */
 
   const info=document.createElement("div");
   info.className="order-info";
@@ -500,7 +600,10 @@ async function loadOrders(){
 
   if(order.created_at){
    const date=new Date(order.created_at);
-   if(!isNaN(date.getTime()))dateText=date.toLocaleString("pt-BR");
+
+   if(!isNaN(date.getTime())){
+    dateText=date.toLocaleString("pt-BR");
+   }
   }
 
   const addLine=(label,value)=>{
@@ -510,18 +613,89 @@ async function loadOrders(){
    const strong=document.createElement("strong");
 
    strong.textContent=label+": ";
-   line.append(strong,document.createTextNode(safeText(value)));
+
+   line.append(
+    strong,
+    document.createTextNode(safeText(value))
+   );
+
    info.append(line);
   };
 
+  addLine("Número do pedido",order.id);
   addLine("Data",dateText);
-  addLine("Tipo",order.tipo_entrega==="delivery"?"Delivery":"Retirada");
+  addLine("Cliente",order.cliente_nome);
+  addLine(
+   "Recebimento",
+   order.tipo_entrega==="delivery"?"Delivery":"Retirada"
+  );
   addLine("Endereço",order.endereco);
   addLine("Referência",order.referencia);
   addLine("Código de acompanhamento",order.codigo_acompanhamento);
   addLine("Total",money(order.total));
 
   card.append(info);
+
+  /* LOCALIZAÇÃO GPS */
+
+  const locationUrl=getOrderLocation(order);
+
+  if(locationUrl){
+   const locationBox=document.createElement("div");
+   locationBox.className="location-box";
+
+   const locationTitle=document.createElement("div");
+   locationTitle.className="location-title";
+   locationTitle.textContent="📍 Localização GPS do cliente";
+
+   locationBox.append(locationTitle);
+
+   if(
+    order.localizacao_latitude!==null&&
+    order.localizacao_longitude!==null
+   ){
+    const coordinates=document.createElement("p");
+    coordinates.className="muted";
+
+    coordinates.textContent=
+     "Latitude: "+order.localizacao_latitude+
+     " | Longitude: "+order.localizacao_longitude;
+
+    locationBox.append(coordinates);
+   }
+
+   const locationActions=document.createElement("div");
+   locationActions.className="actions";
+
+   const openButton=document.createElement("button");
+   openButton.className="green";
+   openButton.textContent="📍 Abrir localização no Google Maps";
+
+   openButton.onclick=()=>{
+    window.open(locationUrl,"_blank","noopener,noreferrer");
+   };
+
+   const copyButton=document.createElement("button");
+   copyButton.className="copy-location";
+   copyButton.textContent="📋 Copiar link da localização";
+
+   copyButton.onclick=()=>{
+    copyLocation(locationUrl,copyButton);
+   };
+
+   locationActions.append(openButton,copyButton);
+   locationBox.append(locationActions);
+   card.append(locationBox);
+
+  }else if(order.tipo_entrega==="delivery"){
+   const noLocation=document.createElement("p");
+   noLocation.className="muted";
+   noLocation.style.marginTop="10px";
+   noLocation.textContent="📍 Cliente não compartilhou localização GPS.";
+   card.append(noLocation);
+  }
+
+  /* CONTROLE DE STATUS */
 
   const statusControl=document.createElement("div");
   statusControl.className="status-control";
@@ -534,9 +708,14 @@ async function loadOrders(){
 
   ORDER_STATUSES.forEach(item=>{
    const option=document.createElement("option");
+
    option.value=item.value;
    option.textContent=item.label;
-   if(item.value===currentStatus)option.selected=true;
+
+   if(item.value===currentStatus){
+    option.selected=true;
+   }
+
    statusSelect.append(option);
   });
 
@@ -545,67 +724,58 @@ async function loadOrders(){
   statusMessage.textContent="Escolha o andamento para atualizar o pedido.";
 
   statusSelect.addEventListener("change",()=>{
-   updateOrderStatus(order.id,statusSelect.value,statusSelect,statusMessage);
+   updateOrderStatus(
+    order.id,
+    statusSelect.value,
+    statusSelect,
+    statusMessage
+   );
   });
 
-  statusControl.append(statusLabel,statusSelect,statusMessage);
+  statusControl.append(
+   statusLabel,
+   statusSelect,
+   statusMessage
+  );
+
   card.append(statusControl);
+
+  /* ITENS DO PEDIDO */
 
   const items=document.createElement("div");
   items.className="order-items";
-  items.textContent="Itens do pedido:\n"+formatItems(order.itens);
+
+  items.textContent=
+   "🛒 Itens do pedido:\n"+formatItems(order.itens);
+
   card.append(items);
 
-  const locationUrl=extractLocationUrl(order.observacoes);
-
-  if(locationUrl){
-   const locationBox=document.createElement("div");
-   locationBox.className="location-box";
-
-   const locationTitle=document.createElement("div");
-   locationTitle.className="location-title";
-   locationTitle.textContent="📍 Localização GPS do cliente";
-   locationBox.append(locationTitle);
-
-   const locationActions=document.createElement("div");
-   locationActions.className="actions";
-
-   const openButton=document.createElement("button");
-   openButton.className="green";
-   openButton.textContent="📍 Abrir localização no Google Maps";
-   openButton.onclick=()=>{
-    window.open(locationUrl,"_blank","noopener,noreferrer");
-   };
-
-   const copyButton=document.createElement("button");
-   copyButton.className="copy-location";
-   copyButton.textContent="📋 Copiar link da localização";
-   copyButton.onclick=()=>copyLocation(locationUrl,copyButton);
-
-   locationActions.append(openButton,copyButton);
-   locationBox.append(locationActions);
-   card.append(locationBox);
-  }
+  /* OBSERVAÇÕES */
 
   if(order.observacoes){
    const notes=document.createElement("div");
    notes.className="order-notes";
 
    const label=document.createElement("strong");
-   label.textContent="Observações e localização:";
+   label.textContent="📝 Observações do cliente:";
+
    notes.append(label,document.createElement("br"));
 
    const text=String(order.observacoes);
    const urlRegex=/(https?:\/\/[^\s]+)/g;
 
-   let last=0,match;
+   let last=0;
+   let match;
 
    while((match=urlRegex.exec(text))!==null){
-    notes.append(document.createTextNode(text.slice(last,match.index)));
+    notes.append(
+     document.createTextNode(text.slice(last,match.index))
+    );
 
     const link=document.createElement("a");
+
     link.href=match[0].replace(/[),.;]+$/,"");
-    link.textContent="📍 Abrir localização no mapa";
+    link.textContent="Abrir localização no mapa";
     link.target="_blank";
     link.rel="noopener noreferrer";
     link.className="map-link";
@@ -622,11 +792,17 @@ async function loadOrders(){
  });
 }
 
+/* FORMATAR ITENS */
+
 function formatItems(items){
  if(!items)return "Informações dos itens não disponíveis.";
 
  if(typeof items==="string"){
-  try{items=JSON.parse(items)}catch{return items}
+  try{
+   items=JSON.parse(items);
+  }catch{
+   return items;
+  }
  }
 
  if(Array.isArray(items)){
@@ -635,18 +811,34 @@ function formatItems(items){
 
    const name=item.nome||item.name||item.produto||"Produto";
    const qty=item.quantidade||item.quantity||item.qtd||1;
+
+   const subtotal=item.subtotal;
    const price=item.preco??item.price;
 
-   return "• "+qty+"x "+name+
-    (price!==undefined?" — "+money(price):"");
+   let line="• "+qty+"x "+name;
+
+   if(subtotal!==undefined){
+    line+=" — "+money(subtotal);
+   }else if(price!==undefined){
+    line+=" — "+money(price*qty);
+   }
+
+   return line;
   }).join("\n");
  }
 
  return JSON.stringify(items,null,2);
 }
 
+/* FORMULÁRIO DE PRODUTOS */
+
 function resetForm(){
- ["productId","nome","descricao","preco"].forEach(id=>{
+ [
+  "productId",
+  "nome",
+  "descricao",
+  "preco"
+ ].forEach(id=>{
   document.getElementById(id).value="";
  });
 
@@ -654,10 +846,13 @@ function resetForm(){
  document.getElementById("categoria").value="ostras";
  document.getElementById("destaque").checked=false;
  document.getElementById("disponivel").checked=true;
+
  document.getElementById("formTitle").textContent="Adicionar produto";
 
  hideMsg("formMsg");
 }
+
+/* SALVAR PRODUTO */
 
 async function saveProduct(){
  hideMsg("formMsg");
@@ -666,7 +861,10 @@ async function saveProduct(){
  const nome=document.getElementById("nome").value.trim();
  const descricao=document.getElementById("descricao").value.trim();
  const preco=Number(document.getElementById("preco").value);
- const categoria=document.getElementById("categoria").value;
+
+ // O novo cardápio trabalha somente com esta categoria
+ const categoria="ostras";
+
  const destaque=document.getElementById("destaque").checked;
  const disponivel=document.getElementById("disponivel").checked;
  const file=document.getElementById("foto").files[0];
@@ -675,7 +873,12 @@ async function saveProduct(){
   return msg("formMsg","Preencha o nome e um preço válido.");
  }
 
+ if(!id&&!file){
+  // A foto é opcional para novos produtos também.
+ }
+
  const btn=document.getElementById("saveBtn");
+
  btn.disabled=true;
  btn.textContent="Salvando...";
 
@@ -685,6 +888,10 @@ async function saveProduct(){
   if(file){
    if(file.size>5*1024*1024){
     throw new Error("A foto deve ter no máximo 5 MB.");
+   }
+
+   if(!file.type.startsWith("image/")){
+    throw new Error("Escolha um arquivo de imagem válido.");
    }
 
    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
@@ -697,7 +904,9 @@ async function saveProduct(){
      contentType:file.type
     });
 
-   if(uploadError)throw new Error("Erro ao enviar foto: "+uploadError.message);
+   if(uploadError){
+    throw new Error("Erro ao enviar foto: "+uploadError.message);
+   }
 
    const {data:urlData}=db.storage
     .from("produtos")
@@ -707,41 +916,66 @@ async function saveProduct(){
   }
 
   const payload={
-   nome,descricao,preco,categoria,destaque,disponivel
+   nome,
+   descricao,
+   preco,
+   categoria,
+   destaque,
+   disponivel
   };
 
-  if(imagem_url)payload.imagem_url=imagem_url;
+  if(imagem_url){
+   payload.imagem_url=imagem_url;
+  }
 
   let result;
 
   if(id){
-   result=await db.from("produtos").update(payload).eq("id",id);
+   result=await db
+    .from("produtos")
+    .update(payload)
+    .eq("id",id);
+
   }else{
    if(!imagem_url){
-    payload.imagem_url="https://placehold.co/500x300/087ECA/fff?text=O+Rei+das+Ostras";
+    payload.imagem_url=
+     "https://placehold.co/500x300/087ECA/fff?text=O+Rei+das+Ostras";
    }
 
-   result=await db.from("produtos").insert(payload);
+   result=await db
+    .from("produtos")
+    .insert(payload);
   }
 
-  if(result.error)throw new Error(result.error.message);
+  if(result.error){
+   throw new Error(result.error.message);
+  }
 
-  msg("formMsg",id?"Produto atualizado com sucesso!":"Produto adicionado ao cardápio!");
+  msg(
+   "formMsg",
+   id
+    ?"Produto atualizado com sucesso!"
+    :"Produto adicionado ao cardápio!"
+  );
 
   resetForm();
   await loadList();
 
  }catch(error){
   msg("formMsg","Não foi possível salvar: "+error.message);
+
  }finally{
   btn.disabled=false;
   btn.textContent="Salvar produto";
  }
 }
 
+/* LISTA DE PRODUTOS */
+
 async function loadList(){
  const root=document.getElementById("productsList");
- root.innerHTML='<p class="muted">Carregando...</p>';
+
+ root.innerHTML='<p class="muted">Carregando produtos...</p>';
 
  const {data,error}=await db
   .from("produtos")
@@ -765,8 +999,15 @@ async function loadList(){
   row.className="product";
 
   const img=document.createElement("img");
-  img.src=p.imagem_url||"https://placehold.co/100x100/087ECA/fff?text=Foto";
+
+  img.src=p.imagem_url||
+   "https://placehold.co/100x100/087ECA/fff?text=Foto";
+
   img.alt=p.nome||"Produto";
+
+  img.onerror=()=>{
+   img.src="https://placehold.co/100x100/087ECA/fff?text=Foto";
+  };
 
   const info=document.createElement("div");
   info.className="product-info";
@@ -774,11 +1015,14 @@ async function loadList(){
   const name=document.createElement("strong");
   name.textContent=p.nome;
 
-  const detail=document.createElement("span");
-  detail.className="muted";
-  detail.textContent=money(p.preco)+" • "+p.categoria+
+  const detail=document.createElement("div");
+  detail.className="product-detail";
+
+  detail.textContent=
+   money(p.preco)+
+   " • Ostras e frutos do mar"+
    " • "+(p.disponivel?"Disponível":"Indisponível")+
-   (p.destaque?" • Destaque":"");
+   (p.destaque?" • ⭐ Destaque":"");
 
   info.append(name,detail);
 
@@ -801,40 +1045,55 @@ async function loadList(){
  });
 }
 
+/* EDITAR PRODUTO */
+
 function editProduct(p){
  document.getElementById("productId").value=p.id;
- document.getElementById("nome").value=p.nome;
+ document.getElementById("nome").value=p.nome||"";
  document.getElementById("descricao").value=p.descricao||"";
  document.getElementById("preco").value=p.preco;
 
- const category=document.getElementById("categoria");
- const validCategories=["ostras","porcoes","bebidas"];
-
- category.value=validCategories.includes(p.categoria)
-  ?p.categoria:"ostras";
-
+ document.getElementById("categoria").value="ostras";
  document.getElementById("destaque").checked=!!p.destaque;
  document.getElementById("disponivel").checked=!!p.disponivel;
- document.getElementById("formTitle").textContent="Editar produto: "+p.nome;
+
+ document.getElementById("formTitle").textContent=
+  "Editar produto: "+p.nome;
+
  document.getElementById("foto").value="";
 
  hideMsg("formMsg");
+
  showSection("products");
- window.scrollTo({top:0,behavior:"smooth"});
+
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
 }
 
-async function deleteProduct(id,name){
- if(!confirm('Tem certeza que deseja excluir "'+name+'"?'))return;
+/* EXCLUIR PRODUTO */
 
- const {error}=await db.from("produtos").delete().eq("id",id);
+async function deleteProduct(id,name){
+ if(!confirm('Tem certeza que deseja excluir "'+name+'"?')){
+  return;
+ }
+
+ const {error}=await db
+  .from("produtos")
+  .delete()
+  .eq("id",id);
 
  if(error){
   alert("Erro ao excluir: "+error.message);
   return;
  }
 
- loadList();
+ alert("Produto excluído com sucesso!");
+ await loadList();
 }
+
+/* INICIALIZAÇÃO */
 
 checkSession();
 </script>
