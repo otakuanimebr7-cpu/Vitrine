@@ -16,732 +16,192 @@
  --card:#FFFFFF;
  --line:#D8E8F0;
 }
-
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
- background:var(--bg);
- color:#123047;
- font-family:Arial,Helvetica,sans-serif;
- padding-bottom:100px
-}
-
+body{background:var(--bg);color:#123047;font-family:Arial,Helvetica,sans-serif;padding-bottom:100px}
 button,input,textarea{font:inherit}
-button{cursor:pointer;border:0}
+button{cursor:pointer;border:0;transition:background .2s,border-color .2s}
 
 header{
- background:#FFFFFF;
- border-bottom:1px solid #D8E8F0;
- box-shadow:0 3px 15px #0A477510;
- padding:12px 4%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
- position:sticky;
- top:0;
- z-index:20
+ background:#fff;border-bottom:1px solid var(--line);
+ box-shadow:0 3px 15px #0A477510;padding:12px 4%;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;position:sticky;top:0;z-index:20
 }
-
 .brand{display:flex;align-items:center;gap:10px}
-
 .brand-icon{
- width:55px;
- height:55px;
- border-radius:50%;
- display:grid;
- place-items:center;
- background:#E8F7FC;
- border:1px solid #B9DFEF;
- font-size:34px
+ width:55px;height:55px;border-radius:50%;display:grid;
+ place-items:center;background:#E8F7FC;border:1px solid #B9DFEF;font-size:34px
 }
-
-.brand-name{
- font-size:25px;
- font-weight:900;
- font-style:italic;
- color:#103B59
-}
-
+.brand-name{font-size:25px;font-weight:900;font-style:italic;color:#103B59}
 .brand-name span{color:#087ECA}
-
 .status{
- display:inline-flex;
- align-items:center;
- gap:7px;
- padding:7px 10px;
- border-radius:30px;
- font-size:10px;
- font-weight:900;
- color:#078B78;
- background:#E4F8F1
+ display:inline-flex;align-items:center;gap:7px;padding:7px 10px;
+ border-radius:30px;font-size:10px;font-weight:900;color:#078B78;background:#E4F8F1
 }
-
-.status-dot{
- width:8px;
- height:8px;
- border-radius:50%;
- background:currentColor
-}
-
+.status-dot{width:8px;height:8px;border-radius:50%;background:currentColor}
 nav{
- display:flex;
- align-items:center;
- gap:5px;
- background:#F0F8FC;
- border:1px solid #D8E8F0;
- border-radius:40px;
- padding:6px
+ display:flex;align-items:center;gap:5px;background:#F0F8FC;
+ border:1px solid var(--line);border-radius:40px;padding:6px
 }
-
-nav a{
- color:#17415B;
- text-decoration:none;
- padding:10px;
- font-size:11px;
- border-radius:30px
-}
-
+nav a{color:#17415B;text-decoration:none;padding:10px;font-size:11px;border-radius:30px}
 nav a:hover{background:#DCEFF8}
-
 .header-buttons{display:flex;gap:8px;flex-wrap:wrap}
-
-.order-top,.track-top{
- padding:12px 15px;
- border-radius:30px;
- font-weight:bold;
- white-space:nowrap
-}
-
+.order-top,.track-top{padding:12px 15px;border-radius:30px;font-weight:bold;white-space:nowrap}
 .order-top{background:#087ECA;color:white}
-
-.track-top{
- background:#E5F5FC;
- color:#087ECA;
- border:1px solid #B9DFEF
-}
+.track-top{background:#E5F5FC;color:#087ECA;border:1px solid #B9DFEF}
 
 .hero{
- min-height:300px;
- display:flex;
- align-items:center;
- padding:35px 6%;
- background:
- linear-gradient(90deg,#FFFFFF 0%,#FFFFFFE8 34%,#FFFFFF22 100%),
- url('ostras.webp') center/cover;
+ min-height:300px;display:flex;align-items:center;padding:35px 6%;
+ background:linear-gradient(90deg,#FFFFFF 0%,#FFFFFFE8 34%,#FFFFFF22 100%),url('ostras.webp') center/cover;
  border-bottom:3px solid #087ECA
 }
-
 .hero-content{max-width:500px}
-
-.hero h1{
- font-size:clamp(42px,6vw,76px);
- font-weight:1000;
- font-style:italic;
- line-height:.95;
- color:#103B59
-}
-
-.hero h1 span{
- display:block;
- color:#087ECA
-}
-
-.hero p{
- font-size:22px;
- font-weight:bold;
- margin-top:16px;
- color:#17415B
-}
-
+.hero h1{font-size:clamp(42px,6vw,76px);font-weight:1000;font-style:italic;line-height:.95;color:#103B59}
+.hero h1 span{display:block;color:#087ECA}
+.hero p{font-size:22px;font-weight:bold;margin-top:16px;color:#17415B}
 .hero p strong{color:#00A9D6}
+.hero small{display:block;margin-top:20px;font-size:15px;color:#345D73}
+.hero button{margin-top:20px;padding:13px 23px;background:#087ECA;color:white;border-radius:8px;font-weight:900}
 
-.hero small{
- display:block;
- margin-top:20px;
- font-size:15px;
- color:#345D73
-}
-
-.hero button{
- margin-top:20px;
- padding:13px 23px;
- background:#087ECA;
- color:white;
- border-radius:8px;
- font-weight:900
-}
-
-.wrap{
- max-width:1450px;
- margin:auto;
- padding:20px 3%
-}
-
-.categories{
- display:flex;
- gap:10px;
- overflow-x:auto;
- padding:3px 2px 18px
-}
-
+.wrap{max-width:1450px;margin:auto;padding:20px 3%}
+.categories{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 18px}
 .cat{
- flex:0 0 auto;
- background:#FFFFFF;
- color:#17415B;
- border:1px solid #D4E7F0;
- border-radius:30px;
- padding:14px 21px;
- font-weight:bold;
- white-space:nowrap
+ flex:0 0 auto;background:#fff;color:#17415B;border:1px solid #D4E7F0;
+ border-radius:30px;padding:14px 21px;font-weight:bold;white-space:nowrap
 }
-
-.cat.active,.cat:hover{
- background:#087ECA;
- border-color:#087ECA;
- color:white
-}
-
+.cat.active,.cat:hover{background:#087ECA;border-color:#087ECA;color:white}
 .search{
- width:100%;
- padding:14px;
- background:#FFFFFF;
- color:#123047;
- border:1px solid #C9DFEA;
- border-radius:10px;
- outline:none;
- margin-bottom:22px
+ width:100%;padding:14px;background:#fff;color:#123047;
+ border:1px solid #C9DFEA;border-radius:10px;outline:none;margin-bottom:22px
 }
-
 .search::placeholder{color:#829AAA}
-
 .section{margin-bottom:27px}
-
 .section-title{
- font-size:19px;
- font-weight:900;
- border-left:4px solid #087ECA;
- padding-left:11px;
- margin-bottom:14px;
- color:#123B57
+ font-size:19px;font-weight:900;border-left:4px solid #087ECA;
+ padding-left:11px;margin-bottom:14px;color:#123B57
 }
-
-.section-row{
- display:flex;
- gap:13px;
- overflow-x:auto;
- padding:5px 2px 15px;
- scroll-snap-type:x mandatory
-}
-
+.section-row{display:flex;gap:13px;overflow-x:auto;padding:5px 2px 15px;scroll-snap-type:x mandatory}
 .product{
- position:relative;
- flex:0 0 210px;
- background:#FFFFFF;
- border:1px solid #D9E8EF;
- border-radius:13px;
- overflow:hidden;
- scroll-snap-align:start;
- box-shadow:0 4px 15px #164B6410
+ position:relative;flex:0 0 210px;background:#fff;border:1px solid #D9E8EF;
+ border-radius:13px;overflow:hidden;scroll-snap-align:start;box-shadow:0 4px 15px #164B6410
 }
-
-.product img{
- display:block;
- width:100%;
- height:145px;
- object-fit:cover;
- background:#EAF5FA
-}
-
+.product img{display:block;width:100%;height:145px;object-fit:cover;background:#EAF5FA}
 .product-badge{
- position:absolute;
- top:9px;
- left:9px;
- background:#00A9D6;
- color:white;
- padding:7px 9px;
- border-radius:6px;
- font-size:10px;
- font-weight:1000
+ position:absolute;top:9px;left:9px;background:#00A9D6;color:white;
+ padding:7px 9px;border-radius:6px;font-size:10px;font-weight:1000
 }
-
 .product-info{padding:11px}
-
-.product h3{
- font-size:15px;
- margin-bottom:6px;
- color:#123B57
-}
-
-.product p{
- color:#637D8D;
- font-size:12px;
- line-height:1.45;
- min-height:34px
-}
-
-.product-bottom{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:5px;
- margin-top:12px
-}
-
-.price{
- color:#087ECA;
- font-size:17px;
- font-weight:900
-}
-
-.add{
- background:#087ECA;
- color:white;
- padding:9px 12px;
- border-radius:20px;
- font-size:12px;
- font-weight:bold
-}
-
+.product h3{font-size:15px;margin-bottom:6px;color:#123B57}
+.product p{color:#637D8D;font-size:12px;line-height:1.45;min-height:34px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:12px}
+.price{color:#087ECA;font-size:17px;font-weight:900}
+.add{background:#087ECA;color:white;padding:9px 12px;border-radius:20px;font-size:12px;font-weight:bold}
 .add:hover,.order-top:hover{background:#05649F}
-
 .no-result{padding:25px;color:#647F8E}
 
-.layout{
- display:grid;
- grid-template-columns:minmax(0,1fr) 275px;
- gap:20px
-}
-
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:20px}
 .sidebar{
- background:#FFFFFF;
- border:1px solid #D8E8F0;
- border-radius:14px;
- height:max-content;
- position:sticky;
- top:110px;
- overflow:hidden;
- box-shadow:0 4px 18px #164B6410
+ background:#fff;border:1px solid var(--line);border-radius:14px;
+ height:max-content;position:sticky;top:110px;overflow:hidden;box-shadow:0 4px 18px #164B6410
 }
-
-.sidebar-head{
- display:flex;
- justify-content:space-between;
- padding:17px;
- border-bottom:1px solid #D8E8F0;
- font-size:18px;
- font-weight:bold;
- color:#123B57
-}
-
-.count{
- background:#087ECA;
- width:29px;
- height:29px;
- display:grid;
- place-items:center;
- border-radius:50%;
- color:white
-}
-
+.sidebar-head{display:flex;justify-content:space-between;padding:17px;border-bottom:1px solid var(--line);font-size:18px;font-weight:bold;color:#123B57}
+.count{background:#087ECA;width:29px;height:29px;display:grid;place-items:center;border-radius:50%;color:white}
 .sidebar-content{padding:15px}
-
-.empty-cart{
- text-align:center;
- padding:28px 5px;
- color:#547080
-}
-
+.empty-cart{text-align:center;padding:28px 5px;color:#547080}
 .empty-cart .icon{font-size:50px;margin-bottom:12px}
-
-.empty-cart p{
- font-size:13px;
- line-height:1.6;
- margin-top:8px
-}
-
-.cart-line{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
- padding:12px 0;
- border-bottom:1px solid #E0ECF2;
- font-size:12px
-}
-
+.empty-cart p{font-size:13px;line-height:1.6;margin-top:8px}
+.cart-line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #E0ECF2;font-size:12px}
 .cart-line strong{display:block;margin-bottom:5px}
-
 .qty{display:flex;align-items:center;gap:8px}
-
-.qty button{
- background:#E5F3F9;
- color:#087ECA;
- border-radius:5px;
- padding:6px 10px
-}
-
-.total{
- display:flex;
- justify-content:space-between;
- border-top:1px solid #D8E8F0;
- padding:17px 0;
- font-weight:bold;
- color:#123B57
-}
-
+.qty button{background:#E5F3F9;color:#087ECA;border-radius:5px;padding:6px 10px}
+.total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:17px 0;font-weight:bold;color:#123B57}
 .total strong{color:#079B83;font-size:19px}
 
 .benefits{
- display:flex;
- justify-content:space-around;
- flex-wrap:wrap;
- gap:15px;
- background:#E8F6FC;
- padding:20px 3%;
- border-block:1px solid #D0E7F1
+ display:flex;justify-content:space-around;flex-wrap:wrap;gap:15px;
+ background:#E8F6FC;padding:20px 3%;border-block:1px solid #D0E7F1
 }
-
 .benefits span{font-size:13px;font-weight:bold;color:#17415B}
-
-.benefits b{
- color:#087ECA;
- font-size:21px;
- margin-right:7px
-}
-
+.benefits b{color:#087ECA;font-size:21px;margin-right:7px}
 footer{
- background:#E8F5FA;
- color:#123B57;
- padding:30px 4%;
- display:grid;
- grid-template-columns:1fr 1fr 1fr;
- gap:25px;
- border-top:1px solid #CFE4EF
+ background:#E8F5FA;color:#123B57;padding:30px 4%;
+ display:grid;grid-template-columns:1fr 1fr 1fr;gap:25px;border-top:1px solid #CFE4EF
 }
-
 footer h3{margin-bottom:12px}
-
-footer p{
- font-size:13px;
- color:#526F80;
- line-height:1.7
-}
-
+footer p{font-size:13px;color:#526F80;line-height:1.7}
 footer a{color:#087ECA;text-decoration:none}
-
-.footer-credit{
- grid-column:1/-1;
- border-top:1px solid #CFE0E9;
- padding-top:17px;
- text-align:center;
- color:#627F8F;
- font-size:11px
-}
-
+.footer-credit{grid-column:1/-1;border-top:1px solid #CFE0E9;padding-top:17px;text-align:center;color:#627F8F;font-size:11px}
 .footer-credit a{color:#087ECA;font-weight:bold}
 
 .overlay{
- display:none;
- position:fixed;
- inset:0;
- background:#0009;
- z-index:50;
- align-items:center;
- justify-content:center;
- padding:15px
+ display:none;position:fixed;inset:0;background:#0009;z-index:50;
+ align-items:center;justify-content:center;padding:15px
 }
-
 .overlay.show{display:flex}
-
 .modal{
- width:100%;
- max-width:490px;
- max-height:90vh;
- overflow:auto;
- background:#FFFFFF;
- border:1px solid #CDE2EC;
- border-radius:16px;
- padding:22px;
- color:#123B57;
+ width:100%;max-width:490px;max-height:90vh;overflow:auto;background:#fff;
+ border:1px solid #CDE2EC;border-radius:16px;padding:22px;color:#123B57;
  box-shadow:0 10px 40px #123B5720
 }
-
-.modal-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:18px;
- gap:10px
-}
-
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px}
 .modal-head h2{color:#123B57}
-
-.close{
- background:#E7F2F8;
- color:#087ECA;
- width:34px;
- height:34px;
- border-radius:50%;
- font-size:21px;
- flex-shrink:0
-}
-
-.modal label{
- display:block;
- font-size:13px;
- font-weight:bold;
- margin:15px 0 7px;
- color:#17415B
-}
-
+.close{background:#E7F2F8;color:#087ECA;width:34px;height:34px;border-radius:50%;font-size:21px;flex-shrink:0}
+.modal label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px;color:#17415B}
 .modal input,.modal textarea{
- width:100%;
- padding:13px;
- border-radius:8px;
- background:#F5FAFD;
- border:1px solid #CFE1EA;
- color:#123047;
- outline:none
+ width:100%;padding:13px;border-radius:8px;background:#F5FAFD;
+ border:1px solid #CFE1EA;color:#123047;outline:none
 }
-
 .modal input::placeholder,.modal textarea::placeholder{color:#829AAA}
-
 .modal textarea{height:75px;resize:vertical}
-
-.choices{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
- margin:15px 0
-}
-
-.choices button{
- padding:16px;
- background:#F0F7FB;
- color:#17415B;
- border:2px solid #D0E2EB;
- border-radius:10px;
- font-weight:bold
-}
-
-.choices button.selected{
- border-color:#087ECA;
- background:#E1F3FC;
- color:#05649F
-}
-
-.send{
- width:100%;
- background:#087ECA;
- color:white;
- padding:15px;
- border-radius:9px;
- font-weight:900;
- margin-top:12px
-}
-
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.choices button{padding:16px;background:#F0F7FB;color:#17415B;border:2px solid #D0E2EB;border-radius:10px;font-weight:bold}
+.choices button.selected{border-color:#087ECA;background:#E1F3FC;color:#05649F}
+.send{width:100%;background:#087ECA;color:white;padding:15px;border-radius:9px;font-weight:900;margin-top:12px}
 .send:hover{background:#05649F}
-
 .send:disabled{opacity:.6;cursor:wait}
-
-.location-box{
- display:block;
- margin-top:17px;
- padding:14px;
- background:#F4FAFD;
- border:1px solid #D2E5EE;
- border-radius:12px
-}
-
+.location-box{display:block;margin-top:17px;padding:14px;background:#F4FAFD;border:1px solid #D2E5EE;border-radius:12px}
 .location-box h3{font-size:14px;margin-bottom:8px;color:#123B57}
-
-.location-box p{
- font-size:12px;
- color:#617B8A;
- line-height:1.5;
- margin-bottom:12px
-}
-
+.location-box p{font-size:12px;color:#617B8A;line-height:1.5;margin-bottom:12px}
 .location-options{display:grid;gap:9px}
-
-.location-option{
- width:100%;
- padding:12px;
- text-align:left;
- background:#FFFFFF;
- color:#17415B;
- border:1px solid #D4E5ED;
- border-radius:9px;
- font-size:12px;
- line-height:1.5
-}
-
-.location-option.selected{
- border:1px solid #079B83;
- background:#E5F8F2
-}
-
-.location-option strong{
- display:block;
- font-size:13px;
- margin-bottom:3px
-}
-
-.location-message{
- font-size:12px;
- color:#087ECA;
- margin-top:10px;
- line-height:1.5
-}
-
-.location-link{
- display:none;
- color:#079B83;
- font-size:12px;
- margin-top:10px;
- word-break:break-word
-}
-
+.location-option{width:100%;padding:12px;text-align:left;background:#fff;color:#17415B;border:1px solid #D4E5ED;border-radius:9px;font-size:12px;line-height:1.5}
+.location-option.selected{border:1px solid #079B83;background:#E5F8F2}
+.location-option strong{display:block;font-size:13px;margin-bottom:3px}
+.location-message{font-size:12px;color:#087ECA;margin-top:10px;line-height:1.5}
+.location-link{display:none;color:#079B83;font-size:12px;margin-top:10px;word-break:break-word}
 .location-link a{color:#079B83}
-
-.track-result{
- margin-top:18px;
- padding:15px;
- background:#F4FAFD;
- border:1px solid #D4E5ED;
- border-radius:12px;
- display:none
-}
-
-.track-code{
- color:#087ECA;
- font-size:21px;
- font-weight:900;
- letter-spacing:2px;
- margin:8px 0
-}
-
-.track-status{
- font-size:14px;
- font-weight:bold;
- color:#079B83;
- margin:12px 0
-}
-
+.track-result{margin-top:18px;padding:15px;background:#F4FAFD;border:1px solid #D4E5ED;border-radius:12px;display:none}
+.track-code{color:#087ECA;font-size:21px;font-weight:900;letter-spacing:2px;margin:8px 0}
+.track-status{font-size:14px;font-weight:bold;color:#079B83;margin:12px 0}
 .timeline{margin-top:18px}
-
-.step{
- display:flex;
- gap:12px;
- align-items:flex-start;
- position:relative;
- padding-bottom:20px;
- color:#8CA0AD
-}
-
-.step:not(:last-child):before{
- content:"";
- position:absolute;
- left:10px;
- top:22px;
- width:2px;
- height:calc(100% - 15px);
- background:#D5E5ED
-}
-
-.step-dot{
- width:21px;
- height:21px;
- flex:0 0 21px;
- border-radius:50%;
- background:#D5E5ED;
- border:4px solid #EDF5F9;
- z-index:1
-}
-
+.step{display:flex;gap:12px;align-items:flex-start;position:relative;padding-bottom:20px;color:#8CA0AD}
+.step:not(:last-child):before{content:"";position:absolute;left:10px;top:22px;width:2px;height:calc(100% - 15px);background:#D5E5ED}
+.step-dot{width:21px;height:21px;flex:0 0 21px;border-radius:50%;background:#D5E5ED;border:4px solid #EDF5F9;z-index:1}
 .step.done{color:#17415B}
-
-.step.done .step-dot{
- background:#079B83;
- border-color:#C8F0E2
-}
-
-.step.current{
- color:#087ECA;
- font-weight:bold
-}
-
-.step.current .step-dot{
- background:#087ECA;
- border-color:#C5E8F8
-}
-
-.step small{
- display:block;
- color:#8195A2;
- font-size:11px;
- margin-top:4px
-}
-
+.step.done .step-dot{background:#079B83;border-color:#C8F0E2}
+.step.current{color:#087ECA;font-weight:bold}
+.step.current .step-dot{background:#087ECA;border-color:#C5E8F8}
+.step small{display:block;color:#8195A2;font-size:11px;margin-top:4px}
 .track-error{color:#D04444;font-size:13px;margin-top:12px}
 
 .mobile-cart{display:none}
-
-button{transition:background .2s,border-color .2s}
-
-/* BOTÕES FLUTUANTES INSTAGRAM E WHATSAPP */
-
 .social-float{
- position:fixed;
- right:16px;
- bottom:95px;
- z-index:40;
- display:flex;
- flex-direction:column;
- gap:12px
+ position:fixed;right:16px;bottom:95px;z-index:40;
+ display:flex;flex-direction:column;gap:12px
 }
-
 .social-float a{
- width:53px;
- height:53px;
- border-radius:50%;
- display:grid;
- place-items:center;
- color:white;
- text-decoration:none;
- box-shadow:0 4px 14px #123B5730;
- transition:transform .2s
+ width:53px;height:53px;border-radius:50%;display:grid;place-items:center;
+ color:white;text-decoration:none;box-shadow:0 4px 14px #123B5730;transition:transform .2s
 }
-
-.social-float a:hover{
- transform:scale(1.1)
-}
-
-.social-float .instagram{
- background:linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)
-}
-
-.social-float .whatsapp{
- background:#20C763
-}
-
-.social-float svg{
- width:27px;
- height:27px;
- fill:none;
- stroke:white;
- stroke-width:2;
- stroke-linecap:round;
- stroke-linejoin:round
-}
+.social-float a:hover{transform:scale(1.1)}
+.social-float .instagram{background:linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)}
+.social-float .whatsapp{background:#20C763}
+.social-float svg{width:27px;height:27px;fill:none;stroke:white;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 @media(max-width:1000px){
  header{flex-wrap:wrap}
  nav{order:3;width:100%;justify-content:space-around}
  .layout{grid-template-columns:minmax(0,1fr) 230px}
 }
-
 @media(max-width:650px){
  header{position:relative;padding:10px 12px}
  .brand-icon{width:42px;height:42px;font-size:27px}
@@ -763,39 +223,19 @@ button{transition:background .2s,border-color .2s}
  .product p{font-size:11px}
  .price{font-size:14px}
  .add{padding:8px;font-size:11px}
- .sidebar{position:static;margin-top:22px;background:#FFFFFF}
+ .sidebar{position:static;margin-top:22px;background:#fff}
  .benefits{justify-content:flex-start}
  footer{grid-template-columns:1fr}
  .footer-credit{grid-column:1}
-
  .mobile-cart{
-  display:block;
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  padding:10px 13px;
-  background:#FFFFFF;
-  border-top:1px solid #D5E6EE;
-  box-shadow:0 -4px 15px #123B5710;
-  z-index:30
+  display:block;position:fixed;bottom:0;left:0;width:100%;padding:10px 13px;
+  background:#fff;border-top:1px solid #D5E6EE;box-shadow:0 -4px 15px #123B5710;z-index:30
  }
-
  .mobile-cart button{
-  width:100%;
-  padding:15px;
-  border-radius:10px;
-  background:#087ECA;
-  color:white;
-  font-weight:bold;
-  display:flex;
-  justify-content:space-between
+  width:100%;padding:15px;border-radius:10px;background:#087ECA;color:white;
+  font-weight:bold;display:flex;justify-content:space-between
  }
-
- .social-float{
-  bottom:90px;
-  right:12px
- }
+ .social-float{bottom:90px;right:12px}
 }
 </style>
 </head>
@@ -835,7 +275,6 @@ button{transition:background .2s,border-color .2s}
 </section>
 
 <main class="wrap" id="cardapio">
-
  <div class="categories">
   <button class="cat active" onclick="filter('todos',this)">🍽️ Todos</button>
   <button class="cat" onclick="filter('destaques',this)">⭐ Destaques</button>
@@ -845,16 +284,13 @@ button{transition:background .2s,border-color .2s}
  <input class="search" id="search" type="search" placeholder="🔎 Buscar no cardápio..." oninput="render()">
 
  <div class="layout">
-  <div id="menu">
-   <div class="no-result">Carregando cardápio...</div>
-  </div>
+  <div id="menu"><div class="no-result">Carregando cardápio...</div></div>
 
   <aside class="sidebar">
    <div class="sidebar-head">
     <span>🛒 Meu Pedido</span>
     <span class="count" id="count">0</span>
    </div>
-
    <div class="sidebar-content">
     <div id="cart">
      <div class="empty-cart">
@@ -875,62 +311,40 @@ button{transition:background .2s,border-color .2s}
 </section>
 
 <footer>
-
  <div id="localizacao">
   <h3>📍 Onde estamos</h3>
   <p>Avenida Cafeteira, ao lado do Restaurante Popular.</p>
   <p>Atendimento das 20h às 5h da manhã.</p>
  </div>
-
  <div>
   <h3>🛵 Delivery</h3>
   <p>Peça pelo nosso cardápio online e finalize diretamente pelo WhatsApp.</p>
  </div>
-
  <div id="contato">
   <h3>📱 Fale com a gente</h3>
   <p><a href="https://wa.me/5598981887951" target="_blank" rel="noopener">WhatsApp: faça seu pedido online</a></p>
-  <p><a href="https://instagram.com/oreidasotras" target="_blank" rel="noopener">📸 Instagram: @oreidasostras</a></p>
+  <p><a href="https://instagram.com/oreidasostras" target="_blank" rel="noopener">📸 Instagram: @oreidasostras</a></p>
  </div>
-
  <div class="footer-credit">
   Site desenvolvido por DZ Vitrine ·
   <a href="https://instagram.com/dz19oficial" target="_blank" rel="noopener">@dz19oficial</a>
  </div>
-
 </footer>
 
-<!-- BOTÕES FLUTUANTES DE CONTATO -->
-
 <div class="social-float">
-
- <a class="instagram"
-    href="https://instagram.com/oreidasotras"
-    target="_blank"
-    rel="noopener"
-    aria-label="Instagram O Rei das Ostras"
-    title="Instagram">
-
+ <a class="instagram" href="https://instagram.com/oreidasostras" target="_blank" rel="noopener" aria-label="Instagram O Rei das Ostras" title="Instagram">
   <svg viewBox="0 0 24 24">
    <rect x="3" y="3" width="18" height="18" rx="5"/>
    <circle cx="12" cy="12" r="4"/>
    <circle cx="17.5" cy="6.5" r=".8" fill="white"/>
   </svg>
  </a>
-
- <a class="whatsapp"
-    href="https://wa.me/5598981887951"
-    target="_blank"
-    rel="noopener"
-    aria-label="WhatsApp O Rei das Ostras"
-    title="WhatsApp">
-
+ <a class="whatsapp" href="https://wa.me/5598981887951" target="_blank" rel="noopener" aria-label="WhatsApp O Rei das Ostras" title="WhatsApp">
   <svg viewBox="0 0 24 24">
    <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5Z"/>
    <path d="M9 9a1 1 0 0 1 2-1l1 2-1 1c.8 1.5 1.5 2.2 3 3l1-1 2 1a1 1 0 0 1-1 2c-4 0-8-4-8-7Z"/>
   </svg>
  </a>
-
 </div>
 
 <div class="mobile-cart">
@@ -942,14 +356,12 @@ button{transition:background .2s,border-color .2s}
 
 <div class="overlay" id="checkout">
  <div class="modal">
-
   <div class="modal-head">
    <h2>Finalizar pedido 🦪</h2>
    <button class="close" onclick="closeCheckout()">×</button>
   </div>
 
   <p style="color:#526F80;font-size:13px">Como deseja receber seu pedido?</p>
-
   <div class="choices">
    <button id="deliveryChoice" onclick="setMode('delivery')">🛵<br><br>Delivery</button>
    <button id="pickupChoice" onclick="setMode('pickup')">🏪<br><br>Retirada</button>
@@ -961,7 +373,6 @@ button{transition:background .2s,border-color .2s}
   <div id="addressBox" style="display:none">
    <label>Endereço completo</label>
    <input id="address" placeholder="Rua, número e bairro">
-
    <label>Referência</label>
    <input id="reference" placeholder="Ponto de referência">
 
@@ -974,7 +385,6 @@ button{transition:background .2s,border-color .2s}
       <strong>📍 Enviar minha localização atual</strong>
       Captura um ponto do mapa para a loja localizar sua entrega.
      </button>
-
      <button type="button" class="location-option selected" id="noneOption" onclick="selectLocationMode('none')">
       <strong>Não compartilhar localização</strong>
       Quero informar somente meu endereço.
@@ -993,29 +403,22 @@ button{transition:background .2s,border-color .2s}
    <span>Total do pedido</span>
    <strong id="modalTotal">R$ 0,00</strong>
   </div>
-
   <button class="send" id="sendButton" onclick="sendOrder()">◉ ENVIAR PEDIDO PELO WHATSAPP</button>
  </div>
 </div>
 
 <div class="overlay" id="tracking">
  <div class="modal">
-
   <div class="modal-head">
    <h2>📦 Acompanhar meu pedido</h2>
    <button class="close" onclick="closeTracking()">×</button>
   </div>
-
   <p style="color:#526F80;font-size:13px;line-height:1.5">Digite o código que recebeu quando fez seu pedido para consultar o andamento.</p>
-
   <label>Código do pedido</label>
   <input id="trackingCode" placeholder="Ex.: ABC12345" maxlength="8" style="text-transform:uppercase">
-
   <button class="send" id="trackButton" onclick="lookupOrder()">CONSULTAR PEDIDO</button>
-
   <div id="trackingError" class="track-error"></div>
   <div id="trackingResult" class="track-result"></div>
-
  </div>
 </div>
 
@@ -1059,6 +462,8 @@ function normalizeCategory(value){
   .replace(/[^a-z0-9]/g,"");
 }
 
+/* SOMENTE OSTRAS E FRUTOS DO MAR */
+
 function productGroup(value){
  const c=normalizeCategory(value);
 
@@ -1070,14 +475,6 @@ function productGroup(value){
   return "ostras";
  }
 
- if(["porcoes","porcao","acompanhamentos"].includes(c)){
-  return "porcoes";
- }
-
- if(["bebidas","bebida","refrigerantes","sucos","agua","aguas"].includes(c)){
-  return "bebidas";
- }
-
  return null;
 }
 
@@ -1085,7 +482,6 @@ function productGroup(value){
 
 async function loadProducts(){
  const root=document.getElementById("menu");
-
  root.innerHTML='<div class="no-result">Carregando produtos...</div>';
 
  try{
@@ -1123,7 +519,6 @@ async function loadProducts(){
 function render(){
  const term=document.getElementById("search").value.toLowerCase();
  const root=document.getElementById("menu");
-
  root.innerHTML="";
 
  categories.forEach(([key,title])=>{
@@ -1218,12 +613,8 @@ function filter(value,btn){
 
  if(value!=="todos"){
   const section=document.getElementById("sec-"+value);
-
   if(section){
-   section.scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-   });
+   section.scrollIntoView({behavior:"smooth",block:"start"});
   }
  }
 }
@@ -1237,17 +628,12 @@ function addProduct(id){
 
 function change(id,amount){
  cart[id]=(cart[id]||0)+amount;
-
  if(cart[id]<=0)delete cart[id];
-
  updateCart();
 }
 
 function getTotal(){
- return products.reduce(
-  (s,p)=>s+p.price*(cart[p.id]||0),
-  0
- );
+ return products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0);
 }
 
 function getCount(){
@@ -1278,13 +664,11 @@ function updateCart(){
   line.className="cart-line";
 
   const info=document.createElement("div");
-
   const name=document.createElement("strong");
   name.textContent=p.name;
 
   const price=document.createElement("span");
   price.textContent=money(p.price*cart[p.id]);
-
   info.append(name,price);
 
   const qty=document.createElement("div");
@@ -1311,14 +695,12 @@ function updateCart(){
 
 function openCheckout(){
  if(!getCount())return alert("Adicione produtos ao pedido primeiro!");
-
  document.getElementById("checkout").classList.add("show");
  updateCart();
 }
 
 function closeCheckout(){
  if(sendingOrder)return;
-
  document.getElementById("checkout").classList.remove("show");
 }
 
@@ -1356,11 +738,8 @@ function selectLocationMode(value){
  if(value==="current"){
   if(currentLocation){
    message.textContent="Sua localização atual foi capturada e será salva junto com o pedido no Portal Admin.";
-
    link.innerHTML='<a href="'+currentLocation.url+'" target="_blank" rel="noopener">📍 Ver localização no Google Maps</a>';
-
    link.style.display="block";
-
   }else{
    message.textContent="Toque no botão para permitir o acesso à localização do seu aparelho.";
   }
@@ -1381,13 +760,11 @@ function getCurrentLocation(){
 
  button.disabled=true;
  button.innerHTML="<strong>📍 Obtendo localização...</strong>Aguarde um instante.";
-
  message.textContent="Solicitando autorização de localização do aparelho...";
 
  navigator.geolocation.getCurrentPosition(position=>{
   const latitude=position.coords.latitude;
   const longitude=position.coords.longitude;
-
   const url="https://www.google.com/maps?q="+latitude+","+longitude;
 
   currentLocation={latitude,longitude,url};
@@ -1399,30 +776,23 @@ function getCurrentLocation(){
   message.textContent="Localização capturada! Ela será registrada junto com o pedido no Portal Admin.";
 
   const link=document.getElementById("locationLink");
-
   link.innerHTML='<a href="'+url+'" target="_blank" rel="noopener">📍 Ver minha localização no Google Maps</a>';
-
   link.style.display="block";
 
   button.innerHTML="<strong>📍 Localização capturada</strong>Toque para atualizar sua localização.";
-
   button.disabled=false;
 
  },error=>{
   console.error("Erro de localização:",error);
 
   let explanation="Não foi possível obter sua localização.";
-
   if(error.code===1)explanation="Você não autorizou o acesso à localização. Permita o GPS nas configurações do navegador.";
   if(error.code===2)explanation="O aparelho não conseguiu identificar sua localização. Verifique se o GPS está ligado.";
   if(error.code===3)explanation="A localização demorou demais. Tente novamente.";
 
   message.textContent=explanation;
-
   button.innerHTML="<strong>📍 Tentar novamente</strong>Permita o acesso ao GPS do aparelho.";
-
   button.disabled=false;
-
   alert(explanation);
 
  },{
@@ -1437,15 +807,11 @@ function getCurrentLocation(){
 function generateTrackingCode(){
  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
  const values=new Uint8Array(8);
-
  crypto.getRandomValues(values);
-
- return Array.from(
-  values,v=>chars[v%chars.length]
- ).join("");
+ return Array.from(values,v=>chars[v%chars.length]).join("");
 }
 
-/* REGISTRAR PEDIDO NO SUPABASE E ENVIAR AO WHATSAPP */
+/* REGISTRAR PEDIDO E ENVIAR AO WHATSAPP */
 
 async function sendOrder(){
  if(sendingOrder)return;
@@ -1468,7 +834,6 @@ async function sendOrder(){
  }
 
  const selected=products.filter(p=>cart[p.id]);
-
  if(!selected.length)return alert("Adicione produtos ao pedido.");
 
  const items=selected.map(p=>({
@@ -1498,7 +863,6 @@ async function sendOrder(){
  };
 
  const button=document.getElementById("sendButton");
-
  sendingOrder=true;
  button.disabled=true;
  button.textContent="REGISTRANDO PEDIDO...";
@@ -1517,7 +881,6 @@ async function sendOrder(){
   }catch(e){}
 
   let message="🦪 PEDIDO - O REI DAS OSTRAS\n\n";
-
   message+="👤 Cliente: "+name+"\n";
   message+="📦 Recebimento: "+(mode==="delivery"?"Delivery":"Retirada")+"\n";
 
@@ -1545,7 +908,6 @@ async function sendOrder(){
   message+="\nAcesse o cardápio e toque em Acompanhar meu pedido.";
 
   if(notes)message+="\n\n📝 Observações: "+notes;
-
   message+="\n\nAguardo a confirmação do pedido!";
 
   alert(
@@ -1554,18 +916,13 @@ async function sendOrder(){
    (pedido.localizacao_url?"\n\nSua localização também foi salva no Portal Admin.":"")
   );
 
-  const whatsappURL=
-   "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
-
+  const whatsappURL="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
   window.location.href=whatsappURL;
 
  }catch(error){
   console.error("Erro ao registrar pedido:",error);
 
-  alert(
-   "Não foi possível registrar seu pedido. Confira sua conexão e tente novamente. "+
-   (error.message||"")
-  );
+  alert("Não foi possível registrar seu pedido. Confira sua conexão e tente novamente. "+(error.message||""));
 
   sendingOrder=false;
   button.disabled=false;
@@ -1577,7 +934,6 @@ async function sendOrder(){
 
 function openTracking(){
  document.getElementById("tracking").classList.add("show");
-
  document.getElementById("trackingError").textContent="";
  document.getElementById("trackingResult").style.display="none";
 
@@ -1588,7 +944,6 @@ function openTracking(){
  }catch(e){}
 
  document.getElementById("trackingCode").value=saved;
-
  if(saved)lookupOrder();
 }
 
@@ -1626,7 +981,6 @@ function statusLabel(status){
 
 async function lookupOrder(){
  const code=document.getElementById("trackingCode").value.trim().toUpperCase();
-
  const errorBox=document.getElementById("trackingError");
  const result=document.getElementById("trackingResult");
  const button=document.getElementById("trackButton");
@@ -1660,14 +1014,10 @@ async function lookupOrder(){
 
   if(trackingTimer)clearInterval(trackingTimer);
 
-  trackingTimer=setInterval(
-   ()=>refreshTracking(code),
-   12000
-  );
+  trackingTimer=setInterval(()=>refreshTracking(code),12000);
 
  }catch(error){
   console.error(error);
-
   errorBox.textContent="Não foi possível consultar agora. Tente novamente em instantes. "+(error.message||"");
 
  }finally{
@@ -1686,7 +1036,6 @@ async function refreshTracking(code){
   );
 
   if(error)throw error;
-
   if(data)renderTracking(data,code);
 
  }catch(error){
@@ -1696,7 +1045,6 @@ async function refreshTracking(code){
 
 function renderTracking(order,code){
  const result=document.getElementById("trackingResult");
-
  result.style.display="block";
  result.innerHTML="";
 
@@ -1710,7 +1058,6 @@ function renderTracking(order,code){
  result.append(codeText);
 
  const currentStatus=normalizeStatus(order.status);
-
  const status=document.createElement("div");
  status.className="track-status";
  status.textContent=statusLabel(currentStatus);
@@ -1747,7 +1094,6 @@ function renderTracking(order,code){
  ];
 
  const currentIndex=steps.findIndex(s=>s[0]===currentStatus);
-
  const timeline=document.createElement("div");
  timeline.className="timeline";
 
@@ -1777,7 +1123,6 @@ function renderTracking(order,code){
  const update=document.createElement("p");
  update.style.cssText="font-size:10px;color:#8195A2;margin-top:5px";
  update.textContent="Atualização automática a cada 12 segundos.";
-
  result.append(update);
 }
 
@@ -1791,6 +1136,5 @@ try{
 }catch(e){}
 
 </script>
-
 </body>
 </html>
